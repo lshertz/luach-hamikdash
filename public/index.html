@@ -248,7 +248,6 @@ body.home .cal-only{display:none!important}
     </div>
   </header>
 
-  <div class="langnote" id="langNote" hidden></div>
   <main id="homeView" hidden></main>
   <main id="dayView"></main>
   <main id="monthView" hidden></main>
@@ -3396,7 +3395,6 @@ function applyStatic(){
   const m=document.getElementById('optMethod'); m.options[0].text=methodName('gra'); m.options[1].text=methodName('mga');
   const al=document.getElementById('optAlot'); [...al.options].forEach(o=>o.text=tl('alots',o.value));
   const cm=document.getElementById('optCmp'); [...cm.options].forEach(o=>o.text = !o.value ? t('none') : METHODS[o.value] ? methodName(o.value) : t('alotShort',tl('alotsShort',o.value)));
-  const ln=document.getElementById('langNote'); ln.textContent=t('langNote'); ln.hidden=!t('langNote');
   document.getElementById('methodSrc').innerHTML=`<p><b>${esc(methodName('gra'))}:</b> ${esc(t('graDesc'))}</p><p><b>${esc(methodName('mga'))}:</b> ${esc(t('mgaDesc'))}</p>${srcBlock(METHODS.mga,'<span class="chip ok">✓</span>')}<p>${esc(t('alotDesc'))}</p>${ALOT_SOURCES.map(s=>srcBlock(s,'<span class="chip ok">✓</span>')).join('')}`;
 }
 function applyOpt(){
