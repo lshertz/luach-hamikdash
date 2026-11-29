@@ -181,6 +181,10 @@ body:not(.show-z) .z-only{display:none!important}
 .langnote{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--muted);margin-top:12px}
 [dir="ltr"] .hdate,[dir="ltr"] .brand{letter-spacing:0}
 .he{font-family:var(--display)}
+.langpick{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 6px 3px 12px;font-size:15px}
+[dir="rtl"] .langpick{padding:3px 12px 3px 6px}
+.langpick select{border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:3px 2px;cursor:pointer}
+@media print{.langpick{display:none!important}}
 .brandlink{color:inherit;text-decoration:none}
 .sitenav{display:flex;gap:4px}
 .sitenav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600}
@@ -219,6 +223,9 @@ body.home .cal-only{display:none!important}
     <h1 class="brand"><a href="#home" class="brandlink"><span data-t="appName"></span></a><small data-t="tagline"></small></h1>
     <nav class="sitenav"><a href="#home" id="navHome"></a><a href="#" id="navCal"></a></nav>
     <div class="controls">
+      <label class="langpick"><span aria-hidden="true">🌐</span><select id="hdrLang" data-t-aria="language">
+        <option value="he">עברית</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="yi">ייִדיש</option>
+      </select></label>
       <div class="seg cal-only" role="group" data-t-aria="viewAria">
         <button id="vDay" aria-pressed="true" data-t="day"></button>
         <button id="vMonth" aria-pressed="false" data-t="month"></button>
@@ -3404,6 +3411,7 @@ function applyOpt(){
   document.getElementById('optAlot').value=opt.alot;
   document.getElementById('optCmp').value=opt.cmp||'';
   document.getElementById('optLang').value=LANG;
+  document.getElementById('hdrLang').value=LANG;
   try{localStorage.setItem('luach-opt',JSON.stringify(opt))}catch(e){}
 }
 
@@ -3709,6 +3717,7 @@ window.addEventListener('hashchange',()=>{readHash();render()});
 $('setBtn').onclick=()=>{const p=$('settings');p.hidden=!p.hidden;$('setBtn').setAttribute('aria-expanded',!p.hidden)};
 const onOpt=(id,f)=>{$(id).onchange=e=>{f(e.target);applyOpt();render()}};
 onOpt('optLang',el=>opt.lang=el.value);
+onOpt('hdrLang',el=>opt.lang=el.value);
 onOpt('optSecular',el=>opt.secular=el.checked);
 onOpt('optZmanim',el=>opt.zmanim=el.checked);
 onOpt('optMethod',el=>opt.method=el.value);
