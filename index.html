@@ -3532,7 +3532,7 @@ function daySheet(){
       <div class="s-brand">${esc(t('appName'))}</div></div>
     ${phases.map(p=>`<h3>${heSpan(p.title,p,'title')}</h3><ol start="${n+1}">${p.items.map(a=>{n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
       return `<li><b>${heSpan(a.title,a,'title')}</b>${isExtra(a)?' ★':''}${opt.zmanim&&x!=null?` <b style="font-family:var(--body);font-size:12px;color:#2C5A86">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</b>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:`(${esc(t('pending'))})`}</span></li>`}).join('')}</ol>`).join('')}
-    <div class="s-foot">${esc(t('sheetDayFoot'))}</div>
+    <div class="s-foot">${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
   </div>`;
 }
 function monthSheet(){
@@ -3544,7 +3544,7 @@ function monthSheet(){
   return `<div class="sheet" dir="${RTL.has(LANG)?'rtl':'ltr'}">
     <div class="s-head"><div><div class="s-title">${esc(monthLabel(h0))}</div><div class="s-sub">${esc(t('sheetMonthSub'))}</div></div><div class="s-brand">${esc(t('appName'))}</div></div>
     <div class="pm">${t('weekdays').map(w=>`<div class="w">${esc(w)}</div>`).join('')}${cells}</div>
-    <div class="s-foot">${esc(t('sheetMonthFoot'))}</div>
+    <div class="s-foot">${esc(t('sheetMonthFoot'))} · ${COPYRIGHT}</div>
   </div>`;
 }
 
@@ -3583,7 +3583,7 @@ he:{navHome:'בית',navCal:'הלוח',heroTitle:'בית המקדש, יום אח
  sourcesTitle:'על המקורות',sourcesText:'הלוח מבוסס על מקורות מסורתיים: תורה, משנה, תלמוד ורמב״ם. ההסברים המורחבים מקשרים לוויקימקדש של מכון המקדש. כל ציטוט המסומן ✓ נבדק מול הטקסט המקורי, ופרטים שטרם נבדקו מסומנים בגלוי. כשיש מחלוקת, היא מצוינת בכרטיס.',
  timesTitle:'על הזמנים',timesText:'הזמנים מחושבים לירושלים לכל תאריך. בהגדרות אפשר לבחור את שיטת החישוב (הגר״א או מגן אברהם, ושיעור עלות השחר) ולהשוות בין השיטות.',
  langsTitle:'בחמש שפות',langsText:'הממשק זמין בעברית, באנגלית, בצרפתית, בספרדית וביידיש. שמות העבודות, ההסברים והמקורות מוצגים בלשון הקודש עד שיתווספו תרגומים שנבדקו.',
- prayerSrc:'מתוך תפילת שמונה עשרה, ברכת רצה',
+ prayerSrc:'מתוך תפילת שמונה עשרה, ברכת העבודה',
  dedTitle:'הקדשה',dedText:'לוח המקדש מוקדש לעילוי נשמת הורינו',dedPending:'השמות יתווספו בקרוב'},
 en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
  heroText:'The Temple Calendar shows, for every day, the order of the service in the Beit HaMikdash: from removing the ashes at dawn, through the morning Tamid and the additional offerings, to the ketoret and the lighting of the Menorah in the afternoon. Each service appears in brief, with an explanation, sources and its earliest time in Jerusalem.',
@@ -3593,7 +3593,7 @@ en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
  sourcesTitle:'About the sources',sourcesText:'The calendar is built on traditional sources: Torah, Mishnah, Talmud and Rambam. Detailed explanations link to WikiMikdash, published by the Temple Institute. Every quote marked ✓ was checked against the original text, and anything not yet checked is clearly marked. Where there is a dispute, the card says so.',
  timesTitle:'About the times',timesText:'Times are calculated for Jerusalem for each date. In Settings you can choose the method (the Gra or the Magen Avraham, and how dawn is reckoned) and compare methods side by side.',
  langsTitle:'In five languages',langsText:'The interface is available in Hebrew, English, French, Spanish and Yiddish. Service names, explanations and sources appear in Hebrew until reviewed translations are added.',
- prayerSrc:'From the Amidah, the blessing of Retzeh',
+ prayerSrc:'From the Amidah, the blessing of the Avodah',
  dedTitle:'Dedication',dedText:'The Temple Calendar is dedicated in memory of our parents',dedPending:'Names to be added'},
 fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour après jour',
  heroText:'Le Calendrier du Temple présente, pour chaque jour, l’ordre du service au Beit HaMikdash : du prélèvement des cendres à l’aube, en passant par le Tamid du matin et les sacrifices supplémentaires, jusqu’à l’encens et l’allumage de la Ménorah l’après-midi. Chaque service est résumé, avec une explication, ses sources et son horaire le plus tôt à Jérusalem.',
@@ -3603,7 +3603,7 @@ fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour apr
  sourcesTitle:'Les sources',sourcesText:'Le calendrier repose sur des sources traditionnelles : Torah, Michna, Talmud et Rambam. Les explications détaillées renvoient à WikiMikdash, publié par l’Institut du Temple. Chaque citation marquée ✓ a été vérifiée dans le texte original, et ce qui n’a pas encore été vérifié est clairement signalé. Lorsqu’il existe une controverse, la fiche l’indique.',
  timesTitle:'Les horaires',timesText:'Les horaires sont calculés pour Jérusalem à chaque date. Dans les réglages, vous pouvez choisir la méthode (le Gaon de Vilna ou le Maguen Avraham, et le calcul de l’aube) et comparer les méthodes.',
  langsTitle:'En cinq langues',langsText:'L’interface est disponible en hébreu, anglais, français, espagnol et yiddish. Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.',
- prayerSrc:'Extrait de la Amida, bénédiction de Retsé',
+ prayerSrc:'Extrait de la Amida, bénédiction de la Avoda',
  dedTitle:'Dédicace',dedText:'Le Calendrier du Temple est dédié à la mémoire de nos parents',dedPending:'Les noms seront ajoutés'},
 es:{navHome:'Inicio',navCal:'Calendario',heroTitle:'El Beit HaMikdash, día a día',
  heroText:'El Calendario del Templo muestra, para cada día, el orden del servicio en el Beit HaMikdash: desde la retirada de las cenizas al amanecer, pasando por el Tamid de la mañana y las ofrendas adicionales, hasta el incienso y el encendido de la Menorá por la tarde. Cada servicio aparece resumido, con una explicación, sus fuentes y su hora más temprana en Jerusalén.',
@@ -3613,7 +3613,7 @@ es:{navHome:'Inicio',navCal:'Calendario',heroTitle:'El Beit HaMikdash, día a d�
  sourcesTitle:'Sobre las fuentes',sourcesText:'El calendario se basa en fuentes tradicionales: Torá, Mishná, Talmud y Rambam. Las explicaciones detalladas enlazan a WikiMikdash, publicado por el Instituto del Templo. Cada cita marcada con ✓ se verificó con el texto original, y lo que aún no se ha verificado está claramente señalado. Cuando hay una controversia, la ficha lo indica.',
  timesTitle:'Sobre los horarios',timesText:'Los horarios se calculan para Jerusalén en cada fecha. En Ajustes puede elegir el método (el Gaón de Vilna o el Maguén Avraham, y el cálculo del alba) y comparar los métodos.',
  langsTitle:'En cinco idiomas',langsText:'La interfaz está disponible en hebreo, inglés, francés, español e ídish. Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.',
- prayerSrc:'De la Amidá, bendición de Retsé',
+ prayerSrc:'De la Amidá, bendición de la Avodá',
  dedTitle:'Dedicatoria',dedText:'El Calendario del Templo está dedicado a la memoria de nuestros padres',dedPending:'Los nombres se añadirán próximamente'},
 yi:{navHome:'היים',navCal:'דער לוח',heroTitle:'דער בית המקדש, טאָג נאָך טאָג',
  heroText:'דער לוח המקדש ווײַזט פֿאַר יעדן טאָג דעם סדר העבודה אינעם בית המקדש: פֿון תרומת הדשן בײַ עלות השחר, דורך דעם תמיד של שחר און די מוספֿים, ביז דער קטורת און דעם אָנצינדן די נרות בין הערביים. יעדע עבודה ווערט געוויזן אין קורצן, מיט אַ דערקלערונג, מקורות און דער פֿריִסטער צײַט אין ירושלים.',
@@ -3623,9 +3623,10 @@ yi:{navHome:'היים',navCal:'דער לוח',heroTitle:'דער בית המקד�
  sourcesTitle:'וועגן די מקורות',sourcesText:'דער לוח איז געבויט אויף טראַדיציאָנעלע מקורות: תורה, משנה, תלמוד און רמב״ם. די ברייטערע דערקלערונגען פֿירן צו וויקימקדש פֿון מכון המקדש. יעדער ציטאַט מיט ✓ איז איבערגעקוקט מיטן אָריגינעלן טעקסט, און וואָס איז נאָך נישט איבערגעקוקט איז קלאָר אָנגעצייכנט. ווען עס איז דאָ אַ מחלוקת, שטייט עס אין דער קאַרטל.',
  timesTitle:'וועגן די זמנים',timesText:'די זמנים ווערן אויסגערעכנט פֿאַר ירושלים פֿאַר יעדער דאַטע. אין די איינשטעלונגען קען מען קלײַבן די שיטה (דער גר״א אָדער דער מגן אברהם, און דער שיעור פֿון עלות השחר) און פֿאַרגלײַכן די שיטות.',
  langsTitle:'אין פֿינף שפּראַכן',langsText:'דער אינטערפֿייס איז פֿאַראַן אויף לשון־קודש, ענגליש, פֿראַנצייזיש, שפּאַניש און ייִדיש. די נעמען פֿון די עבודות, די דערקלערונגען און די מקורות ווערן געוויזן אויף לשון־קודש ביז מע וועט צוגעבן איבערגעקוקטע איבערזעצונגען.',
- prayerSrc:'פֿון דער שמונה־עשרה, ברכת רצה',
+ prayerSrc:'פֿון דער שמונה־עשרה, ברכת העבודה',
  dedTitle:'הקדשה',dedText:'דער לוח המקדש איז געווידמעט לעילוי נשמת אונדזערע עלטערן',dedPending:'די נעמען וועלן צוגעגעבן ווערן'}
 };
+const COPYRIGHT = '<bdi dir="ltr" class="copy">© 2026 Shertz Consulting</bdi>';
 const PRAYER = "רְצֵה ה' אֱלֹהֵינוּ בְּעַמְּךָ יִשְׂרָאֵל וּבִתְפִלָּתָם, וְהָשֵׁב אֶת הָעֲבוֹדָה לִדְבִיר בֵּיתֶךָ...";
 const PRAYER_URL = 'https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Amidah%2C_Temple_Service.1?lang=he';
 const st = k => (SITE[LANG]&&SITE[LANG][k]!==undefined) ? SITE[LANG][k] : SITE.he[k];
@@ -3662,7 +3663,7 @@ function render(){
   $('navHome').textContent=st('navHome'); $('navCal').textContent=st('navCal');
   $('navHome').setAttribute('aria-current',home?'page':'false'); $('navCal').setAttribute('aria-current',home?'false':'page');
   $('navCal').href=`#d-${key(cur)}`;
-  $('siteFoot').innerHTML=`<span>${esc(t('appName'))} · ${esc(t('tagline'))}</span><span>${esc(st('dedText'))}${DEDICATION.names.length?': '+DEDICATION.names.map(esc).join(' · '):''}</span>`;
+  $('siteFoot').innerHTML=`<span>${esc(t('appName'))} · ${esc(t('tagline'))}</span><span>${esc(st('dedText'))}${DEDICATION.names.length?': '+DEDICATION.names.map(esc).join(' · '):''}</span><span>${COPYRIGHT}</span>`;
   $('homeView').hidden=!home;
   if(home){ printing=false; $('dayView').hidden=true; $('monthView').hidden=true; $('printArea').hidden=true; renderHome(); writeHash(); return; }
   document.getElementById('vDay').setAttribute('aria-pressed',view==='day');

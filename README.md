@@ -37,4 +37,6 @@ This repository is a static site:
 
 Every push to `main` deploys to production. Pushes to other branches get preview URLs.
 
-Domain: `luachhamikdash.com`. `luachhamikdash.org` redirects to it.
+Domain: `luachhamikdash.org`.
+
+© 2026 Shertz Consulting
