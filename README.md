@@ -11,7 +11,7 @@ The project is dedicated in memory of:
 
 ## What is here
 
-`index.html` is the whole site: a home page and the calendar. It is one self-contained file with no build step. All the data is in the page, in the JSON block `<script type="application/json" id="data">`.
+`public/index.html` is the whole site: a home page and the calendar. It is one self-contained file with no build step. All the data is in the page, in the JSON block `<script type="application/json" id="data">`.
 
 - **Routes:** `#home` (the default) is the home page, `#d-YYYYMMDD` is a day and `#m-YYYYMMDD` is a month.
 - **Languages:** the interface is in Hebrew, English, French, Spanish and Yiddish. The French, Spanish and Yiddish strings are drafts that still need review by native speakers. The content stays in Hebrew unless a reviewed translation is supplied.
@@ -26,16 +26,15 @@ Only traditional sources are used. Classical texts (Mishnah, Gemara, Rambam and 
 
 Each activity has: `id`, `title`, `phase`, `order`, `days`, `icon`, `place`, `who`, `summary`, `detail`, `textStatus`, `sources[]`, `learnMore[]`, `earliest`, `earliestOn`, `replaces`, `media[]`, and `i18n`. The full description is in [docs/data-format.md](docs/data-format.md).
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers, static assets)
 
-This repository is a static site:
+The site is static: `public/index.html` is the whole site, and `wrangler.jsonc` tells Cloudflare to serve the `public` folder. Nothing needs to be built.
 
-- Production branch: `main`
-- Framework preset: none
-- Build command: none
-- Build output directory: `/`
+- In Cloudflare, go to Workers & Pages → Create → **Import a repository**, then pick this repository.
+- Leave the build command empty. The deploy command is `npx wrangler deploy`.
+- Every push to `main` deploys to production.
 
-Every push to `main` deploys to production. Pushes to other branches get preview URLs.
+Only `public/` is served; the README and `docs/` are not published.
 
 Domain: `luachhamikdash.org`.
 
