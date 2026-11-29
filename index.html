@@ -9,7 +9,7 @@
 *,*::before,*::after{box-sizing:border-box}</style>
 <title>לוח המקדש</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Rubik:wght@500;600;700;800&family=Assistant:wght@400;600;700&display=swap">
 <style>
 /* Layout: a dated "day sheet" — header with Hebrew date and day type, a sky band showing the day's sequence, then a timeline of service cards grouped by phase; month grid as second view; detail opens in a side drawer. Colors drawn from the Mishkan's materials: techelet, argaman, tola'at shani, gold, linen. */
 :root{
@@ -18,6 +18,7 @@
   --draft-bg:#FFF4D9; --draft-ink:#7A5600; --ok:#2E6B45; --ok-bg:#E2F1E7;
   --sky1:#2B3A63; --sky2:#C9735A; --sky3:#F0C77A; --sky4:#9CC3E0;
   --display:"Frank Ruhl Libre","David Libre","Times New Roman",serif;
+  --title:"Rubik","Assistant","Segoe UI",Arial,sans-serif;
   --body:"Assistant","Segoe UI",Arial,sans-serif;
   color-scheme:light;
 }
@@ -43,7 +44,7 @@ a{color:var(--techelet)}
 .proto-note b{white-space:nowrap}
 
 header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
-.brand{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;color:var(--ink)}
+.brand{font-family:var(--title);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;color:var(--ink)}
 .brand small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted);margin-top:4px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
@@ -56,7 +57,7 @@ input[type=date]{border:1px solid var(--line);background:var(--surface);color:va
 /* Day header */
 .dayhead{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin:22px 0 14px}
 .dayhead .nav{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1}
-.hdate{font-family:var(--display);font-weight:700;font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+.hdate{font-family:var(--title);font-weight:700;font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
 .gdate{color:var(--muted);font-size:15px}
 .settings{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
 .settings input{accent-color:var(--techelet);margin-inline-end:6px}
@@ -88,7 +89,7 @@ body:not(.show-z) .z-only{display:none!important}
 
 /* Timeline */
 .phase{margin-top:30px}
-.phase h2{font-family:var(--display);font-size:24px;font-weight:700;margin:0 0 2px}
+.phase h2{font-family:var(--title);font-size:24px;font-weight:700;margin:0 0 2px}
 .phase .phase-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .card{position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%}
@@ -108,7 +109,7 @@ body:not(.show-z) .z-only{display:none!important}
 
 /* Month */
 .monthhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
-.monthhead h2{font-family:var(--display);font-size:clamp(24px,4vw,34px);margin:0}
+.monthhead h2{font-family:var(--title);font-size:clamp(24px,4vw,34px);margin:0}
 .grid-scroll{overflow-x:auto}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:6px;min-width:620px}
 .mgrid .wd{font-size:13px;font-weight:700;color:var(--muted);text-align:center;padding-bottom:4px}
@@ -127,7 +128,7 @@ body:not(.show-z) .z-only{display:none!important}
 .scrim{position:fixed;inset:0;background:rgba(10,12,18,.45);z-index:20}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(520px,100%);background:var(--surface);z-index:21;overflow-y:auto;box-shadow:0 0 40px rgba(0,0,0,.25);padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 .drawer .close{float:inline-end;border:1px solid var(--line);background:var(--bg);border-radius:50%;width:38px;height:38px;font-size:18px}
-.drawer h2{font-family:var(--display);font-size:30px;margin:4px 0 4px;line-height:1.2}
+.drawer h2{font-family:var(--title);font-size:30px;margin:4px 0 4px;line-height:1.2}
 .drawer h4{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px;font-weight:700}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
 .facts dt{color:var(--muted)} .facts dd{margin:0}
@@ -145,7 +146,7 @@ body:not(.show-z) .z-only{display:none!important}
 /* Print sheet (shown on screen in print preview, and used by real printing) */
 .sheet{background:#fff;color:#1a1a1a;max-width:794px;margin:20px auto;padding:44px 48px;box-shadow:0 4px 30px rgba(0,0,0,.15);border-radius:4px}
 .sheet .s-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #A97E22;padding-bottom:10px;margin-bottom:14px}
-.sheet .s-title{font-family:var(--display);font-weight:900;font-size:30px;line-height:1.1}
+.sheet .s-title{font-family:var(--title);font-weight:800;font-size:30px;line-height:1.1}
 .sheet .s-sub{font-size:13px;color:#555}
 .sheet .s-brand{font-family:var(--display);font-size:16px;color:#A97E22;font-weight:700}
 .sheet h3{font-family:var(--display);font-size:18px;margin:14px 0 4px;color:#2C5A86;border-bottom:1px solid #ddd}
@@ -187,7 +188,7 @@ body:not(.show-z) .z-only{display:none!important}
 body.home .cal-only{display:none!important}
 .hero{padding-block:44px 28px;max-width:46rem}
 .hero-date{font-family:var(--display);color:var(--gold);font-weight:700;font-size:18px;margin:0 0 8px}
-.hero-title{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
+.hero-title{font-family:var(--title);font-weight:800;font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
 .hero-text{font-size:18px;line-height:1.7;margin:0 0 22px;color:var(--ink)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
 .cta{border:0;background:var(--techelet);color:var(--surface);border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700}
@@ -196,12 +197,14 @@ body.home .cal-only{display:none!important}
 .hcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
 .hgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 @media (min-width:980px){.hgrid{grid-template-columns:repeat(3,1fr)}.hcard.wide{grid-column:span 2}}
-.hcard h2{font-family:var(--display);font-size:22px;margin:0 0 6px}
+.prayer{font-family:var(--display);font-size:20px;line-height:1.6;margin:14px 0 0;padding:10px 14px;border-inline-start:3px solid var(--gold);background:var(--gold-soft);border-radius:6px;color:var(--ink)}
+.prayer cite{display:block;font-family:var(--body);font-style:normal;font-size:13px;margin-top:4px}.prayer cite a{color:var(--muted)}
+.hcard h2{font-family:var(--title);font-size:22px;margin:0 0 6px}
 .hcard p{margin:0;max-width:65ch}
 .how{margin:0;padding-inline-start:20px;display:grid;gap:6px}
 .ded{margin-top:30px;text-align:center;border-block:3px double var(--gold);padding-block:24px;display:grid;justify-items:center;gap:4px}
 .ded-mark{color:var(--gold)} .ded-mark svg{width:36px;height:36px}
-.ded h2{font-family:var(--display);font-size:24px;margin:0}
+.ded h2{font-family:var(--title);font-size:24px;margin:0}
 .ded p{margin:0;color:var(--muted)}
 .ded-name{font-family:var(--display);font-size:20px;font-weight:700}
 .ded-name.pending{font-family:var(--body);font-size:15px;font-weight:400;color:var(--draft-ink);background:var(--draft-bg);border-radius:8px;padding:4px 12px}
@@ -3580,6 +3583,7 @@ he:{navHome:'בית',navCal:'הלוח',heroTitle:'בית המקדש, יום אח
  sourcesTitle:'על המקורות',sourcesText:'הלוח מבוסס על מקורות מסורתיים: תורה, משנה, תלמוד ורמב״ם. ההסברים המורחבים מקשרים לוויקימקדש של מכון המקדש. כל ציטוט המסומן ✓ נבדק מול הטקסט המקורי, ופרטים שטרם נבדקו מסומנים בגלוי. כשיש מחלוקת, היא מצוינת בכרטיס.',
  timesTitle:'על הזמנים',timesText:'הזמנים מחושבים לירושלים לכל תאריך. בהגדרות אפשר לבחור את שיטת החישוב (הגר״א או מגן אברהם, ושיעור עלות השחר) ולהשוות בין השיטות.',
  langsTitle:'בחמש שפות',langsText:'הממשק זמין בעברית, באנגלית, בצרפתית, בספרדית וביידיש. שמות העבודות, ההסברים והמקורות מוצגים בלשון הקודש עד שיתווספו תרגומים שנבדקו.',
+ prayerSrc:'מתוך תפילת שמונה עשרה, ברכת רצה',
  dedTitle:'הקדשה',dedText:'לוח המקדש מוקדש לעילוי נשמת הורינו',dedPending:'השמות יתווספו בקרוב'},
 en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
  heroText:'The Temple Calendar shows, for every day, the order of the service in the Beit HaMikdash: from removing the ashes at dawn, through the morning Tamid and the additional offerings, to the ketoret and the lighting of the Menorah in the afternoon. Each service appears in brief, with an explanation, sources and its earliest time in Jerusalem.',
@@ -3589,6 +3593,7 @@ en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
  sourcesTitle:'About the sources',sourcesText:'The calendar is built on traditional sources: Torah, Mishnah, Talmud and Rambam. Detailed explanations link to WikiMikdash, published by the Temple Institute. Every quote marked ✓ was checked against the original text, and anything not yet checked is clearly marked. Where there is a dispute, the card says so.',
  timesTitle:'About the times',timesText:'Times are calculated for Jerusalem for each date. In Settings you can choose the method (the Gra or the Magen Avraham, and how dawn is reckoned) and compare methods side by side.',
  langsTitle:'In five languages',langsText:'The interface is available in Hebrew, English, French, Spanish and Yiddish. Service names, explanations and sources appear in Hebrew until reviewed translations are added.',
+ prayerSrc:'From the Amidah, the blessing of Retzeh',
  dedTitle:'Dedication',dedText:'The Temple Calendar is dedicated in memory of our parents',dedPending:'Names to be added'},
 fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour après jour',
  heroText:'Le Calendrier du Temple présente, pour chaque jour, l’ordre du service au Beit HaMikdash : du prélèvement des cendres à l’aube, en passant par le Tamid du matin et les sacrifices supplémentaires, jusqu’à l’encens et l’allumage de la Ménorah l’après-midi. Chaque service est résumé, avec une explication, ses sources et son horaire le plus tôt à Jérusalem.',
@@ -3598,6 +3603,7 @@ fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour apr
  sourcesTitle:'Les sources',sourcesText:'Le calendrier repose sur des sources traditionnelles : Torah, Michna, Talmud et Rambam. Les explications détaillées renvoient à WikiMikdash, publié par l’Institut du Temple. Chaque citation marquée ✓ a été vérifiée dans le texte original, et ce qui n’a pas encore été vérifié est clairement signalé. Lorsqu’il existe une controverse, la fiche l’indique.',
  timesTitle:'Les horaires',timesText:'Les horaires sont calculés pour Jérusalem à chaque date. Dans les réglages, vous pouvez choisir la méthode (le Gaon de Vilna ou le Maguen Avraham, et le calcul de l’aube) et comparer les méthodes.',
  langsTitle:'En cinq langues',langsText:'L’interface est disponible en hébreu, anglais, français, espagnol et yiddish. Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.',
+ prayerSrc:'Extrait de la Amida, bénédiction de Retsé',
  dedTitle:'Dédicace',dedText:'Le Calendrier du Temple est dédié à la mémoire de nos parents',dedPending:'Les noms seront ajoutés'},
 es:{navHome:'Inicio',navCal:'Calendario',heroTitle:'El Beit HaMikdash, día a día',
  heroText:'El Calendario del Templo muestra, para cada día, el orden del servicio en el Beit HaMikdash: desde la retirada de las cenizas al amanecer, pasando por el Tamid de la mañana y las ofrendas adicionales, hasta el incienso y el encendido de la Menorá por la tarde. Cada servicio aparece resumido, con una explicación, sus fuentes y su hora más temprana en Jerusalén.',
@@ -3607,6 +3613,7 @@ es:{navHome:'Inicio',navCal:'Calendario',heroTitle:'El Beit HaMikdash, día a d�
  sourcesTitle:'Sobre las fuentes',sourcesText:'El calendario se basa en fuentes tradicionales: Torá, Mishná, Talmud y Rambam. Las explicaciones detalladas enlazan a WikiMikdash, publicado por el Instituto del Templo. Cada cita marcada con ✓ se verificó con el texto original, y lo que aún no se ha verificado está claramente señalado. Cuando hay una controversia, la ficha lo indica.',
  timesTitle:'Sobre los horarios',timesText:'Los horarios se calculan para Jerusalén en cada fecha. En Ajustes puede elegir el método (el Gaón de Vilna o el Maguén Avraham, y el cálculo del alba) y comparar los métodos.',
  langsTitle:'En cinco idiomas',langsText:'La interfaz está disponible en hebreo, inglés, francés, español e ídish. Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.',
+ prayerSrc:'De la Amidá, bendición de Retsé',
  dedTitle:'Dedicatoria',dedText:'El Calendario del Templo está dedicado a la memoria de nuestros padres',dedPending:'Los nombres se añadirán próximamente'},
 yi:{navHome:'היים',navCal:'דער לוח',heroTitle:'דער בית המקדש, טאָג נאָך טאָג',
  heroText:'דער לוח המקדש ווײַזט פֿאַר יעדן טאָג דעם סדר העבודה אינעם בית המקדש: פֿון תרומת הדשן בײַ עלות השחר, דורך דעם תמיד של שחר און די מוספֿים, ביז דער קטורת און דעם אָנצינדן די נרות בין הערביים. יעדע עבודה ווערט געוויזן אין קורצן, מיט אַ דערקלערונג, מקורות און דער פֿריִסטער צײַט אין ירושלים.',
@@ -3616,8 +3623,11 @@ yi:{navHome:'היים',navCal:'דער לוח',heroTitle:'דער בית המקד�
  sourcesTitle:'וועגן די מקורות',sourcesText:'דער לוח איז געבויט אויף טראַדיציאָנעלע מקורות: תורה, משנה, תלמוד און רמב״ם. די ברייטערע דערקלערונגען פֿירן צו וויקימקדש פֿון מכון המקדש. יעדער ציטאַט מיט ✓ איז איבערגעקוקט מיטן אָריגינעלן טעקסט, און וואָס איז נאָך נישט איבערגעקוקט איז קלאָר אָנגעצייכנט. ווען עס איז דאָ אַ מחלוקת, שטייט עס אין דער קאַרטל.',
  timesTitle:'וועגן די זמנים',timesText:'די זמנים ווערן אויסגערעכנט פֿאַר ירושלים פֿאַר יעדער דאַטע. אין די איינשטעלונגען קען מען קלײַבן די שיטה (דער גר״א אָדער דער מגן אברהם, און דער שיעור פֿון עלות השחר) און פֿאַרגלײַכן די שיטות.',
  langsTitle:'אין פֿינף שפּראַכן',langsText:'דער אינטערפֿייס איז פֿאַראַן אויף לשון־קודש, ענגליש, פֿראַנצייזיש, שפּאַניש און ייִדיש. די נעמען פֿון די עבודות, די דערקלערונגען און די מקורות ווערן געוויזן אויף לשון־קודש ביז מע וועט צוגעבן איבערגעקוקטע איבערזעצונגען.',
+ prayerSrc:'פֿון דער שמונה־עשרה, ברכת רצה',
  dedTitle:'הקדשה',dedText:'דער לוח המקדש איז געווידמעט לעילוי נשמת אונדזערע עלטערן',dedPending:'די נעמען וועלן צוגעגעבן ווערן'}
 };
+const PRAYER = "רְצֵה ה' אֱלֹהֵינוּ בְּעַמְּךָ יִשְׂרָאֵל וּבִתְפִלָּתָם, וְהָשֵׁב אֶת הָעֲבוֹדָה לִדְבִיר בֵּיתֶךָ...";
+const PRAYER_URL = 'https://www.sefaria.org/Siddur_Ashkenaz%2C_Weekday%2C_Shacharit%2C_Amidah%2C_Temple_Service.1?lang=he';
 const st = k => (SITE[LANG]&&SITE[LANG][k]!==undefined) ? SITE[LANG][k] : SITE.he[k];
 /* DEDICATION: names as Larry gives them (Hebrew with father's name). Empty until provided; the page shows a clear placeholder. */
 const DEDICATION = { names: ["יעקב פסח חזקיהו בן קלמן זאב ופייגע שארץ ז״ל", "שרה יוכבד בת אליהו יהודה וגולדה ריבה שארץ ז״ל", "מאיר בן הרב שלום ומזל שמעי ז״ל", "שושנה בת אהרון ושרה שמעי ז״ל"] };
@@ -3636,7 +3646,7 @@ function renderHome(){
       <div class="hero-cta"><button class="cta" id="ctaToday">${esc(st('ctaToday'))}</button><button class="btn" id="ctaMonth">${esc(st('ctaMonth'))}</button></div>
     </section>
     <div class="hgrid">
-      ${card(st('whyTitle'),st('whyText'))}
+      <section class="hcard"><h2>${esc(st('whyTitle'))}</h2><p>${esc(st('whyText'))}</p><blockquote class="prayer" lang="he" dir="rtl">${esc(PRAYER)}<cite><a href="${PRAYER_URL}" target="_blank" rel="noopener">${esc(st('prayerSrc'))}</a></cite></blockquote></section>
       <section class="hcard"><h2>${esc(st('howTitle'))}</h2><ol class="how">${st('how').map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
       ${card(st('sourcesTitle'),st('sourcesText'))}
       ${card(st('timesTitle'),st('timesText'))}
