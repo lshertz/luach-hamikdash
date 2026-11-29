@@ -3571,8 +3571,7 @@ function openDetail(id){
     ${a.textStatus!=='reviewed'?`<div class="draftbox">${esc(t('draftText'))}</div>`:''}
     <h4>${esc(t('sources'))}</h4>
     ${srcs.length?srcs.map(s=>srcBlock(s, s.verified?`<span class="chip ok">${esc(t('verifiedText'))}</span>`:`<span class="chip pending">${esc(t('notVerified'))}</span>`)).join(''):`<div class="draftbox">${esc(t('noSources'))}</div>`}
-    <h4>${esc(t('video'))}</h4>
-    ${a.media.length?a.media.map(m=>`<div class="src"><a href="${esc(m.url)}" target="_blank" rel="noopener">▶ ${esc(m.title)}</a><div class="meta">${esc(m.by||'')}</div></div>`).join(''):`<div class="video-slot">${esc(t('videoSlot'))}</div>`}`;
+    ${(a.media||[]).length?`<h4>${esc(t('video'))}</h4>${a.media.map(m=>`<div class="src"><a href="${esc(m.url)}" target="_blank" rel="noopener">▶ ${esc(m.title)}</a><div class="meta">${esc(m.by||'')}</div></div>`).join('')}`:''}`;
   dr.hidden=false; document.getElementById('scrim').hidden=false;
   document.getElementById('dClose').focus();
 }
