@@ -24,7 +24,7 @@ Only traditional sources are used. Classical texts (Mishnah, Gemara, Rambam and 
 
 ## Data format
 
-Each activity has: `id`, `title`, `phase`, `order`, `days`, `icon`, `place`, `who`, `summary`, `detail`, `textStatus`, `sources[]`, `learnMore[]`, `earliest`, `earliestOn`, `replaces`, `media[]`, and `i18n`. The full description is in the project's `data-format.md`.
+Each activity has: `id`, `title`, `phase`, `order`, `days`, `icon`, `place`, `who`, `summary`, `detail`, `textStatus`, `sources[]`, `learnMore[]`, `earliest`, `earliestOn`, `replaces`, `media[]`, and `i18n`. The full description is in [docs/data-format.md](docs/data-format.md).
 
 ## Deployment (Cloudflare Pages)
 
