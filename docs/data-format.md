@@ -8,7 +8,7 @@ The page (`public/index.html`) renders whatever is in its embedded JSON (`<scrip
 | `id` | stable kebab-case id, e.g. `terumat-hadeshen` |
 | `title` | Hebrew name shown on the card |
 | `phase` | one of `prep`, `shachar`, `musaf`, `erev` (groups on the page; can add more) |
-| `order` | number; sort key within its phase (the page sorts by phase first, then order). Regular `tamid-erev` is 620 and `ketoret-hadlaka` 680 so Yom Kippur and erev Pesach steps slot around them |
+| `order` | number; sort key within its phase (the page sorts by phase first, then order). Regular `tamid-erev` is 620 and `ketoret-erev` 680 and `hadlakat-nerot` 685 so Yom Kippur and erev Pesach steps slot around them |
 | `days` | day types that include it: `all`, `shabbat`, `roshchodesh`, `chag`, or a specific day: `rosh-hashana`, `yom-kippur`, `erev-pesach`, `omer`, `sukkot`, `pesach`, `shavuot`, `shemini-atzeret`, `shvii-pesach`, `chol-hamoed-pesach`, `chol-hamoed-sukkot` (plain `chol-hamoed` is ambiguous, so it was split when merging) |
 | `icon` | `fire`, `wood`, `altar`, `menorah`, `incense`, `lamb`, `flour`, `bread`, `wine`, `moon` |
 | `place`, `who` | where in the Mikdash, who performs it |
@@ -26,7 +26,7 @@ A source used by many activities can go in `sharedSources` and be referenced as 
 
 ## Sources
 
-Sefaria links point to the Hebrew text only (`?lang=he`), never to translations, source sheets or modern commentary.
+Sefaria links are stored with `?lang=he` and never point to source sheets or modern commentary. In the English, French and Spanish interface the page opens them bilingual (`?lang=bi`).
 
 ## Languages
 
@@ -35,4 +35,10 @@ Interface strings live in the page's `I18N` and `SITE` tables (he, en, fr, es, y
 - on phases: `i18n: {en: {title, sub}}`
 - on earliest-time rules: `i18n: {en: {display, note}}`
 
+All 64 activities, the phases and the earliest-time rules have English (`en`). The English follows the terms of Orthodox translations on Sefaria: the Koren Talmud Bavli (William Davidson edition), Rabbi Eliyahu Touger's Mishneh Torah (Moznaim) and the Koren Jerusalem Bible. Source references are shown in English, derived from the Hebrew `ref` (for example `משנה יומא ג, ה` → Mishnah Yoma 3:5); quotations stay in Hebrew.
+
 Hebrew content fields must be in Hebrew.
+
+## Printing
+
+Day and month sheets each fit one page. The paper is US Letter for visitors in the United States (locale region US and a US time zone) and A4 everywhere else; the viewer can choose A4 or Letter in settings.
