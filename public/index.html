@@ -84,7 +84,7 @@ body:not(.show-z) .z-only{display:none!important}
 .sky .phases{display:flex;gap:4px;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.95;margin-bottom:8px}
 .sky .phases span{flex:var(--n) 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .sky .dots{display:flex;gap:4px}
-.sky .dots button{flex:1 1 0;min-width:0;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.55);background:rgba(15,20,35,.28);color:#fff;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.sky .dots button{flex:1 1 0;min-width:0;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.55);background:rgba(15,20,35,.4);color:#fff;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
 .sky .dots button.extra{background:rgba(120,30,60,.55);border-color:#fff}
 .sky .dots button:hover{background:rgba(15,20,35,.5)}
 .sky-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:8px 2px 0}
@@ -265,7 +265,7 @@ body.home .cal-only{display:none!important}
 .ypop button:hover,.ypop button:focus-visible{background:var(--bg)}
 .ypop .yi{color:var(--techelet);display:inline-grid}.ypop .yi svg{width:18px;height:18px}
 .ypop .ypop-all{font-family:var(--body);font-size:13px;font-weight:600;color:var(--techelet);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:2px}
-.sky .dots button.ygroup{border-style:dashed;background:rgba(255,255,255,.18)}
+.sky .dots button.ygroup{border-style:dashed;background:rgba(15,20,35,.3)}
 .sky-legend .lg-y{border:1px dashed var(--techelet)!important;background:transparent}
 .ysub{grid-column:1/-1;margin-top:8px}.ysub h3{font-family:var(--title);font-size:19px;margin:0}.ysub p{margin:0;color:var(--muted);font-size:14px}
 .anchor{grid-column:1/-1;height:0;scroll-margin-top:80px}
@@ -4660,6 +4660,38 @@ function earliestText(a){
 
 /* @core:end */
 
+
+/* ---------- Sky colors: the strip follows that day's real sky in Jerusalem ----------
+   Each step gets a time (its earliest time, or its usual time when there is one), kept in order along the strip;
+   steps that share a time are spread evenly up to the next known time (the morning tamid no later than sunrise;
+   the group of private offerings sits at midday, since they are brought between the two tamids). The color comes from where that time falls
+   against the day's dawn, sunrise, midday, sunset and nightfall. */
+function skyGrad(phases, dir, dark){
+  const Z=zmanim(cur), M=60000;
+  const steps=[]; phases.forEach(p=>{ let y=false; p.items.forEach(a=>{ if(a.kind==='yachid'){ if(y) return; y=true; } steps.push({a,ph:p.id}); }); });
+  const n=steps.length; if(!n) return '';
+  let T=steps.map(({a,ph})=>{ let x=usual(a,Z) ?? earliest(a,Z);
+    if(a.kind==='yachid') x=Math.max(x??0,Z.chatzot);   /* private offerings span the day between the two tamids */
+    if(ph==='musaf' && x!=null) x=Math.max(x,Z.netz);
+    if(a.latest && a.latest.nextDay) x=Math.max(x??0,Z.tzeit);
+    return x; });
+  for(let i=0;i<n;i++){ if(T[i]==null) T[i]=i?T[i-1]:Z.alot; if(i&&T[i]<T[i-1]) T[i]=T[i-1]; }
+  for(let i=0;i<n;){ let j=i; while(j+1<n&&T[j+1]===T[i]) j++;
+    const cap={prep:Z.alot,shachar:Z.netz}[steps[j].ph] ?? Infinity;
+    const nx = j+1<n ? Math.min(T[j+1],Math.max(cap,T[i])) : null; if(nx!=null && j>i){ for(let k=i;k<=j;k++) T[k]=T[i]+(nx-T[i])*(k-i)/(j-i+1); } i=j+1; }
+  const N='#1E2A55', D='#3E3B72', R='#B8506A', O='#D8623E', A='#E1913A', G='#D4A63A', Y='#DDB648';
+  const K=[[Z.alot-40*M,N],[Z.alot,D],[Z.netz-20*M,R],[Z.netz,O],[Z.netz+45*M,A],[Z.netz+120*M,G],[Z.chatzot,Y],
+           [Z.shkia-120*M,G],[Z.shkia-45*M,A],[Z.shkia,O],[Z.shkia+20*M,R],[Z.tzeit,D],[Z.tzeit+40*M,N]];
+  const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const col=t=>{ let c;
+    if(t<=K[0][0]) c=hx(N); else if(t>=K[K.length-1][0]) c=hx(N);
+    else for(let i=1;i<K.length;i++) if(t<=K[i][0]){ const [t0,c0]=K[i-1],[t1,c1]=K[i], f=(t-t0)/((t1-t0)||1), a=hx(c0), b=hx(c1); c=a.map((v,k)=>v+(b[k]-v)*f); break; }
+    if(dark) c=c.map(v=>v*.62);
+    return `rgb(${c.map(Math.round).join(',')})`; };
+  const stops=T.map((x,i)=>`${col(x)} ${((i+.5)/n*100).toFixed(1)}%`);
+  return `linear-gradient(to ${dir},${col(T[0])} 0%,${stops.join(',')},${col(T[n-1])} 100%)`;
+}
+const isDark=()=>{ const th=document.documentElement.dataset.theme; return th==='dark' || (th!=='light' && matchMedia('(prefers-color-scheme: dark)').matches); };
 /* ---------- Viewer options ---------- */
 const opt={secular:false,zmanim:true,method:'gra',alot:'m72',cmp:'',lang:'he'};
 try{Object.assign(opt,JSON.parse(localStorage.getItem('luach-opt')||'{}'))}catch(e){}
@@ -4774,7 +4806,7 @@ function renderDay(){
       </div>
       <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${t('nextArrow')}</button>
     </div>
-    <div class="skywrap"><div class="sky" aria-label="${esc(t('skyAria'))}">
+    <div class="skywrap"><div class="sky" style="background:${skyGrad(phases,RTL.has(LANG)?'left':'right',isDark())}" aria-label="${esc(t('skyAria'))}">
       <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${stripFor(p).length}">${phaseTitle(p)[0]}</button>`).join('')}</div>
       <div class="dots">${phases.flatMap(stripFor).map(a=>a.group?`<button data-ypop="${a.id}" class="ygroup" aria-haspopup="true" aria-expanded="false" aria-controls="pop-${a.id}" aria-label="${esc(t('yachidTitle'))}">${icon('dove')}<span>${esc(t('yachidShort'))}</span></button>`:`${nowIdx>=0&&list[nowIdx]===a?'<i class="nowpin" aria-hidden="true"></i>':''}<button data-jump="c-${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}" aria-label="${numbered.get(a.id)}. ${esc(c(a,'title'))}">${icon(a.icon)}<span>${numbered.get(a.id)}</span></button>`).join('')}</div>
     </div>
@@ -4846,7 +4878,7 @@ function daySheet(){
       <div class="s-sub">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}${info.labels.length?' · '+esc(info.labels.map(labelText).join(' · ')):''}${opt.secular?' · '+esc(secular(cur)):''}</div>
       ${opt.zmanim?`<div class="s-sub">${esc(t('sheetZ',methodName(opt.method),tl('alotsShort',opt.alot)))}${ZKEYS.map(k=>`${esc(tl('z',k))} ${hm(Z[k])}`).join(' · ')}</div>`:''}</div>
       <div class="s-brand">${esc(t('appName'))}</div></div>
-    <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>a.kind==='yachid'?`<span class="y">${icon('dove')}<i>${esc(t('yachidShort'))}</i></span>`:`<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${pub.indexOf(a)+1}</i></span>`).join('')}</div></div>`).join('')}</div>
+    <div class="s-strip" style="background:${skyGrad(phases,RTL.has(LANG)?'left':'right',false)}">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>a.kind==='yachid'?`<span class="y">${icon('dove')}<i>${esc(t('yachidShort'))}</i></span>`:`<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${pub.indexOf(a)+1}</i></span>`).join('')}</div></div>`).join('')}</div>
     ${phases.map(p=>`<h3>${p.id==='musaf'&&p.items.every(a=>a.kind==='yachid')?esc(t('yachidTitle')):heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.filter((a,i)=>!(p.id==='musaf'&&a.kind==='yachid')||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>{
       if(p.id==='musaf'&&a.kind==='yachid'){ const ys=p.items.filter(x=>x.kind==='yachid'); return `<li class="y"><span class="s-n">◇</span><span class="s-ic">${icon('dove')}</span><span class="s-tx"><b>${esc(t('yachidTitle'))}</b> <span class="s-t">${esc(t('betweenTamids'))}</span> — ${ys.map(y=>heSpan(y.title,y,'title')).join(' · ')}</span></li>`; }
       n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
