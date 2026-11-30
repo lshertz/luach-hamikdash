@@ -13,7 +13,9 @@ const jDate = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digi
 
 const utc = (y, m, d) => new Date(Date.UTC(y, m, d, 12));
 const iso = d => d.toISOString().slice(0, 10);
-const pageUrl = d => `${SITE}/#d-${iso(d).replace(/-/g, '')}`;
+const pageUrl = (d, id) => `${SITE}/#d-${iso(d).replace(/-/g, '')}${id ? '/' + id : ''}`;
+// Restriction notes not yet checked against a source are never published.
+const restrictions = (a, lang) => (a.restrictions || []).filter(r => !r.unverified).map(r => (r.i18n && r.i18n[lang]) || r.he);
 
 function parseDate(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
@@ -68,7 +70,9 @@ function day(d, o, full) {
   const info = C.dayInfo(d);
   C.setDay(info);
   const Z = C.zmanim(d, o.method, o.alot);
-  const list = C.schedule(info);
+  const all = C.schedule(info);
+  const list = all.filter(a => a.kind !== 'note'), notes = all.filter(a => a.kind === 'note');
+  const off = C.blocked ? C.blocked(info) : [];
   const out = {
     date: iso(d),
     weekday: info.wd,
@@ -78,7 +82,7 @@ function day(d, o, full) {
     url: pageUrl(d),
     count: list.length,
   };
-  if (!full) { out.services = list.map(a => ({ id: a.id, title: C.c(a, 'title'), special: C.isExtra(a), time: time(C.earliest(a, Z))?.jerusalem ?? null })); return out; }
+  if (!full) { out.services = list.map(a => ({ id: a.id, title: C.c(a, 'title'), kind: a.kind || 'fixed', special: C.isExtra(a), time: time(C.earliest(a, Z))?.jerusalem ?? null })); return out; }
   out.method = { hours: o.method, alot: o.alot };
   out.zmanim = Object.fromEntries([...C.ZKEYS, 'chatzot-layla', 'night-start'].map(k => [k, time(Z[k])]));
   out.phases = C.D.phases.filter(p => list.some(a => a.phase === p.id)).map(p => ({ id: p.id, title: C.c(p, 'title'), sub: C.c(p, 'sub') }));
@@ -92,7 +96,11 @@ function day(d, o, full) {
     place: C.c(a, 'place'),
     who: C.c(a, 'who'),
     icon: a.icon,
+    kind: a.kind || 'fixed',
     special: C.isExtra(a),
+    window: a.window || null,
+    restrictions: restrictions(a, o.lang),
+    url: pageUrl(d, a.id),
     earliest: ruleOut(C.rule(a), a, Z, o.lang),
     usual: time(C.usual(a, Z)),
     sources: a.sources.map(src),
@@ -100,6 +108,8 @@ function day(d, o, full) {
     media: a.media || [],
     textStatus: a.textStatus || null,
   }));
+  out.notes = notes.map(a => ({ id: a.id, title: C.c(a, 'title'), summary: C.c(a, 'summary'), restrictions: restrictions(a, o.lang), sources: a.sources.map(src), url: pageUrl(d, a.id) }));
+  out.notToday = off.map(a => ({ id: a.id, title: C.c(a, 'title'), kind: a.kind || 'fixed', restrictions: restrictions(a, o.lang), sources: a.sources.map(src) }));
   out.copyright = '© 2026 Shertz Consulting';
   return out;
 }
@@ -108,7 +118,8 @@ function activity(a, lang) {
   return {
     id: a.id, phase: a.phase, order: a.order, days: a.days, replaces: a.replaces || [],
     title: C.c(a, 'title'), summary: C.c(a, 'summary'), detail: C.c(a, 'detail'), place: C.c(a, 'place'), who: C.c(a, 'who'),
-    icon: a.icon, sources: a.sources.map(src), learnMore: a.learnMore || [], media: a.media || [], textStatus: a.textStatus || null,
+    icon: a.icon, kind: a.kind || 'fixed', window: a.window || null, notOn: a.notOn || [], years: a.years || null,
+    restrictions: restrictions(a, lang), sources: a.sources.map(src), learnMore: a.learnMore || [], media: a.media || [], textStatus: a.textStatus || null,
   };
 }
 

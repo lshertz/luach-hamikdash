@@ -30,6 +30,8 @@ ${core}
 export default {
   D, ACT, byId, I18N, MONTHS, MONTHS_LAT, PH, METHODS, ALOTS, ZKEYS, NIGHT,
   t, tl, c, gem, heb, dayInfo, schedule, zmanim, rule, earliest, usual, isExtra,
+  // Helpers that newer versions of the page may add; null when the page doesn't define them.
+  blocked: typeof blocked === 'function' ? blocked : null,
   setLang(l){ LANG = I18N[l] ? l : 'he'; },
   setDay(info){ curInfo = info; },
 };

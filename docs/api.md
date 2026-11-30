@@ -82,6 +82,10 @@ Dates are civil dates. The service listed is the service of that day, which is t
 ```
 
 - `services` are in the order they were done. `special` is true for a step that is not part of every day.
+- `kind` is `fixed` for the set order of the day, and `yachid` for offerings brought by individuals, which had no fixed place in that order. Where the sources give a time range, it is in `window`. `restrictions` lists the day rules that apply to the step.
+- `url` on each service opens that step on the site.
+- `notes` are things that applied that day without being a step of the service (for example, separating terumot and maasrot).
+- `notToday` lists the offerings and tasks that may not be done on that day (for example, a private offering on Shabbat), with the reason in `restrictions` and its sources.
 - `earliest` is the earliest time the step could be done on that date in Jerusalem. `after` names the step it must follow, and the time is then a lower bound. `usual` is the usual time, where the sources give one.
 - `zmanim` gives `alot`, `netz`, `chatzot`, `mincha-gedola`, `shkia`, `tzeit`, and for the night before, `chatzot-layla` and `night-start`.
 - Times are in two forms: `utc` (ISO 8601) and `jerusalem` (HH:MM, Israel time). Sun times are computed for Jerusalem and are accurate to about a minute.
@@ -89,7 +93,7 @@ Dates are civil dates. The service listed is the service of that day, which is t
 
 ## A month or range (summary)
 
-Each day in `month` and `range` has `date`, `weekday`, `hebrewDate`, `dayTypes`, `labels`, `url`, `count`, and `services` as a short list of `{id, title, special, time}`.
+Each day in `month` and `range` has `date`, `weekday`, `hebrewDate`, `dayTypes`, `labels`, `url`, `count`, and `services` as a short list of `{id, title, kind, special, time}`.
 
 ## Errors and caching
 
