@@ -12,7 +12,54 @@ The simplest way for another calendar to show the avodah of a day is a link:
 https://luachhamikdash.org/day/2026-12-01
 ```
 
-It opens the site on that day. The direct form `https://luachhamikdash.org/#d-20261201` works too.
+It opens the site on that day. A Hebrew date works too: `https://luachhamikdash.org/hebrew/5787/kislev/21`. So does the direct form `https://luachhamikdash.org/#d-20261201`.
+
+### Adding a button to another calendar
+
+A calendar site such as Hebcal or MyZmanim can put a button on each day that opens that day's service on לוח המקדש. Paste this where the site shows a day, and fill in the date that the visitor has selected:
+
+```html
+<!-- Button: the service in the Beit HaMikdash on the selected day -->
+<a class="luach-hamikdash-btn" href="https://luachhamikdash.org/day/2026-12-01" target="_blank" rel="noopener"
+   style="display:inline-block;padding:.45em .9em;border-radius:8px;background:#2C5A86;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none">
+  סדר העבודה בבית המקדש
+</a>
+```
+
+If the site works with Hebrew dates, use the Hebrew-date link instead:
+
+```html
+<a class="luach-hamikdash-btn" href="https://luachhamikdash.org/hebrew/5787/kislev/21" target="_blank" rel="noopener">סדר העבודה בבית המקדש</a>
+```
+
+When the selected day changes in the page itself, set the link from a script:
+
+```html
+<a id="luachBtn" target="_blank" rel="noopener">סדר העבודה בבית המקדש</a>
+<script>
+  // Call this whenever the visitor picks a day. date is a JavaScript Date.
+  function setLuachDay(date) {
+    const ymd = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+    document.getElementById('luachBtn').href = 'https://luachhamikdash.org/day/' + ymd;
+  }
+  setLuachDay(new Date());
+</script>
+```
+
+To show a summary next to the button (for example the number of steps, or the day's special offerings), fetch `https://luachhamikdash.org/api/v1/day/YYYY-MM-DD` and use `labels`, `count` and `services`:
+
+```html
+<div id="luachSummary"></div>
+<script>
+  fetch('https://luachhamikdash.org/api/v1/day/2026-12-01?lang=en')
+    .then(r => r.json())
+    .then(d => {
+      const special = d.services.filter(s => s.special).map(s => s.title);
+      document.getElementById('luachSummary').textContent =
+        d.hebrewDate.label + ': ' + d.count + ' steps' + (special.length ? ' · ' + special.join(', ') : '');
+    });
+</script>
+```
 
 ## Endpoints
 
@@ -22,16 +69,16 @@ It opens the site on that day. The direct form `https://luachhamikdash.org/#d-20
 | `GET /api/v1/today` | The full service for today's date in Jerusalem |
 | `GET /api/v1/day/YYYY-MM-DD` | The full service for one day |
 | `GET /api/v1/hebrew/YEAR/MONTH/DAY` | The same, by Hebrew date, e.g. `/hebrew/5787/kislev/25`. Months: `tishrei`, `cheshvan`, `kislev`, `tevet`, `shevat`, `adar`, `adar-1`, `adar-2`, `nisan`, `iyar`, `sivan`, `tamuz`, `av`, `elul`. In a leap year, `adar` means Adar II |
-| `GET /api/v1/month/YYYY-MM` | A summary of every day in a civil month |
+| `GET /api/v1/month/YYYY-MM` | A summary of every day in a secular month |
 | `GET /api/v1/range?from=YYYY-MM-DD&to=YYYY-MM-DD` | A summary for up to 62 days. Add `&full=1` for the full service of each day |
 | `GET /api/v1/activities` | Every activity in the calendar, with its sources |
 | `GET /api/v1/activities/{id}` | One activity |
 
-### Civil dates and the Hebrew day
+### Secular dates and the Hebrew day
 
-A civil date stands for the Hebrew date whose daytime falls on it. For example, 2026-12-05 is 25 Kislev 5787. That Hebrew day begins at nightfall on the evening of 2026-12-04 and ends at nightfall on 2026-12-05. The response gives these times in `hebrewDay` (`begins`, `sunset`, `ends`).
+A secular date stands for the Hebrew date whose daytime falls on it. For example, 2026-12-05 is 25 Kislev 5787. That Hebrew day begins at nightfall on the evening of 2026-12-04 and ends at nightfall on 2026-12-05. The response gives these times in `hebrewDay` (`begins`, `sunset`, `ends`).
 
-The response lists the service of that Hebrew day, including what is done in the night at its start. Those steps are marked `nightBefore`, for example the reaping of the omer or the Yom Kippur lottery from midnight. Anything done after nightfall on the civil date belongs to the next Hebrew day, so it is in the response for the next civil date.
+The response lists the service of that Hebrew day, including what is done in the night at its start. Those steps are marked `nightBefore`, for example the reaping of the omer or the Yom Kippur lottery from midnight. Anything done after nightfall on the secular date belongs to the next Hebrew day, so it is in the response for the next secular date.
 
 ### Parameters
 

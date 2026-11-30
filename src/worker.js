@@ -25,12 +25,12 @@ function parseDate(s) {
 }
 const todayJerusalem = () => parseDate(jDate.format(new Date()));
 
-// Hebrew date to civil date: /api/v1/hebrew/5787/kislev/25. Month names as on hebcal-style slugs.
+// Hebrew date to secular date: /api/v1/hebrew/5787/kislev/25. Month names in Latin letters, e.g. kislev, adar-1.
 const HMONTH = { tishrei: 'Tishri', tishri: 'Tishri', cheshvan: 'Heshvan', heshvan: 'Heshvan', marcheshvan: 'Heshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat',
   adar: 'Adar', 'adar-1': 'Adar I', 'adar-i': 'Adar I', 'adar-2': 'Adar II', 'adar-ii': 'Adar II', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamuz', tammuz: 'Tamuz', av: 'Av', elul: 'Elul' };
 function fromHebrew(hy, slug, hd) {
   const want = HMONTH[slug]; if (!want || hd < 1 || hd > 30) return null;
-  // Tishrei of year hy falls in September or October of civil year hy - 3761.
+  // Tishrei of year hy falls in September or October of secular year hy - 3761.
   let d = utc(hy - 3761, 8, 1);
   for (let i = 0; i < 400; i++, d = utc(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1)) {
     const h = C.heb(d);
@@ -219,6 +219,9 @@ export default {
     // Friendly day links for other calendars: /day/2026-12-01 opens that day on the site.
     const m = /^\/day\/(\d{4}-\d{2}-\d{2})\/?$/.exec(url.pathname);
     if (m && parseDate(m[1])) return Response.redirect(`${url.origin}/#d-${m[1].replace(/-/g, '')}`, 302);
+    // The same by Hebrew date: /hebrew/5787/kislev/25.
+    const h = /^\/hebrew\/(\d{4})\/([A-Za-z0-9-]+)\/(\d{1,2})\/?$/.exec(url.pathname);
+    if (h) { const d = fromHebrew(+h[1], h[2].toLowerCase(), +h[3]); if (d) return Response.redirect(`${url.origin}/#d-${iso(d).replace(/-/g, '')}`, 302); }
     return env.ASSETS.fetch(request);
   },
 };
