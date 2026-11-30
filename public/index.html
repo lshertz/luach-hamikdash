@@ -257,6 +257,13 @@ body.home .cal-only{display:none!important}
 .card.yachid .ico{background:var(--bg);color:var(--techelet)}
 .chip.yach{background:transparent;border-style:dashed;color:var(--techelet);border-color:var(--techelet)}
 .chip.no{background:#FBEAEA;color:var(--shani);border-color:transparent}
+.skywrap{position:relative}
+.ypop{position:absolute;z-index:5;min-width:220px;max-width:min(320px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;display:grid;gap:2px}
+.ypop-h{font-size:12px;font-weight:700;color:var(--muted);padding:4px 8px}
+.ypop button{display:flex;align-items:center;gap:8px;text-align:start;background:none;border:0;border-radius:8px;padding:7px 8px;font-family:var(--display);font-size:16px;font-weight:700;color:var(--ink);width:100%}
+.ypop button:hover,.ypop button:focus-visible{background:var(--bg)}
+.ypop .yi{color:var(--techelet);display:inline-grid}.ypop .yi svg{width:18px;height:18px}
+.ypop .ypop-all{font-family:var(--body);font-size:13px;font-weight:600;color:var(--techelet);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:2px}
 .sky .dots button.ygroup{border-style:dashed;background:rgba(255,255,255,.18)}
 .sky-legend .lg-y{border:1px dashed var(--techelet)!important;background:transparent}
 .ysub{grid-column:1/-1;margin-top:8px}.ysub h3{font-family:var(--title);font-size:19px;margin:0}.ysub p{margin:0;color:var(--muted);font-size:14px}
@@ -308,6 +315,8 @@ body.home .cal-only{display:none!important}
   .sky .dots{gap:2px}
   .sky .dots button{height:30px;border-radius:6px;padding:0}
   .sky .dots button svg{display:none}
+  .sky .dots button.ygroup{flex-grow:1.6}
+  .sky .dots button.ygroup span{font-size:10px}
   .cards{gap:8px}
   .card{grid-template-columns:40px 1fr;gap:10px;padding:10px 12px}
   .card .ico{width:40px;height:40px;border-radius:8px}
@@ -4242,7 +4251,7 @@ const RTL = new Set(['he','yi']);
 const LOCALE = {he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es',yi:'he-IL'};
 const I18N = {
 he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש, יום אחר יום',
- viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'כשאדם מביא אותם: כל היום, אחרי תמיד של שחר ולפני תמיד של בין הערביים',betweenTamids:'בין התמידים',notToday:'לא מקריבים היום',restrictionsH:'הגבלות',notesTitle:'לידיעה',legendYachid:'קרבן יחיד, כשמביאים אותו',yachidChip:'קרבן יחיד',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
+ viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',yachidAll:'לכל קרבנות היחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'כשאדם מביא אותם: כל היום, אחרי תמיד של שחר ולפני תמיד של בין הערביים',betweenTamids:'בין התמידים',notToday:'לא מקריבים היום',restrictionsH:'הגבלות',notesTitle:'לידיעה',legendYachid:'קרבן יחיד, כשמביאים אותו',yachidChip:'קרבן יחיד',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
  datePickAria:'בחירת תאריך לועזי',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות לפי',alotLbl:'עלות השחר',cmpLbl:'הצגת שיטה נוספת להשוואה',none:'ללא',methodSources:'מקורות השיטות',
  weekdays:['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],weekdayFmt:'יום {0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום הכיפורים',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
@@ -4267,7 +4276,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  previewDay:'תצוגת הדפסה של היום (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',previewMonth:'תצוגת הדפסה של החודש (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',
  langNote:''},
 en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by day',
- viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',yachidShort:'private',yachidTitle:'Private offerings',yachidSub:'When someone brings one: any time of day, after the morning tamid and before the afternoon tamid',betweenTamids:'between the two tamid offerings',notToday:'Not brought today',restrictionsH:'Restrictions',notesTitle:'Good to know',legendYachid:'Private offering, when someone brings it',yachidChip:'Private offering',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
+ viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',yachidAll:'All private offerings ↓',yachidShort:'private',yachidTitle:'Private offerings',yachidSub:'When someone brings one: any time of day, after the morning tamid and before the afternoon tamid',betweenTamids:'between the two tamid offerings',notToday:'Not brought today',restrictionsH:'Restrictions',notesTitle:'Good to know',legendYachid:'Private offering, when someone brings it',yachidChip:'Private offering',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
  datePickAria:'Choose a civil date',optSecular:'Show the civil date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
  weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Shabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabbat',roshchodesh:'Rosh Chodesh','rosh-hashana':'Rosh Hashanah','yom-kippur':'Yom Kippur',sukkot:'Sukkot','chm-sukkot':'Chol HaMoed Sukkot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Erev Pesach',pesach:'Pesach','chm-pesach':'Chol HaMoed Pesach','shvii-pesach':'Seventh day of Pesach',shavuot:'Shavuot'},
@@ -4292,7 +4301,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  previewDay:'Print preview of the day (A4). On the full website this version prints directly from the browser.',previewMonth:'Print preview of the month (A4). On the full website this version prints directly from the browser.',
  langNote:'Service names, explanations and sources are shown in Hebrew until reviewed translations are added.'},
 fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour après jour',
- viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',yachidShort:'indiv.',yachidTitle:'Offrandes individuelles',yachidSub:'Quand quelqu’un en apporte : à toute heure, après le tamid du matin et avant le tamid de l’après-midi',betweenTamids:'entre les deux tamid',notToday:'Pas offert aujourd’hui',restrictionsH:'Restrictions',notesTitle:'À savoir',legendYachid:'Offrande individuelle, quand quelqu’un l’apporte',yachidChip:'Offrande individuelle',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
+ viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',yachidAll:'Toutes les offrandes individuelles ↓',yachidShort:'indiv.',yachidTitle:'Offrandes individuelles',yachidSub:'Quand quelqu’un en apporte : à toute heure, après le tamid du matin et avant le tamid de l’après-midi',betweenTamids:'entre les deux tamid',notToday:'Pas offert aujourd’hui',restrictionsH:'Restrictions',notesTitle:'À savoir',legendYachid:'Offrande individuelle, quand quelqu’un l’apporte',yachidChip:'Offrande individuelle',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
  datePickAria:'Choisir une date civile',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières selon',alotLbl:'Aube (alot hachahar)',cmpLbl:'Afficher aussi une autre méthode',none:'Aucune',methodSources:'Sources des méthodes',
  weekdays:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Chabbat',roshchodesh:'Roch Hodech','rosh-hashana':'Roch Hachana','yom-kippur':'Yom Kippour',sukkot:'Souccot','chm-sukkot':'Hol Hamoèd Souccot','shemini-atzeret':'Chemini Atséret','erev-pesach':'Veille de Pessah',pesach:'Pessah','chm-pesach':'Hol Hamoèd Pessah','shvii-pesach':'Septième jour de Pessah',shavuot:'Chavouot'},
@@ -4317,7 +4326,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  previewDay:'Aperçu avant impression du jour (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',previewMonth:'Aperçu avant impression du mois (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',
  langNote:'Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.'},
 es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, día a día',
- viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',yachidShort:'indiv.',yachidTitle:'Ofrendas individuales',yachidSub:'Cuando alguien trae una: a cualquier hora del día, después del tamid de la mañana y antes del tamid de la tarde',betweenTamids:'entre los dos tamid',notToday:'No se ofrece hoy',restrictionsH:'Restricciones',notesTitle:'Para saber',legendYachid:'Ofrenda individual, cuando alguien la trae',yachidChip:'Ofrenda individual',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
+ viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',yachidAll:'Todas las ofrendas individuales ↓',yachidShort:'indiv.',yachidTitle:'Ofrendas individuales',yachidSub:'Cuando alguien trae una: a cualquier hora del día, después del tamid de la mañana y antes del tamid de la tarde',betweenTamids:'entre los dos tamid',notToday:'No se ofrece hoy',restrictionsH:'Restricciones',notesTitle:'Para saber',legendYachid:'Ofrenda individual, cuando alguien la trae',yachidChip:'Ofrenda individual',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
  datePickAria:'Elegir una fecha civil',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales según',alotLbl:'Alba (alot hashajar)',cmpLbl:'Mostrar también otro método',none:'Ninguno',methodSources:'Fuentes de los métodos',
  weekdays:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Shabat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabat',roshchodesh:'Rosh Jodesh','rosh-hashana':'Rosh Hashaná','yom-kippur':'Yom Kipur',sukkot:'Sucot','chm-sukkot':'Jol Hamoed Sucot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Víspera de Pésaj',pesach:'Pésaj','chm-pesach':'Jol Hamoed Pésaj','shvii-pesach':'Séptimo día de Pésaj',shavuot:'Shavuot'},
@@ -4342,7 +4351,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  previewDay:'Vista previa de impresión del día (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',previewMonth:'Vista previa de impresión del mes (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',
  langNote:'Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.'},
 yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המקדש, טאָג נאָך טאָג',
- viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'ווען אַ מענטש ברענגט: דעם גאַנצן טאָג, נאָך דעם תמיד של שחר און פֿאַר דעם תמיד של בין הערביים',betweenTamids:'צווישן די צוויי תמידים',notToday:'היינט ברענגט מען ניט',restrictionsH:'באַגרענעצונגען',notesTitle:'צו וויסן',legendYachid:'אַ קרבן יחיד, ווען מען ברענגט אים',yachidChip:'קרבן יחיד',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
+ viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',yachidAll:'אַלע קרבנות יחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'ווען אַ מענטש ברענגט: דעם גאַנצן טאָג, נאָך דעם תמיד של שחר און פֿאַר דעם תמיד של בין הערביים',betweenTamids:'צווישן די צוויי תמידים',notToday:'היינט ברענגט מען ניט',restrictionsH:'באַגרענעצונגען',notesTitle:'צו וויסן',legendYachid:'אַ קרבן יחיד, ווען מען ברענגט אים',yachidChip:'קרבן יחיד',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
  datePickAria:'קלייבט אַ ציווילע דאַטע',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות לויט',alotLbl:'עלות השחר',cmpLbl:'ווײַזן נאָך אַ שיטה צום פֿאַרגלײַכן',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
  weekdays:['זונטיק','מאָנטיק','דינסטיק','מיטוואָך','דאָנערשטיק','פֿרײַטיק','שבת'],weekdayFmt:'{0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום כיפור',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
@@ -4644,7 +4653,7 @@ function renderDay(){
   const phases = D.phases.map(p=>({...p, items:main.filter(a=>a.phase===p.id)})).filter(p=>p.items.length);
   let n=0; const numbered = new Map(list.map(a=>[a.id,++n]));
   const extras = all.filter(a=>isExtra(a) && a.kind!=='note');
-  const stripFor = p => { let yDone=false; return p.items.map(a=>{ if(a.kind!=='yachid') return a; if(yDone) return null; yDone=true; return {group:true, id:'y-'+p.id, n:p.items.filter(x=>x.kind==='yachid').length}; }).filter(Boolean); };
+  const stripFor = p => { let yDone=false; return p.items.map(a=>{ if(a.kind!=='yachid') return a; if(yDone) return null; yDone=true; return {group:true, id:'y-'+p.id, items:p.items.filter(x=>x.kind==='yachid')}; }).filter(Boolean); };
   const phaseTitle = p => p.items.every(a=>a.kind==='yachid') && p.id==='musaf' ? [esc(t('yachidTitle')),esc(t('yachidSub'))] : [heSpan(p.title,p,'title'),heSpan(p.sub,p,'sub')];
   let nowIdx = -1; const nowMs = Date.now();
   if(opt.zmanim && key(cur)===key(todayD())){
@@ -4663,10 +4672,11 @@ function renderDay(){
       </div>
       <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${t('nextArrow')}</button>
     </div>
-    <div class="sky" aria-label="${esc(t('skyAria'))}">
+    <div class="skywrap"><div class="sky" aria-label="${esc(t('skyAria'))}">
       <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${stripFor(p).length}">${phaseTitle(p)[0]}</button>`).join('')}</div>
-      <div class="dots">${phases.flatMap(stripFor).map(a=>a.group?`<button data-jump="${a.id}" class="ygroup" title="${esc(t('yachidTitle'))}" aria-label="${esc(t('yachidTitle'))}">${icon('dove')}<span>${esc(t('yachidShort'))}</span></button>`:`${nowIdx>=0&&list[nowIdx]===a?'<i class="nowpin" aria-hidden="true"></i>':''}<button data-jump="c-${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}" aria-label="${numbered.get(a.id)}. ${esc(c(a,'title'))}">${icon(a.icon)}<span>${numbered.get(a.id)}</span></button>`).join('')}</div>
+      <div class="dots">${phases.flatMap(stripFor).map(a=>a.group?`<button data-ypop="${a.id}" class="ygroup" aria-haspopup="true" aria-expanded="false" aria-controls="pop-${a.id}" aria-label="${esc(t('yachidTitle'))}">${icon('dove')}<span>${esc(t('yachidShort'))}</span></button>`:`${nowIdx>=0&&list[nowIdx]===a?'<i class="nowpin" aria-hidden="true"></i>':''}<button data-jump="c-${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}" aria-label="${numbered.get(a.id)}. ${esc(c(a,'title'))}">${icon(a.icon)}<span>${numbered.get(a.id)}</span></button>`).join('')}</div>
     </div>
+    ${phases.flatMap(stripFor).filter(a=>a.group).map(g=>`<div class="ypop" id="pop-${g.id}" role="menu" hidden><div class="ypop-h">${esc(t('yachidTitle'))}</div>${g.items.map(a=>`<button role="menuitem" data-open="${a.id}"><span class="yi">${icon(a.icon)}</span>${heSpan(a.title,a,'title')}</button>`).join('')}<button class="ypop-all" data-jump="${g.id}">${esc(t('yachidAll'))}</button></div>`).join('')}</div>
     ${extras.length?`<div class="added"><b>${esc(t('addedToday'))}</b> ${extras.map(a=>`<button class="addchip" data-jump="c-${a.id}">${heSpan(a.title,a,'title')}</button>`).join('')}</div>`:''}
     <div class="zmanim z-only"><span class="zt">${esc(t('zTitle'))}</span>${ZKEYS.map(k=>`<span>${esc(tl('z',k))} <b>${tt(Z=>Z[k])}</b></span>`).join('')}<span style="flex-basis:100%;font-size:12px">${esc(t('calcLine',methodName(opt.method),tl('alots',opt.alot)))}</span></div>
     <div class="sky-legend"><span>${esc(t('legendCount',list.length))}</span><span><i style="background:var(--argaman)"></i>${esc(t('legendSpecial'))}</span>${main.some(a=>a.kind==='yachid')?`<span><i class="lg-y"></i>${esc(t('legendYachid'))}</span>`:''}<span><i style="background:var(--ok-bg)"></i>${esc(t('legendVerified'))}</span></div>
@@ -4900,7 +4910,25 @@ function render(){
   writeHash();
   if(view==='day' && openId && !printing) openDetail(openId,true); else { hideDrawer(); if(view!=='day') openId=null; }
 }
+/* Private-offerings tile: list on hover (mouse) and on click or tap. */
+function ypopShow(btn,show){
+  const pop=document.getElementById(btn.getAttribute('aria-controls')); if(!pop) return;
+  if(show){ const w=btn.closest('.skywrap').getBoundingClientRect(), b=btn.getBoundingClientRect();
+    pop.hidden=false; const pw=pop.offsetWidth; let x=b.left+b.width/2-w.left-pw/2; x=Math.max(0,Math.min(x,w.width-pw));
+    pop.style.left=x+'px'; pop.style.top=(b.bottom-w.top+6)+'px'; }
+  else pop.hidden=true;
+  btn.setAttribute('aria-expanded',show);
+}
+const ypopHideAll=()=>document.querySelectorAll('.ygroup[aria-expanded="true"]').forEach(b=>ypopShow(b,false));
+let ypopTimer=null;
+const hoverable=matchMedia('(hover: hover)');
+document.addEventListener('mouseover',e=>{ if(!hoverable.matches) return; const b=e.target.closest('.ygroup'), pop=e.target.closest('.ypop');
+  if(b){ clearTimeout(ypopTimer); ypopShow(b,true); } else if(pop) clearTimeout(ypopTimer); });
+document.addEventListener('mouseout',e=>{ if(!hoverable.matches) return; if(e.target.closest('.ygroup,.ypop') && !(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.ygroup,.ypop'))){ clearTimeout(ypopTimer); ypopTimer=setTimeout(ypopHideAll,250); } });
 document.addEventListener('click',e=>{
+  const yb=e.target.closest('[data-ypop]');
+  if(yb){ const open=yb.getAttribute('aria-expanded')==='true'; ypopHideAll(); if(!open||hoverable.matches) ypopShow(yb,true); const first=document.querySelector('#'+yb.getAttribute('aria-controls')+' button'); if(first && e.detail===0) first.focus(); return; }
+  if(!e.target.closest('.ypop')) ypopHideAll(); else setTimeout(ypopHideAll,0);
   const el=e.target.closest('[data-jump],[data-open],[data-step],[data-mstep],[data-day],[data-today],#exitPrint,#doPrint,#dClose,#ctaToday,#ctaMonth,#navHome,#navCal,.brandlink');
   if(!el) return;
   if(el.id==='navHome'||el.classList.contains('brandlink')){e.preventDefault();view='home';window.scrollTo({top:0});return render()}
@@ -4931,7 +4959,7 @@ $('printBtn').onclick=()=>{printing=!printing;render()};
 $('datePick').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);cur=utc(y,m-1,d);render()}};
 $('scrim').onclick=closeDetail;
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape') return closeDetail();
+  if(e.key==='Escape'){ if(document.querySelector('.ygroup[aria-expanded="true"]')) return ypopHideAll(); return closeDetail(); }
   if(view==='home'||printing||!$('drawer').hidden||e.altKey||e.ctrlKey||e.metaKey) return;
   if(e.target.closest('input,select,textarea')) return;
   const next = RTL.has(LANG)?'ArrowLeft':'ArrowRight', prev = RTL.has(LANG)?'ArrowRight':'ArrowLeft';
