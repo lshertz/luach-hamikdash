@@ -3063,6 +3063,7 @@ body.home .cal-only{display:none!important}
 const D = JSON.parse(document.getElementById('data').textContent);
 const ACT = D.activities;
 const byId = Object.fromEntries(ACT.map(a=>[a.id,a]));
+/* @core:begin  Day logic shared with the public API (scripts/build-core.mjs). Keep DOM code out of this part. */
 
 /* ---------- Interface languages ----------
    Interface strings only. Activity content stays in Hebrew unless the data carries a reviewed translation (activity.i18n[lang]).
@@ -3270,7 +3271,7 @@ const isExtra = a => !a.days.includes('all');
 const LAT=31.7767, LNG=35.2345, R=Math.PI/180;
 function sunAt(d, alt){
   const J = d.getTime()/864e5 + 2440587.5;
-  const n = Math.ceil(J - 2451545.0 + 0.0008);
+  const n = Math.round(J - 2451545.0 + 0.0008); // d is noon UTC, so round (ceil would give the next day)
   const Js = n - LNG/360;
   const M = (357.5291 + 0.98560028*Js) % 360;
   const C = 1.9148*Math.sin(M*R) + 0.02*Math.sin(2*M*R) + 0.0003*Math.sin(3*M*R);
@@ -3367,6 +3368,8 @@ function earliestText(a){
   return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}${r.unverified?`<div class="draftbox">${esc(t('unverifiedStart'))}</div>`:''}
    ${(r.sources||[]).map(s=>srcBlock(s,s.verified?'<span class="chip ok">✓</span>':'')).join('')}`;
 }
+
+/* @core:end */
 
 /* ---------- Viewer options ---------- */
 const opt={secular:false,zmanim:true,method:'gra',alot:'m72',cmp:'',lang:'he'};
