@@ -192,7 +192,6 @@ body:not(.show-z) .z-only{display:none!important}
 @media (prefers-reduced-motion:no-preference){.card,.mday{transition:border-color .15s}}
 
 @media print{
-  @page{size:A4;margin:12mm}
   body{background:#fff}
   .wrap > *:not(#printArea){display:none!important}
   #printArea{display:block!important}
@@ -336,6 +335,7 @@ body.home .cal-only{display:none!important}
   .monthhead{flex-wrap:wrap}
 }
 </style>
+<style id="pageSize">@page{size:A4;margin:12mm}</style>
 </head>
 <body>
 <div class="wrap">
@@ -363,6 +363,7 @@ body.home .cal-only{display:none!important}
       </select></label>
       <label><input type="checkbox" id="optSecular"> <span data-t="optSecular"></span></label>
       <label><input type="checkbox" id="optZmanim" checked> <span data-t="optZmanim"></span></label>
+      <label><span data-t="paperLbl"></span> <select id="optPaper"><option value="auto"></option><option value="a4">A4</option><option value="letter"></option></select></label>
       <h3 class="setH z-only" data-t="setTimes"></h3>
       <p class="setHelp z-only" data-t="hoursHelp"></p>
       <label class="z-only"><span data-t="hoursLbl"></span> <select id="optMethod"><option value="gra"></option><option value="mga"></option></select></label>
@@ -393,22 +394,46 @@ body.home .cal-only{display:none!important}
   {
    "id": "prep",
    "title": "הכנת המזבח",
-   "sub": "עם השכמה, לפני הקרבת התמיד"
+   "sub": "עם השכמה, לפני הקרבת התמיד",
+   "i18n": {
+    "en": {
+     "title": "Preparing the Altar",
+     "sub": "At first light, before the daily offering"
+    }
+   }
   },
   {
    "id": "shachar",
    "title": "תמיד של שחר",
-   "sub": "סדר העבודה של הבוקר, לפי סדר אביי"
+   "sub": "סדר העבודה של הבוקר, לפי סדר אביי",
+   "i18n": {
+    "en": {
+     "title": "Morning Tamid",
+     "sub": "The morning service, in Abaye's order"
+    }
+   }
   },
   {
    "id": "musaf",
    "title": "קרבנות היום",
-   "sub": "מוספים ועבודות מיוחדות ליום זה"
+   "sub": "מוספים ועבודות מיוחדות ליום זה",
+   "i18n": {
+    "en": {
+     "title": "The Day's Offerings",
+     "sub": "Additional offerings and services special to this day"
+    }
+   }
   },
   {
    "id": "erev",
    "title": "תמיד של בין הערביים",
-   "sub": "עבודת אחר הצהריים וסיום היום"
+   "sub": "עבודת אחר הצהריים וסיום היום",
+   "i18n": {
+    "en": {
+     "title": "Afternoon Tamid",
+     "sub": "The afternoon service and the close of the day"
+    }
+   }
   }
  ],
  "sharedSources": {
@@ -479,7 +504,8 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "note": "Mishnah: at or near cockcrow (קריאת הגבר). Rambam: from alot hashachar."
+      "note": "Mishnah: at cockcrow or close to it. Rambam: from dawn.",
+      "display": "From dawn"
      }
     }
    },
@@ -504,7 +530,8 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
     },
@@ -528,7 +555,8 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
     },
@@ -552,7 +580,8 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
     },
@@ -576,7 +605,8 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
     },
@@ -600,7 +630,8 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
     },
@@ -624,7 +655,8 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
     },
@@ -648,9 +680,19 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "note": "Rambam: start of the middle third of the night. Mishnah: from the first watch (אשמורה הראשונה). How to divide the night (from shkia or tzeit, to alot or netz) is open. Here the night runs from nightfall to dawn."
+       "note": "Rambam: from the start of the middle third of the night. Mishnah: from the first watch. How the night is divided (from sunset or nightfall, to dawn or sunrise) is not settled; here it runs from nightfall to dawn.",
+       "display": "From the start of the middle third of the night"
       }
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Removing the ashes (Terumat HaDeshen)",
+     "summary": "The priests rise early and immerse, and a lottery decides who will remove the ashes from the altar.",
+     "detail": "The supervisor arrives at a varying hour, close to cockcrow, and knocks on the door; the priests who have immersed come in for the lottery. The winner begins the day's service by lifting the ashes.",
+     "place": "The outer altar",
+     "who": "The priest chosen by lottery"
     }
    }
   },
@@ -697,7 +739,21 @@ body.home .cal-only{display:none!important}
       "quote": "וְאַחַר כָּךְ מְסַדֵּר מַעֲרָכָה גְּדוֹלָה",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the removal of the ashes"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The large arrangement of wood",
+     "summary": "Setting up the large arrangement of wood on the altar, on which the offerings are burned.",
+     "detail": "This is the first item in the order of the service that Abaye arranges in the Gemara.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -743,7 +799,20 @@ body.home .cal-only{display:none!important}
       "quote": "וְאַחַר כָּךְ מְסַדֵּר מַעֲרָכָה גְּדוֹלָה",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the removal of the ashes"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The second arrangement, for the incense",
+     "summary": "A separate arrangement of wood from which coals are taken to burn the incense in the Sanctuary.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -789,7 +858,20 @@ body.home .cal-only{display:none!important}
       "quote": "וְאַחַר כָּךְ מְסַדֵּר מַעֲרָכָה גְּדוֹלָה",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the removal of the ashes"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Setting up the two logs",
+     "summary": "Two logs of wood are added to the arrangement.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -843,7 +925,21 @@ body.home .cal-only{display:none!important}
       "quote": "וְכֻלָּן שֶׁעָשׂוּ מִשֶּׁעָלָה עַמּוּד הַשַּׁחַר, כָּשֵׁר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "With the slaughter of the Tamid, in order",
+      "note": "Done at the time the Tamid is slaughtered; its earliest time is that of the slaughter."
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Removing the ashes from the inner altar",
+     "summary": "Clearing the ashes from the incense altar in the Sanctuary.",
+     "place": "The Sanctuary, the golden altar",
+     "who": "The priest chosen by lottery"
+    }
    }
   },
   {
@@ -908,7 +1004,22 @@ body.home .cal-only{display:none!important}
       "quote": "וְכֻלָּן שֶׁעָשׂוּ מִשֶּׁעָלָה עַמּוּד הַשַּׁחַר, כָּשֵׁר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "With the slaughter of the Tamid, in order",
+      "note": "Done at the time the Tamid is slaughtered; its earliest time is that of the slaughter."
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Preparing five lamps",
+     "summary": "Cleaning and preparing five of the Menorah's lamps.",
+     "detail": "The lamps are prepared in two stages, with the blood of the Tamid offered between them. The order here follows Abaye, as does the Rambam (Temidin uMusafin 6:3). Mishnah Tamid 3:9 describes the preparing before the slaughter.",
+     "place": "The Sanctuary, the Menorah",
+     "who": "The priest chosen by lottery"
+    }
    }
   },
   {
@@ -971,8 +1082,17 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "note": "Lechatchila: once the whole east is lit, before sunrise. Bedieved valid from alot (Megillah 2:4 general rule). 'The east is lit' has no standard zman: show alot as the earliest and the phrase as the preferred time. Latest: 4 hours (one time in the Second Temple)."
+      "note": "Preferably once the whole east is lit, before sunrise. After the fact it is valid from dawn (Mishnah Megillah 2:4), so dawn is shown as the earliest time. \"The whole east is lit\" has no fixed measure of time. The latest time is four hours.",
+      "display": "Once the whole east is lit (before sunrise)"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The blood of the Tamid",
+     "summary": "Slaughtering the morning lamb of the daily offering and sprinkling its blood on the altar.",
+     "place": "The Courtyard and the outer altar",
+     "who": "The priest chosen by lottery"
     }
    }
   },
@@ -1019,7 +1139,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Preparing the two lamps",
+     "summary": "Completing the preparation of the Menorah's two remaining lamps.",
+     "place": "The Sanctuary, the Menorah",
+     "who": "The priest chosen by lottery"
+    }
    }
   },
   {
@@ -1071,7 +1204,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Morning incense",
+     "summary": "Burning the incense of spices on the golden altar.",
+     "place": "The Sanctuary, the golden altar",
+     "who": "The priest chosen by lottery"
+    }
    }
   },
   {
@@ -1112,7 +1258,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Burning the limbs",
+     "summary": "Bringing the limbs of the Tamid lamb up onto the altar.",
+     "place": "The outer altar",
+     "who": "The priests chosen by lottery"
+    }
    }
   },
   {
@@ -1159,7 +1318,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Meal offering of the Tamid",
+     "summary": "A tenth of an ephah of fine flour mixed with oil, brought with the Tamid.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1200,7 +1372,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Griddle-cake offering (Chavitin)",
+     "summary": "The griddle-cake meal offering, brought every day.",
+     "place": "The outer altar",
+     "who": "The High Priest (his offering)"
+    }
    }
   },
   {
@@ -1247,7 +1432,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Wine libation",
+     "summary": "Pouring a quarter of a hin of wine with the Tamid lamb.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1294,7 +1492,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Shabbat",
+     "summary": "Two yearling lambs with their meal offering and libations, in addition to the Tamid.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1347,7 +1558,12 @@ body.home .cal-only{display:none!important}
       "quote": "תָּמִיד נִשְׁחָט בִּשְׁמֹנֶה וּמֶחֱצָה וְקָרֵב בְּתֵשַׁע וּמֶחֱצָה",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "Permitted from six and a half seasonal hours"
+     }
+    }
    },
    "usual": {
     "hour": 8.5
@@ -1372,13 +1588,22 @@ body.home .cal-only{display:none!important}
      ],
      "i18n": {
       "en": {
-       "display": "On Yom Kippur: after the outer goat, rams and fats. No hour is given in this source.",
-       "note": "The six-and-a-half-hour limit is the everyday rule (Rambam, Temidin uMusafin 1:3)."
+       "display": "On Yom Kippur: after the goat offered outside, the rams and the sacrificial parts. This source gives no hour.",
+       "note": "The limit of six and a half hours is the rule for every day (Rambam, Temidin uMusafin 1:3)."
       }
      },
      "notBeforeHour": 6.5,
      "noUsual": true,
      "note": "הגבול של שש שעות ומחצה הוא הכלל של כל יום (רמב״ם תמידין ומוספין א, ג)."
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Afternoon Tamid",
+     "summary": "Offering the second lamb of the Tamid, with its meal offering and libation.",
+     "detail": "According to the Gemara, all of the day's offerings come before it.",
+     "place": "The Courtyard and the outer altar",
+     "who": "The priests"
     }
    }
   },
@@ -1433,7 +1658,20 @@ body.home .cal-only{display:none!important}
       "quote": "שֶׁל בֵּין הָעַרְבַּיִם, בֵּין אֵבָרִים לַנְּסָכִים",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "Within the service of the afternoon Tamid, after the limbs"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Afternoon incense",
+     "summary": "Burning the incense of spices on the golden altar, after the limbs of the Tamid are offered and before its libations.",
+     "place": "The Sanctuary, the golden altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1487,7 +1725,20 @@ body.home .cal-only{display:none!important}
       "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the afternoon incense"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Lighting the lamps",
+     "summary": "Kindling the Menorah's lamps after the afternoon incense, so that they burn from evening until morning.",
+     "place": "The Sanctuary, the Menorah",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1537,7 +1788,21 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Burning the two vessels of frankincense",
+     "summary": "On Shabbat the two vessels of frankincense from the showbread are burned together with the additional offerings, before the wine libation of the Musaf.",
+     "detail": "According to Abaye (Yoma 33a) the vessels come after the additional offerings; the Rambam places them before the Musaf's wine libation.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1598,7 +1863,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Changing the showbread",
+     "summary": "The old bread goes out and the new comes in, so the table is never left bare even for a moment. The old loaves are shared among the priests.",
+     "place": "The Sanctuary, the golden table",
+     "who": "Four priests carry in and four carry out"
+    }
    }
   },
   {
@@ -1648,7 +1926,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Song of Haazinu at the Shabbat Musaf",
+     "summary": "At the Shabbat Musaf the Levites sing one section of the song of Haazinu, divided into six sections (HaZYV LaKh), starting over after six Shabbatot.",
+     "place": "The Levites' platform",
+     "who": "The Levites"
+    }
    }
   },
   {
@@ -1663,7 +1954,7 @@ body.home .cal-only{display:none!important}
    "place": "מזבח החיצון",
    "who": "כהנים",
    "summary": "שני פרים, איל, שבעה כבשים ושעיר חטאת. האיברים מונחים בראש המזבח כדי לפרסם שהיום ראש חודש.",
-   "detail": "שירת ראש חודש דוחה את שירת השבת כשחל בשבת (רמב״ם ו, י). איזה מזמור נאמר בראש חודש: טרם נמצא מקור ראשוני.",
+   "detail": "שירת ראש חודש דוחה את שירת השבת כשחל בשבת (רמב״ם ו, י).",
    "textStatus": "draft",
    "sources": [
     {
@@ -1698,7 +1989,21 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Rosh Chodesh",
+     "summary": "Two bulls, a ram, seven lambs and a goat as a sin offering. The limbs are placed at the top of the altar to make known that today is Rosh Chodesh.",
+     "detail": "When Rosh Chodesh falls on Shabbat, the song of Rosh Chodesh sets aside the song of Shabbat (Rambam 6:10).",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1751,11 +2056,24 @@ body.home .cal-only{display:none!important}
       "quote": "וְהוּא מִשֵּׁשׁ וּמֶחֱצָה וָמַעְלָה עַד סוֹף הַיּוֹם",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "Permitted from six and a half seasonal hours"
+     }
+    }
    },
    "usual": {
     "hour": 7.5,
     "ifFriday": 6.5
+   },
+   "i18n": {
+    "en": {
+     "title": "Afternoon Tamid, early",
+     "summary": "On Erev Pesach the Tamid is slaughtered an hour early, at seven and a half hours, to make time for the Pesach offering. When Erev Pesach falls on Friday, at six and a half hours.",
+     "place": "The Courtyard",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1823,7 +2141,21 @@ body.home .cal-only{display:none!important}
       "quote": "וְנֵרוֹת קוֹדְמוֹת לְפֶסַח",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the Tamid, the incense and the lamps"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Slaughtering the Pesach offering",
+     "summary": "The Pesach is slaughtered in three groups. The priests stand in rows holding basins of silver and gold, and the Levites recite the Hallel.",
+     "detail": "Its place in the order: after the Tamid, the incense and the lamps, following the baraita in Pesachim 59a. A baraita that disagrees is cited in Pesachim 58b.",
+     "place": "The Courtyard",
+     "who": "Israelites slaughter; priests receive and sprinkle the blood"
+    }
    }
   },
   {
@@ -1875,7 +2207,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Pesach",
+     "summary": "On all seven days of Pesach: two bulls, a ram and seven lambs as burnt offerings, and a goat as a sin offering.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -1925,7 +2270,20 @@ body.home .cal-only{display:none!important}
       "quote": "כָּל הַלַּיְלָה כָּשֵׁר לִקְצִירַת הָעֹמֶר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "Once it is dark"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Reaping the Omer",
+     "summary": "At the close of the first day of Yom Tov the Omer is reaped in public, with questions and answers, against the view of the Boethusians.",
+     "place": "A field near Jerusalem",
+     "who": "Messengers of the court and the people"
+    }
    }
   },
   {
@@ -1975,7 +2333,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The Omer meal offering and its lamb",
+     "summary": "On 16 Nisan the Omer meal offering is waved, and a lamb is brought with it as a burnt offering, in addition to the day's Musaf.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -2019,7 +2390,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Shavuot",
+     "summary": "A Musaf like that of Rosh Chodesh: two bulls, a ram, seven lambs and a goat as a sin offering.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -2069,7 +2453,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The Two Loaves and their offerings",
+     "summary": "The new meal offering of the Two Loaves, and with it a bull, two rams and seven lambs as burnt offerings, a goat as a sin offering and two lambs as peace offerings.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -2113,7 +2510,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Bringing the first fruits",
+     "summary": "From Shavuot on, the first fruits are brought in a procession with the flute. When they reach the Courtyard the Levites sing \"I will extol You, O Lord, for You have lifted me up.\"",
+     "place": "The Courtyard",
+     "who": "The owners of the first fruits, the Levites"
+    }
    }
   },
   {
@@ -2169,7 +2579,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Rosh Hashanah and the shofar",
+     "summary": "A bull, a ram, seven lambs and a goat, in addition to the Musaf of Rosh Chodesh. In the Temple the shofar is blown even on Shabbat. At the Musaf the Levites sing \"Sing joyously to God, our strength.\"",
+     "place": "The outer altar",
+     "who": "The priests and the Levites"
+    }
    }
   },
   {
@@ -2214,7 +2637,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Sukkot (the bulls of the festival)",
+     "summary": "The bulls decrease from thirteen on the first day to seven on the seventh, and with them two rams, fourteen lambs and a goat.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -2265,7 +2701,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּבִשְׁעַת פְּתִיחַת הַשַּׁעַר שׁוֹחֲטִין אֶת הַתָּמִיד",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the slaughter of the Tamid, in order"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The water libation",
+     "summary": "On all seven days of the festival a golden flask is filled from the Shiloach and water is poured on the altar with the morning Tamid.",
+     "place": "The outer altar, southwest corner",
+     "who": "A priest"
+    }
    }
   },
   {
@@ -2310,7 +2759,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The aravah and circling the altar",
+     "summary": "Willow branches are brought from Motza and stood upright at the sides of the altar. The altar is circled once each day, and seven times on the seventh day.",
+     "place": "Around the altar",
+     "who": "The priests and the people"
+    }
    }
   },
   {
@@ -2361,7 +2823,7 @@ body.home .cal-only{display:none!important}
     "display": "בלילה שבתחילת היום, עד קריאת הגבר",
     "i18n": {
      "en": {
-      "display": "on the night that begins the day, until cockcrow"
+      "display": "On the night that begins the day, until cockcrow"
      }
     },
     "sources": [
@@ -2393,8 +2855,10 @@ body.home .cal-only{display:none!important}
    "i18n": {
     "en": {
      "title": "Simchat Beit HaShoevah",
-     "summary": "From the night of 16 Tishrei (the night after the first Yom Tov of Sukkot), golden lamps are lit in the Women's Court, the pious dance with torches, and the Levites play on the fifteen steps.",
-     "detail": "The flute of Beit HaShoevah played five or six days; it does not override Shabbat or Yom Tov."
+     "summary": "From the night of 16 Tishrei (the night after the first day of Yom Tov of the festival), golden lamps are lit in the Women's Courtyard, pious men and men of good deeds dance with torches, and the Levites play on the fifteen steps.",
+     "detail": "The flute of Beit HaShoevah played five or six days; it does not override Shabbat or Yom Tov.",
+     "place": "The Women's Courtyard, the fifteen steps",
+     "who": "Pious men and men of good deeds, the Levites"
     }
    }
   },
@@ -2439,7 +2903,20 @@ body.home .cal-only{display:none!important}
       "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Musaf of Shemini Atzeret",
+     "summary": "One bull, one ram, seven lambs and a goat as a sin offering.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -2497,7 +2974,20 @@ body.home .cal-only{display:none!important}
       "quote": "בְּיוֹם הַכִּפּוּרִים מֵחֲצוֹת",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "From midnight"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Lottery for removing the ashes, from midnight",
+     "summary": "On Yom Kippur the lottery for removing the ashes is held already from midnight.",
+     "place": "The outer altar",
+     "who": "The High Priest"
+    }
    }
   },
   {
@@ -2568,8 +3058,17 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "note": "Lechatchila: once the whole east is lit, before sunrise. Bedieved valid from alot (Megillah 2:4 general rule). 'The east is lit' has no standard zman: show alot as the earliest and the phrase as the preferred time. Latest: 4 hours (one time in the Second Temple)."
+      "note": "Preferably once the whole east is lit, before sunrise. After the fact it is valid from dawn (Mishnah Megillah 2:4), so dawn is shown as the earliest time. \"The whole east is lit\" has no fixed measure of time. The latest time is four hours.",
+      "display": "Once the whole east is lit (before sunrise)"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Morning Tamid in the golden garments",
+     "summary": "A linen sheet is spread, the High Priest immerses, puts on the golden garments and performs the whole service of the Tamid.",
+     "place": "The Courtyard",
+     "who": "The High Priest"
     }
    }
   },
@@ -2617,8 +3116,16 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "display": "After the morning tamid"
+      "display": "After the morning Tamid"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The bull and seven lambs of the Musaf",
+     "summary": "After the Tamid he offers the bull and the seven lambs of the day's Musaf.",
+     "place": "The outer altar",
+     "who": "The High Priest"
     }
    }
   },
@@ -2666,8 +3173,16 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "display": "After the musaf, in white garments"
+      "display": "After the Musaf, in the white garments"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "First confession over the bull",
+     "summary": "In the white garments he leans both hands on his bull and confesses over it for himself and his household.",
+     "place": "Between the Hall and the altar",
+     "who": "The High Priest"
     }
    }
   },
@@ -2718,6 +3233,14 @@ body.home .cal-only{display:none!important}
       "display": "After the first confession"
      }
     }
+   },
+   "i18n": {
+    "en": {
+     "title": "The lottery over the two goats",
+     "summary": "He draws lots over the two goats and ties a strip of crimson wool to the head of the one to be sent away.",
+     "place": "The Courtyard",
+     "who": "The High Priest"
+    }
    }
   },
   {
@@ -2766,6 +3289,14 @@ body.home .cal-only{display:none!important}
      "en": {
       "display": "After the lottery"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Second confession over the bull",
+     "summary": "He confesses over the bull a second time, now also for the sons of Aaron.",
+     "place": "Between the Hall and the altar",
+     "who": "The High Priest"
     }
    }
   },
@@ -2816,6 +3347,14 @@ body.home .cal-only{display:none!important}
       "display": "After the bull is slaughtered"
      }
     }
+   },
+   "i18n": {
+    "en": {
+     "title": "Burning the incense in the Holy of Holies",
+     "summary": "He takes coals in the firepan, scoops a handful of incense and enters the Holy of Holies. In the Second Temple he set the firepan on the Foundation Stone.",
+     "place": "The Holy of Holies",
+     "who": "The High Priest"
+    }
    }
   },
   {
@@ -2865,6 +3404,14 @@ body.home .cal-only{display:none!important}
       "display": "On leaving the Holy of Holies"
      }
     }
+   },
+   "i18n": {
+    "en": {
+     "title": "A short prayer in the Sanctuary",
+     "summary": "On coming out he says a short prayer, so as not to alarm the people.",
+     "place": "The Sanctuary",
+     "who": "The High Priest"
+    }
    }
   },
   {
@@ -2911,8 +3458,16 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "display": "After the incense inside"
+      "display": "After the incense in the Holy of Holies"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Sprinkling the blood of the bull and the goat within",
+     "summary": "Eight sprinklings of the bull's blood and eight of the goat's between the poles of the Ark, and then on the parochet.",
+     "place": "The Holy of Holies and the parochet",
+     "who": "The High Priest"
     }
    }
   },
@@ -2963,6 +3518,14 @@ body.home .cal-only{display:none!important}
       "display": "After the sprinklings on the parochet"
      }
     }
+   },
+   "i18n": {
+    "en": {
+     "title": "Placing the blood on the golden altar",
+     "summary": "He mixes the blood and places it on the horns of the golden altar, and seven times on its top.",
+     "place": "The Sanctuary, the golden altar",
+     "who": "The High Priest"
+    }
    }
   },
   {
@@ -3011,6 +3574,14 @@ body.home .cal-only{display:none!important}
      "en": {
       "display": "After the remaining blood is poured out"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Confession over the goat that is sent away, and sending it",
+     "summary": "He confesses over the sins of all Israel and sends the goat to the wilderness.",
+     "place": "The Courtyard",
+     "who": "The High Priest"
     }
    }
   },
@@ -3061,6 +3632,14 @@ body.home .cal-only{display:none!important}
       "display": "After the goat reaches the wilderness"
      }
     }
+   },
+   "i18n": {
+    "en": {
+     "title": "Reading the Torah in the Women's Courtyard",
+     "summary": "After the goat has reached the wilderness, the High Priest reads from the Torah.",
+     "place": "The Women's Courtyard",
+     "who": "The High Priest"
+    }
    }
   },
   {
@@ -3107,8 +3686,16 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "display": "After the reading, in gold garments"
+      "display": "After the reading, in the golden garments"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The goat offered outside and the two rams",
+     "summary": "In the golden garments: the goat of the Musaf, his ram and the ram of the people, and the sacrificial parts of the bull and the goat; after them, the afternoon Tamid.",
+     "place": "The outer altar",
+     "who": "The High Priest"
     }
    }
   },
@@ -3156,8 +3743,16 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "display": "After the afternoon tamid"
+      "display": "After the afternoon Tamid"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Removing the spoon and the firepan",
+     "summary": "In the white garments he enters the Holy of Holies again and removes the spoon and the firepan.",
+     "place": "The Holy of Holies",
+     "who": "The High Priest"
     }
    }
   },
@@ -3209,8 +3804,16 @@ body.home .cal-only{display:none!important}
     ],
     "i18n": {
      "en": {
-      "display": "After removing the spoon and firepan"
+      "display": "After removing the spoon and the firepan"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Afternoon incense and lamps",
+     "summary": "In the golden garments he burns the afternoon incense and prepares the lamps.",
+     "place": "The Sanctuary",
+     "who": "The High Priest"
     }
    }
   },
@@ -3260,6 +3863,14 @@ body.home .cal-only{display:none!important}
      "en": {
       "display": "At the end of the day"
      }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "The High Priest leaves in peace",
+     "summary": "All the people escort him to his home, and he makes a festive day for having come out of the Sanctuary in peace.",
+     "place": "The High Priest's home",
+     "who": "The High Priest"
     }
    }
   },
@@ -3381,7 +3992,22 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Offerings to complete atonement: zav, zavah and a woman after childbirth",
+     "summary": "One who has become pure from the impurity of a flux or of childbirth brings an offering to complete the purification and be permitted to eat sacred food: a zav and a zavah on the eighth day, a woman after childbirth when her days of purity are complete.",
+     "detail": "Order of precedence in the Courtyard: the sin offering comes before the burnt offering. These offerings have no fixed hour; the whole day is valid, after the morning Tamid and before the afternoon Tamid.",
+     "place": "The Nikanor Gate and the outer altar",
+     "who": "The owners of the offering, priests"
+    }
    }
   },
   {
@@ -3495,7 +4121,22 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Purification of the metzora and his offerings",
+     "summary": "On the eighth day the metzora immerses in the Chamber of the Metzoraim, stands at the Nikanor Gate, and brings two male lambs, a ewe lamb, a meal offering and a log of oil.",
+     "detail": "The purification of the metzora is valid all day (Mishnah Megillah 2:5).",
+     "place": "The Chamber of the Metzoraim and the Nikanor Gate",
+     "who": "The metzora, a priest"
+    }
    }
   },
   {
@@ -3612,7 +4253,22 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Offerings of the nazir and his shaving",
+     "summary": "At the end of his term the nazir brings a male lamb as a burnt offering, a ewe lamb as a sin offering and a ram as a peace offering. In the Chamber of the Nazirites he cooks his peace offering, shaves his hair and casts it under the pot.",
+     "detail": "The nazir's ram is eaten for a day and a night, until midnight, like the thanksgiving offering. In the order of precedence it comes after the guilt offering and before the peace offerings.",
+     "place": "The Chamber of the Nazirites and the outer altar",
+     "who": "The nazir, priests"
+    }
    }
   },
   {
@@ -3733,7 +4389,22 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Thanksgiving offering",
+     "summary": "One who was saved from danger brings a thanksgiving offering: a peace offering with its thanksgiving loaves of unleavened loaves, wafers and loaves of scalded flour. It is eaten for a day and a night, until midnight.",
+     "detail": "In the order of precedence the thanksgiving offering comes after the guilt offering and before the peace offerings.",
+     "place": "The outer altar",
+     "who": "The owner of the offering, priests"
+    }
    }
   },
   {
@@ -3848,7 +4519,21 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Peace offerings of vows and gifts",
+     "summary": "Peace offerings that a person vowed or pledged. They are eaten for two days and one night. In the order of precedence they come after the thanksgiving offering and the nazir's ram, and before the firstborn.",
+     "place": "The outer altar",
+     "who": "The owner of the offering, priests"
+    }
    }
   },
   {
@@ -3931,7 +4616,22 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Burnt offering of appearance, festival peace offering and rejoicing offering",
+     "summary": "On the pilgrimage festivals every pilgrim brings a burnt offering of appearance and a festival peace offering, and peace offerings of rejoicing. These are obligations, not vows or gifts, so they are brought on Yom Tov as well, but not on Shabbat.",
+     "detail": "According to Beit Hillel, one leans on them on Yom Tov (Mishnah Beitzah 2:4). One who did not bring the festival offering today brings it tomorrow.",
+     "place": "The outer altar",
+     "who": "The pilgrims, priests"
+    }
    }
   },
   {
@@ -4019,7 +4719,21 @@ body.home .cal-only{display:none!important}
       "verified": true
      }
     ],
-    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות",
+    "i18n": {
+     "en": {
+      "display": "After the morning Tamid",
+      "note": "After the morning Tamid and until the afternoon Tamid; the Tamid is delayed to eight and a half hours to leave time for vows and gifts"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Firstborn and animal tithe",
+     "summary": "The firstborn of a kosher animal and the animal tithe are offered on the altar. In the order of precedence they come last, after the peace offerings.",
+     "place": "The outer altar",
+     "who": "The priests"
+    }
    }
   },
   {
@@ -4068,7 +4782,20 @@ body.home .cal-only{display:none!important}
       "quote": "וּמְחוּסַּר כִּפּוּרִים בְּעֶרֶב הַפֶּסַח",
       "verified": true
      }
-    ]
+    ],
+    "i18n": {
+     "en": {
+      "display": "After the afternoon Tamid"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Completing atonement on Erev Pesach",
+     "summary": "On Erev Pesach one lacking atonement brings his offering after the afternoon Tamid, so that he may eat from the Pesach offering at night. It is one of only four things done after the Tamid.",
+     "place": "The outer altar",
+     "who": "Those lacking atonement, priests"
+    }
    }
   },
   {
@@ -4134,8 +4861,22 @@ body.home .cal-only{display:none!important}
       "verified": false
      }
     ],
-    "note": "באה עם הפסח; לא נבדק אם נשחטת לפניו או אחריו",
-    "unverified": true
+    "note": "באה עם הפסח",
+    "unverified": true,
+    "i18n": {
+     "en": {
+      "display": "After the afternoon Tamid",
+      "note": "Brought with the Pesach"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Festival offering of the fourteenth",
+     "summary": "On Erev Pesach a festival offering is brought with the Pesach when it comes on a weekday, in purity, and when the Pesach is small. On Shabbat, in impurity, or when the Pesach is ample, no festival offering is brought with it.",
+     "place": "The Courtyard",
+     "who": "The members of each Pesach group"
+    }
    }
   },
   {
@@ -4199,8 +4940,22 @@ body.home .cal-only{display:none!important}
       "verified": false
      }
     ],
-    "note": "׳במנחה׳; זיהוי השעה עם מנחה גדולה לא אומת",
-    "unverified": true
+    "note": "׳במנחה׳",
+    "unverified": true,
+    "i18n": {
+     "en": {
+      "display": "At the time of Mincha",
+      "note": "\"At Mincha\""
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Declaration over the tithes",
+     "summary": "In the fourth and seventh years of the Shemittah cycle, at the time of Mincha on the last day of Yom Tov of Pesach, the declaration is made: \"I have removed the sacred portion from the house.\"",
+     "detail": "The declaration over the tithes is valid all day (Mishnah Megillah 2:5).",
+     "who": "All Israel"
+    }
    }
   },
   {
@@ -4253,7 +5008,20 @@ body.home .cal-only{display:none!important}
      }
     ],
     "note": "המשנה אומרת ׳ערב יום טוב׳ בלי שעה",
-    "unverified": true
+    "unverified": true,
+    "i18n": {
+     "en": {
+      "display": "On the eve of Yom Tov",
+      "note": "The Mishnah says \"the eve of Yom Tov\" without an hour"
+     }
+    }
+   },
+   "i18n": {
+    "en": {
+     "title": "Removal of the tithes",
+     "summary": "On the eve of the first day of Yom Tov of Pesach in the fourth and seventh years of the Shemittah cycle there was removal: terumah and terumat maaser are given to their owners, and the tithes still in the house are removed.",
+     "who": "All Israel"
+    }
    }
   },
   {
@@ -4321,7 +5089,14 @@ body.home .cal-only{display:none!important}
      "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A2%D7%A9%D7%A8_%D7%A9%D7%A0%D7%99",
      "by": "ויקימקדש (מכון המקדש)"
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "title": "Separating terumot and maasrot",
+     "summary": "Separating terumot and maasrot is not part of the Temple service and has no fixed hour of the day. Terumah and maaser may not be separated on Shabbat, Yom Tov or Yom Kippur.",
+     "who": "The owners of the produce"
+    }
+   }
   },
   {
    "id": "hekter-chalavim-laila",
@@ -4341,8 +5116,10 @@ body.home .cal-only{display:none!important}
    "learnMore": [],
    "i18n": {
     "en": {
-     "title": "Burning fats and limbs through the night",
-     "summary": "Fats and limbs of the day's offerings not yet burned are burned on the altar all night, until dawn."
+     "title": "Burning the fats and limbs through the night",
+     "summary": "The fats and limbs of the day's offerings that have not yet been burned are burned on the altar all night, until dawn.",
+     "place": "The outer altar",
+     "who": "The priests"
     }
    },
    "researched": true,
@@ -4365,7 +5142,7 @@ body.home .cal-only{display:none!important}
     "display": "כל הלילה, עד עלות השחר",
     "i18n": {
      "en": {
-      "display": "all night, until dawn"
+      "display": "All night, until dawn"
      }
     },
     "sources": [
@@ -4409,7 +5186,7 @@ const LOCALE = {he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es',yi:'he-IL'};
 const I18N = {
 he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש, יום אחר יום',
  viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',yachidAll:'לכל קרבנות היחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'כשאדם מביא אותם: כל היום, אחרי תמיד של שחר ולפני תמיד של בין הערביים',betweenTamids:'בין התמידים',notToday:'לא היום',restrictionsH:'הגבלות',notesTitle:'לידיעה',legendYachid:'קרבן יחיד, כשמביאים אותו',yachidChip:'קרבן יחיד',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
- datePickAria:'בחירת תאריך לועזי',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות לפי',alotLbl:'עלות השחר',cmpLbl:'הצגת שיטה נוספת להשוואה',none:'ללא',methodSources:'מקורות השיטות',
+ datePickAria:'בחירת תאריך לועזי',paperLbl:'גודל הדף בהדפסה',paperAuto:'אוטומטי',paperLetter:'Letter (ארה״ב)',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות לפי',alotLbl:'עלות השחר',cmpLbl:'הצגת שיטה נוספת להשוואה',none:'ללא',methodSources:'מקורות השיטות',
  weekdays:['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],weekdayFmt:'יום {0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום הכיפורים',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
  z:{alot:'עלות השחר',netz:'הנץ החמה',chatzot:'חצות היום','mincha-gedola':'מנחה גדולה',shkia:'שקיעה',tzeit:'צאת הכוכבים'},
@@ -4420,7 +5197,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  graDesc:'שעות זמניות מהנץ עד השקיעה; צאת הכוכבים כשהשמש 8.5° מתחת לאופק (מנהג מקובל).',
  mgaDesc:'שעות זמניות מעלות השחר עד צאת הכוכבים; צאת הכוכבים במרחק שווה מהשקיעה.',
  alotDesc:'עלות השחר: ארבעה מילין לפני הנץ. 72 דקות: מיל של 18 דקות. 90 או 96 דקות: מיל של 22.5 או 24 דקות. 16.1°: המקבילה האסטרונומית של 72 דקות בירושלים בתקופת השוויון (חישוב מודרני).',nightBefore:' בלילה שלפני',notBefore:'לא לפני {0}',from:'מ־{0}',usual:'בפועל {0}',
- specialChip:'מיוחד ליום זה',wikiChip:'ויקימקדש',videosChip:'▶ {0} סרטונים',
+ specialChip:'מיוחד ליום זה',wikiChip:'ויקימקדש',wikiBy:'ויקימקדש (מכון המקדש)',videosChip:'▶ {0} סרטונים',
  prevDay:'היום הקודם',nextDay:'היום הבא',prevArrow:'›',nextArrow:'‹',skyAria:'סדר היום במבט אחד',
  legendCount:'{0} עבודות היום, לפי הסדר',legendSpecial:'עבודה מיוחדת ליום זה',legendVerified:'מקור אומת',
  monthExtras:'+{0} עבודות מיוחדות',prevMonth:'› החודש הקודם',nextMonth:'החודש הבא ‹',
@@ -4434,7 +5211,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  langNote:''},
 en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by day',
  viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',yachidAll:'All private offerings ↓',yachidShort:'private',yachidTitle:'Private offerings',yachidSub:'When someone brings one: any time of day, after the morning tamid and before the afternoon tamid',betweenTamids:'between the two tamid offerings',notToday:'Not today',restrictionsH:'Restrictions',notesTitle:'Good to know',legendYachid:'Private offering, when someone brings it',yachidChip:'Private offering',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
- datePickAria:'Choose a secular date',optSecular:'Show the secular date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
+ datePickAria:'Choose a secular date',paperLbl:'Paper size for printing',paperAuto:'Automatic',paperLetter:'US Letter',optSecular:'Show the secular date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
  weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Shabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabbat',roshchodesh:'Rosh Chodesh','rosh-hashana':'Rosh Hashanah','yom-kippur':'Yom Kippur',sukkot:'Sukkot','chm-sukkot':'Chol HaMoed Sukkot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Erev Pesach',pesach:'Pesach','chm-pesach':'Chol HaMoed Pesach','shvii-pesach':'Seventh day of Pesach',shavuot:'Shavuot'},
  z:{alot:'Dawn',netz:'Sunrise',chatzot:'Midday (chatzot)','mincha-gedola':'Mincha gedolah',shkia:'Sunset',tzeit:'Nightfall'},
@@ -4445,7 +5222,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  graDesc:'Seasonal hours from sunrise to sunset; nightfall when the sun is 8.5° below the horizon (common practice).',
  mgaDesc:'Seasonal hours from dawn to nightfall; nightfall is the same interval after sunset as dawn is before sunrise.',
  alotDesc:'Dawn: four mil before sunrise. 72 minutes: a mil of 18 minutes. 90 or 96 minutes: a mil of 22.5 or 24 minutes. 16.1°: the astronomical equivalent of 72 minutes in Jerusalem at the equinox (a modern calculation).',nightBefore:' (the night before)',notBefore:'not before {0}',from:'from {0}',usual:'in practice {0}',
- specialChip:'Special today',wikiChip:'WikiMikdash',videosChip:'▶ {0} videos',
+ specialChip:'Special today',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (The Temple Institute)',videosChip:'▶ {0} videos',
  prevDay:'Previous day',nextDay:'Next day',prevArrow:'‹',nextArrow:'›',skyAria:'The day at a glance',
  legendCount:'{0} services today, in order',legendSpecial:'Special to this day',legendVerified:'Source verified',
  monthExtras:'+{0} special services',prevMonth:'‹ Previous month',nextMonth:'Next month ›',
@@ -4453,13 +5230,13 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  sheetMonthFoot:'Every day: the morning and afternoon Tamid, ketoret and the lamps',sheetZ:'Jerusalem (hours: {0}; dawn: {1}): ',
  close:'Close',place:'Where',who:'Who',when:'When',everyDay:'every day',specialToday:'special to this day',
  earliestH:'Earliest time, {0}, in Jerusalem',calcUsed:'Calculation: hours per {0}, dawn {1}',learnMore:'Read more on WikiMikdash',explanation:'Explanation',sources:'Sources',verifiedText:'✓ checked against the text',
- fullSource:'Full source (Hebrew) ↗',video:'Video',
+ fullSource:'Full source in Hebrew and English ↗',video:'Video',
  unverifiedStart:'The starting time was not found in the source checked.',usualLine:'In practice: {0}',
  previewDay:'Print preview of the day (A4). On the full website this version prints directly from the browser.',previewMonth:'Print preview of the month (A4). On the full website this version prints directly from the browser.',
  langNote:'Service names, explanations and sources are shown in Hebrew until reviewed translations are added.'},
 fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour après jour',
  viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',yachidAll:'Toutes les offrandes individuelles ↓',yachidShort:'indiv.',yachidTitle:'Offrandes individuelles',yachidSub:'Quand quelqu’un en apporte : à toute heure, après le tamid du matin et avant le tamid de l’après-midi',betweenTamids:'entre les deux tamid',notToday:'Pas aujourd’hui',restrictionsH:'Restrictions',notesTitle:'À savoir',legendYachid:'Offrande individuelle, quand quelqu’un l’apporte',yachidChip:'Offrande individuelle',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
- datePickAria:'Choisir une date civile',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières selon',alotLbl:'Aube (alot hachahar)',cmpLbl:'Afficher aussi une autre méthode',none:'Aucune',methodSources:'Sources des méthodes',
+ datePickAria:'Choisir une date civile',paperLbl:'Format du papier à l’impression',paperAuto:'Automatique',paperLetter:'Lettre US',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières selon',alotLbl:'Aube (alot hachahar)',cmpLbl:'Afficher aussi une autre méthode',none:'Aucune',methodSources:'Sources des méthodes',
  weekdays:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Chabbat',roshchodesh:'Roch Hodech','rosh-hashana':'Roch Hachana','yom-kippur':'Yom Kippour',sukkot:'Souccot','chm-sukkot':'Hol Hamoèd Souccot','shemini-atzeret':'Chemini Atséret','erev-pesach':'Veille de Pessah',pesach:'Pessah','chm-pesach':'Hol Hamoèd Pessah','shvii-pesach':'Septième jour de Pessah',shavuot:'Chavouot'},
  z:{alot:'Aube',netz:'Lever du soleil',chatzot:'Midi (hatsot)','mincha-gedola':'Minha guedola',shkia:'Coucher du soleil',tzeit:'Tombée de la nuit'},
@@ -4470,7 +5247,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  graDesc:'Heures saisonnières du lever au coucher du soleil ; nuit quand le soleil est à 8,5° sous l’horizon (usage courant).',
  mgaDesc:'Heures saisonnières de l’aube à la tombée de la nuit ; la nuit suit le coucher du même intervalle que l’aube précède le lever.',
  alotDesc:'Aube : quatre mil avant le lever. 72 minutes : un mil de 18 minutes. 90 ou 96 minutes : un mil de 22,5 ou 24 minutes. 16,1° : équivalent astronomique de 72 minutes à Jérusalem à l’équinoxe (calcul moderne).',nightBefore:' (la nuit précédente)',notBefore:'pas avant {0}',from:'dès {0}',usual:'en pratique {0}',
- specialChip:'Propre à ce jour',wikiChip:'WikiMikdash',videosChip:'▶ {0} vidéos',
+ specialChip:'Propre à ce jour',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (Institut du Temple)',videosChip:'▶ {0} vidéos',
  prevDay:'Jour précédent',nextDay:'Jour suivant',prevArrow:'‹',nextArrow:'›',skyAria:'La journée d’un coup d’œil',
  legendCount:'{0} services aujourd’hui, dans l’ordre',legendSpecial:'Propre à ce jour',legendVerified:'Source vérifiée',
  monthExtras:'+{0} services particuliers',prevMonth:'‹ Mois précédent',nextMonth:'Mois suivant ›',
@@ -4478,13 +5255,13 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  sheetMonthFoot:'Chaque jour : Tamid du matin et de l’après-midi, encens et lampes',sheetZ:'Jérusalem (heures : {0} ; aube : {1}) : ',
  close:'Fermer',place:'Lieu',who:'Qui',when:'Quand',everyDay:'chaque jour',specialToday:'propre à ce jour',
  earliestH:'Horaire le plus tôt, {0}, à Jérusalem',calcUsed:'Calcul : heures selon {0}, aube {1}',learnMore:'En savoir plus sur WikiMikdash',explanation:'Explication',sources:'Sources',verifiedText:'✓ vérifié dans le texte',
- fullSource:'Source complète (hébreu) ↗',video:'Vidéo',
+ fullSource:'Source complète, en hébreu et en anglais ↗',video:'Vidéo',
  unverifiedStart:'L’heure de début n’a pas été trouvée dans la source consultée.',usualLine:'En pratique : {0}',
  previewDay:'Aperçu avant impression du jour (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',previewMonth:'Aperçu avant impression du mois (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',
  langNote:'Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.'},
 es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, día a día',
  viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',yachidAll:'Todas las ofrendas individuales ↓',yachidShort:'indiv.',yachidTitle:'Ofrendas individuales',yachidSub:'Cuando alguien trae una: a cualquier hora del día, después del tamid de la mañana y antes del tamid de la tarde',betweenTamids:'entre los dos tamid',notToday:'Hoy no',restrictionsH:'Restricciones',notesTitle:'Para saber',legendYachid:'Ofrenda individual, cuando alguien la trae',yachidChip:'Ofrenda individual',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
- datePickAria:'Elegir una fecha civil',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales según',alotLbl:'Alba (alot hashajar)',cmpLbl:'Mostrar también otro método',none:'Ninguno',methodSources:'Fuentes de los métodos',
+ datePickAria:'Elegir una fecha civil',paperLbl:'Tamaño del papel al imprimir',paperAuto:'Automático',paperLetter:'Carta (EE. UU.)',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales según',alotLbl:'Alba (alot hashajar)',cmpLbl:'Mostrar también otro método',none:'Ninguno',methodSources:'Fuentes de los métodos',
  weekdays:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Shabat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabat',roshchodesh:'Rosh Jodesh','rosh-hashana':'Rosh Hashaná','yom-kippur':'Yom Kipur',sukkot:'Sucot','chm-sukkot':'Jol Hamoed Sucot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Víspera de Pésaj',pesach:'Pésaj','chm-pesach':'Jol Hamoed Pésaj','shvii-pesach':'Séptimo día de Pésaj',shavuot:'Shavuot'},
  z:{alot:'Alba',netz:'Salida del sol',chatzot:'Mediodía (jatzot)','mincha-gedola':'Minjá guedolá',shkia:'Puesta del sol',tzeit:'Anochecer'},
@@ -4495,7 +5272,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  graDesc:'Horas proporcionales desde la salida hasta la puesta del sol; anochecer con el sol a 8,5° bajo el horizonte (costumbre extendida).',
  mgaDesc:'Horas proporcionales desde el alba hasta el anochecer; el anochecer sigue a la puesta del sol con el mismo intervalo con que el alba precede a la salida.',
  alotDesc:'Alba: cuatro mil antes de la salida del sol. 72 minutos: un mil de 18 minutos. 90 o 96 minutos: un mil de 22,5 o 24 minutos. 16,1°: equivalente astronómico de 72 minutos en Jerusalén en el equinoccio (cálculo moderno).',nightBefore:' (la noche anterior)',notBefore:'no antes de {0}',from:'desde {0}',usual:'en la práctica {0}',
- specialChip:'Propio de este día',wikiChip:'WikiMikdash',videosChip:'▶ {0} videos',
+ specialChip:'Propio de este día',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (Instituto del Templo)',videosChip:'▶ {0} videos',
  prevDay:'Día anterior',nextDay:'Día siguiente',prevArrow:'‹',nextArrow:'›',skyAria:'El día de un vistazo',
  legendCount:'{0} servicios hoy, en orden',legendSpecial:'Propio de este día',legendVerified:'Fuente verificada',
  monthExtras:'+{0} servicios especiales',prevMonth:'‹ Mes anterior',nextMonth:'Mes siguiente ›',
@@ -4503,13 +5280,13 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  sheetMonthFoot:'Cada día: Tamid de la mañana y de la tarde, incienso y lámparas',sheetZ:'Jerusalén (horas: {0}; alba: {1}): ',
  close:'Cerrar',place:'Lugar',who:'Quién',when:'Cuándo',everyDay:'cada día',specialToday:'propio de este día',
  earliestH:'Hora más temprana, {0}, en Jerusalén',calcUsed:'Cálculo: horas según {0}, alba {1}',learnMore:'Más información en WikiMikdash',explanation:'Explicación',sources:'Fuentes',verifiedText:'✓ verificado con el texto',
- fullSource:'Fuente completa (hebreo) ↗',video:'Video',
+ fullSource:'Fuente completa, en hebreo e inglés ↗',video:'Video',
  unverifiedStart:'La hora de inicio no se encontró en la fuente consultada.',usualLine:'En la práctica: {0}',
  previewDay:'Vista previa de impresión del día (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',previewMonth:'Vista previa de impresión del mes (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',
  langNote:'Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.'},
 yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המקדש, טאָג נאָך טאָג',
  viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',yachidAll:'אַלע קרבנות יחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'ווען אַ מענטש ברענגט: דעם גאַנצן טאָג, נאָך דעם תמיד של שחר און פֿאַר דעם תמיד של בין הערביים',betweenTamids:'צווישן די צוויי תמידים',notToday:'ניט הײַנט',restrictionsH:'באַגרענעצונגען',notesTitle:'צו וויסן',legendYachid:'אַ קרבן יחיד, ווען מען ברענגט אים',yachidChip:'קרבן יחיד',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
- datePickAria:'קלייבט אַ ציווילע דאַטע',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות לויט',alotLbl:'עלות השחר',cmpLbl:'ווײַזן נאָך אַ שיטה צום פֿאַרגלײַכן',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
+ datePickAria:'קלייבט אַ ציווילע דאַטע',paperLbl:'פּאַפּיר־גרייס בײַם דרוקן',paperAuto:'אויטאָמאַטיש',paperLetter:'Letter (אַמעריקע)',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות לויט',alotLbl:'עלות השחר',cmpLbl:'ווײַזן נאָך אַ שיטה צום פֿאַרגלײַכן',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
  weekdays:['זונטיק','מאָנטיק','דינסטיק','מיטוואָך','דאָנערשטיק','פֿרײַטיק','שבת'],weekdayFmt:'{0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום כיפור',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
  z:{alot:'עלות השחר',netz:'הנץ החמה',chatzot:'חצות',['mincha-gedola']:'מנחה גדולה',shkia:'שקיעה',tzeit:'צאת הכוכבים'},
@@ -4520,7 +5297,7 @@ yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המ�
  graDesc:'שעות זמניות פֿונעם הנץ ביז דער שקיעה; צאת הכוכבים ווען די זון איז 8.5° אונטערן האָריזאָנט (אָנגענומענער מנהג).',
  mgaDesc:'שעות זמניות פֿון עלות השחר ביז צאת הכוכבים; צאת הכוכבים איז אַזוי ווײַט נאָך דער שקיעה ווי עלות השחר פֿאַרן הנץ.',
  alotDesc:'עלות השחר: פֿיר מיל פֿאַרן הנץ. 72 מינוט: אַ מיל פֿון 18 מינוט. 90 אָדער 96 מינוט: אַ מיל פֿון 22.5 אָדער 24 מינוט. 16.1°: דער אַסטראָנאָמישער גלײַכווערט פֿון 72 מינוט אין ירושלים בײַ דער תקופה (אַ מאָדערנער חשבון).',nightBefore:' (די פֿריִערדיקע נאַכט)',notBefore:'נישט פֿריִער ווי {0}',from:'פֿון {0}',usual:'בפועל {0}',
- specialChip:'מיוחד פֿאַר דעם טאָג',wikiChip:'וויקימקדש',videosChip:'▶ {0} ווידעאָס',
+ specialChip:'מיוחד פֿאַר דעם טאָג',wikiChip:'וויקימקדש',wikiBy:'וויקימקדש (מכון המקדש)',videosChip:'▶ {0} ווידעאָס',
  prevDay:'דער פֿריִערדיקער טאָג',nextDay:'דער קומענדיקער טאָג',prevArrow:'›',nextArrow:'‹',skyAria:'דער טאָג מיט איין בליק',
  legendCount:'{0} עבודות היינט, לויטן סדר',legendSpecial:'מיוחד פֿאַר דעם טאָג',legendVerified:'מקור באַשטעטיקט',
  monthExtras:'+{0} מיוחדע עבודות',prevMonth:'› פֿריִערדיקער חודש',nextMonth:'קומענדיקער חודש ‹',
@@ -4700,8 +5477,33 @@ function whenHTML(a){
   const btw = (a.window && a.window.to==='tamid-erev') ? ` · ${esc(t('betweenTamids'))}` : '';
   return `<span class="when z-only" title="${esc(c(r,'display')||'')}">${lbl}${btw}${U?` · ${t('usual',U)}`:''}</span>`;
 }
+/* Source references in English (for the English interface), read from the Hebrew reference.
+   Book names follow the Koren (Talmud, Tanakh) and Touger (Mishneh Torah) editions on Sefaria. */
+const REF_BOOKS={'שמות':'Exodus','ויקרא':'Leviticus','במדבר':'Numbers','תמיד':'Tamid','יומא':'Yoma','מגילה':'Megillah','פסחים':'Pesachim','מנחות':'Menachot','סוכה':'Sukkah','ביכורים':'Bikkurim','ראש השנה':'Rosh Hashanah','כריתות':'Keritot','נגעים':'Negaim','מידות':'Middot','נזיר':'Nazir','זבחים':'Zevachim','ביצה':'Beitzah','מעשר שני':'Maaser Sheni','ברכות':'Berakhot','תמורה':'Temurah','שבת':'Shabbat',
+  'הלכות תמידין ומוספין':'Temidin uMusafin','הלכות עבודת יום הכיפורים':'Avodat Yom HaKippurim','הלכות חגיגה':'Chagigah','מגן אברהם':'Magen Avraham','שולחן ערוך אורח חיים':'Shulchan Arukh, Orach Chayim'};
+const REF_EN={'בבלי פסחים צג, ב – צד, א (ברייתא דר׳ יהודה), כמובא ברבנו חננאל':'Pesachim 93b–94a (baraita of Rabbi Yehudah), as cited by Rabbeinu Chananel'};
+const ungem = s => { const v={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ל:30,מ:40,נ:50,ס:60,ע:70,פ:80,צ:90,ק:100,ר:200,ש:300,ת:400}; let n=0; for(const ch of s.replace(/[״׳"'.]/g,'')) n+=v[ch]||0; return n; };
+function refEn(he){
+  if(REF_EN[he]) return REF_EN[he];
+  let s=he.trim(), pre='', talmud=false;
+  if(s.startsWith('רמב״ם ')){ pre='Rambam, '; s=s.slice(6); }
+  else if(s.startsWith('משנה ')){ pre='Mishnah '; s=s.slice(5); }
+  else if(s.startsWith('בבלי ')){ talmud=true; s=s.slice(5); }
+  const book=Object.keys(REF_BOOKS).sort((a,b)=>b.length-a.length).find(b=>s.startsWith(b+' '));
+  if(!book) return null;
+  const loc=s.slice(book.length+1).trim(), en=REF_BOOKS[book];
+  const tanakh=['Exodus','Leviticus','Numbers'].includes(en);
+  if(!pre && !tanakh && !/^(Magen|Shulchan)/.test(en) && /^[א-ת]+\.?$|^[א-ת]+, [אב]$/.test(loc)) talmud=true;
+  if(talmud){ const m=loc.match(/^([א-ת״׳]+)(?:, ([אב])|(\.|:))$/); if(!m) return null; return `${en} ${ungem(m[1])}${(m[2]||m[3])==='ב'||m[3]===':'?'b':'a'}`; }
+  const m=loc.match(/^([א-ת״׳]+), ([א-ת״׳]+)(?:\s*[-–]\s*([א-ת״׳]+))?$/); if(!m && /^[א-ת״׳]+$/.test(loc)) return `${pre}${en} ${ungem(loc)}`;
+  if(!m) return null;
+  return `${pre}${en} ${ungem(m[1])}:${ungem(m[2])}${m[3]?'–'+ungem(m[3]):''}`;
+}
+const refText = r => (LANG==='en' && refEn(r)) || r;
+const srcUrl = u => LANG==='he'||LANG==='yi' ? u : u.replace(/([?&])lang=he\b/,'$1lang=bi');
 function srcBlock(s,check){
-  return `<div class="src"><div class="ref he" lang="he">${esc(s.ref)} ${check}</div>${s.quote?`<blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>`:''}${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t('fullSource'))}</a>`:''}</div>`;
+  const r=refText(s.ref), he=r===s.ref&&LANG!=='he';
+  return `<div class="src"><div class="ref${he?' he" lang="he" dir="rtl':''}">${esc(r)} ${check}</div>${s.quote?`<blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>`:''}${s.url?`<a href="${esc(srcUrl(s.url))}" target="_blank" rel="noopener">${esc(t('fullSource'))}</a>`:''}</div>`;
 }
 function earliestText(a){
   const r=rule(a), x=earliest(a,zmanim(cur));
@@ -4721,8 +5523,15 @@ function earliestText(a){
 const chev = step => { const left = (step>0) === RTL.has(LANG);
   return `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${left?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`; };
 /* ---------- Viewer options ---------- */
-const opt={secular:false,zmanim:true,method:'gra',alot:'m72',cmp:'',lang:'he'};
+const opt={secular:false,zmanim:true,method:'gra',alot:'m72',cmp:'',lang:'he',paper:'auto'};
 try{Object.assign(opt,JSON.parse(localStorage.getItem('luach-opt')||'{}'))}catch(e){}
+/* Paper: US Letter for visitors in the United States, A4 everywhere else. A setting overrides it. */
+function autoPaper(){
+  try{ const loc=new Intl.Locale(navigator.language||'en'), tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    const usTz=/^(America\/|Pacific\/Honolulu|US\/)/.test(tz), reg=loc.region||loc.maximize().region;
+    return reg==='US' && usTz ? 'letter' : 'a4'; }catch(e){ return 'a4'; }
+}
+const paper = () => opt.paper==='auto' ? autoPaper() : opt.paper;
 function applyStatic(){
   LANG = I18N[opt.lang] ? opt.lang : 'he';
   const root=document.documentElement; root.lang=LANG; root.dir=RTL.has(LANG)?'rtl':'ltr';
@@ -4731,6 +5540,7 @@ function applyStatic(){
   document.title=t('appName');
   const m=document.getElementById('optMethod'); m.options[0].text=methodName('gra'); m.options[1].text=methodName('mga');
   const al=document.getElementById('optAlot'); [...al.options].forEach(o=>o.text=tl('alots',o.value));
+  const pp=document.getElementById('optPaper'); pp.options[0].text=`${t('paperAuto')} (${autoPaper()==='letter'?t('paperLetter'):'A4'})`; pp.options[2].text=t('paperLetter');
   const cm=document.getElementById('optCmp'); [...cm.options].forEach(o=>o.text = !o.value ? t('none') : METHODS[o.value] ? methodName(o.value) : t('alotShort',tl('alotsShort',o.value)));
   document.getElementById('methodSrc').innerHTML=`<p><b>${esc(methodName('gra'))}:</b> ${esc(t('graDesc'))}</p><p><b>${esc(methodName('mga'))}:</b> ${esc(t('mgaDesc'))}</p>${srcBlock(METHODS.mga,'<span class="chip ok">✓</span>')}<p>${esc(t('alotDesc'))}</p>${ALOT_SOURCES.map(s=>srcBlock(s,'<span class="chip ok">✓</span>')).join('')}`;
 }
@@ -4745,6 +5555,9 @@ function applyOpt(){
   document.getElementById('optMethod').value=opt.method;
   document.getElementById('optAlot').value=opt.alot;
   document.getElementById('optCmp').value=opt.cmp||'';
+  if(!['auto','a4','letter'].includes(opt.paper)) opt.paper='auto';
+  document.getElementById('optPaper').value=opt.paper;
+  $('pageSize').textContent=`@page{size:${paper()==='letter'?'letter':'A4'};margin:12mm}`;
   document.getElementById('optLang').value=LANG;
   document.getElementById('hdrLang').value=LANG;
   try{localStorage.setItem('luach-opt',JSON.stringify(opt))}catch(e){}
@@ -4782,9 +5595,9 @@ function srcChips(a){
   const out=[];
   if(isExtra(a) && a.kind!=='yachid') out.push(`<span class="chip extra">${esc(t('specialChip'))}</span>`);
   if(a.kind==='yachid') out.push(`<span class="chip yach">${esc(t('yachidChip'))}</span>`);
-  if(restr(a).length) out.push(`<span class="chip no" lang="he" dir="rtl">⛔ ${esc(restrShort(a))}</span>`);
+  if(restr(a).length) out.push(`<span class="chip no"${restr(a).every(r=>r.i18n&&r.i18n[LANG])||LANG==='he'?'':' lang="he" dir="rtl"'}>⛔ ${esc(restrShort(a))}</span>`);
   const v = a.sources.map(resolveSrc);
-  if(v.length) { const refs=[...new Set(v.map(s=>s.ref))]; out.push(`<span class="chip ${v.every(s=>s.verified)?'ok':''}" lang="he" dir="rtl">${v.every(s=>s.verified)?'✓ ':''}${esc(refs.join(' · '))}</span>`); }
+  if(v.length) { const refs=[...new Set(v.map(s=>refText(s.ref)))]; out.push(`<span class="chip ${v.every(s=>s.verified)?'ok':''}"${LANG==='en'||LANG==='he'?'':' lang="he" dir="rtl"'}>${v.every(s=>s.verified)?'✓ ':''}${esc(refs.join(' · '))}</span>`); }
   if((a.learnMore||[]).length) out.push(`<span class="chip wiki">${esc(t('wikiChip'))}</span>`);
   if(a.media.length) out.push(`<span class="chip">${esc(t('videosChip',a.media.length))}</span>`);
   return out.join('');
@@ -4858,7 +5671,7 @@ function renderDay(){
             </span>
           </button>`).join('')}</div>
       </section>`).join('')}
-    ${off.length?`<section class="phase offday" id="ph-off"><h2>${esc(t('notToday'))}</h2><ul class="offlist">${off.map(a=>`<li><button data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b>${restrToday(a,info).length?` <span lang="he" dir="rtl">${esc(restrToday(a,info).map(rText).join(' '))}</span>`:''}</button></li>`).join('')}</ul></section>`:''}
+    ${off.length?`<section class="phase offday" id="ph-off"><h2>${esc(t('notToday'))}</h2><ul class="offlist">${off.map(a=>`<li><button data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b>${restrToday(a,info).length?` <span${restrToday(a,info).every(r=>r.i18n&&r.i18n[LANG])||LANG==='he'?'':' lang="he" dir="rtl"'}>${esc(restrToday(a,info).map(rText).join(' '))}</span>`:''}</button></li>`).join('')}</ul></section>`:''}
     ${notes.length?`<section class="phase notes"><h2>${esc(t('notesTitle'))}</h2>${notes.map(a=>`<button class="notecard" data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b><span>${heSpan(a.summary,a,'summary')}</span></button>`).join('')}</section>`:''}`;
 }
 
@@ -4903,15 +5716,15 @@ function daySheet(){
   let n=0;
   return `<div class="sheet" dir="${RTL.has(LANG)?'rtl':'ltr'}">
     <div class="s-head"><div><div class="s-title">${esc(hebLabel(info.h))}</div>
-      <div class="s-sub">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}${info.labels.length?' · '+esc(info.labels.map(labelText).join(' · ')):''}${opt.secular?' · '+esc(secular(cur)):''}</div>
+      <div class="s-sub">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}${info.labels.map(labelText).filter(x=>x!==t('weekdays')[info.wd]).map(x=>' · '+esc(x)).join('')}${opt.secular?' · '+esc(secular(cur)):''}</div>
       ${opt.zmanim?`<div class="s-sub">${esc(t('sheetZ',methodName(opt.method),tl('alotsShort',opt.alot)))}${ZKEYS.map(k=>`${esc(tl('z',k))} ${hm(Z[k])}`).join(' · ')}</div>`:''}</div>
       <div class="s-brand">${esc(t('appName'))}</div></div>
     <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>a.kind==='yachid'?`<span class="y">${icon('dove')}<i>${esc(t('yachidShort'))}</i></span>`:`<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${pub.indexOf(a)+1}</i></span>`).join('')}</div></div>`).join('')}</div>
     ${phases.map(p=>`<h3>${p.id==='musaf'&&p.items.every(a=>a.kind==='yachid')?esc(t('yachidTitle')):heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.filter((a,i)=>!(p.id==='musaf'&&a.kind==='yachid')||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>{
       if(p.id==='musaf'&&a.kind==='yachid'){ const ys=p.items.filter(x=>x.kind==='yachid'); return `<li class="y"><span class="s-n">◇</span><span class="s-ic">${icon('dove')}</span><span class="s-tx"><b>${esc(t('yachidTitle'))}</b> <span class="s-t">${esc(t('betweenTamids'))}</span> — ${ys.map(y=>heSpan(y.title,y,'title')).join(' · ')}</span></li>`; }
-      n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
+      n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>refText(s.ref)))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
       if(a.kind==='yachid') n--;
-      return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:''}</span></span></li>`}).join('')}</ol>`).join('')}
+      return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?(LANG==='en'||LANG==='he'?`(${esc(refs)})`:`(<span lang="he" dir="rtl">${esc(refs)}</span>)`):''}</span></span></li>`}).join('')}</ol>`).join('')}
     ${off.length?`<p class="s-off"><b>${esc(t('notToday'))}:</b> ${off.map(a=>heSpan(a.title,a,'title')).join(' · ')}</p>`:''}
     ${notes.length?`<p class="s-off"><b>${esc(t('notesTitle'))}:</b> ${notes.map(a=>heSpan(a.summary,a,'summary')).join(' ')}</p>`:''}
     <div class="s-foot">${list.some(a=>a.kind==='yachid')?`◇ ${esc(t('legendYachid'))} · `:''}${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
@@ -4944,7 +5757,7 @@ function openDetail(id,fromHistory){
     <dl class="facts"><dt>${esc(t('place'))}</dt><dd>${heSpan(a.place,a,'place')}</dd><dt>${esc(t('who'))}</dt><dd>${heSpan(a.who,a,'who')}</dd><dt>${esc(t('when'))}</dt><dd>${a.kind==='yachid'?esc(t('yachidSub')):`${heSpan(ph.title,ph,'title')} · ${esc(isExtra(a)?t('specialToday'):t('everyDay'))}`}</dd>${restr(a).length?`<dt>${esc(t('restrictionsH'))}</dt><dd lang="he" dir="rtl">${restr(a).map(r=>esc(rText(r))).join('<br>')}</dd>`:''}</dl>
     <h4>${esc(t('explanation'))}</h4>
     <p class="expl">${heSpan(a.summary,a,'summary')} ${heSpan(a.detail||'',a,'detail')}</p>
-    ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he">${esc(w.title)}</span><small>${esc(w.by||'')} ↗</small></a>`).join('')}</div>`:''}
+    ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he" dir="rtl">${esc(w.title)}</span><small>${esc(w.by&&LANG!=='he'&&LANG!=='yi'?t('wikiBy'):w.by||'')} ↗</small></a>`).join('')}</div>`:''}
     <h4 class="z-only">${esc(t('earliestH',hebLabel(heb(cur))))}</h4><div class="z-only">${earliestText(a)}</div>
     <h4>${esc(t('sources'))}</h4>
     ${srcs.length?srcs.map(s=>srcBlock(s, s.verified?`<span class="chip ok">${esc(t('verifiedText'))}</span>`:'')).join(''):''}
@@ -4968,7 +5781,7 @@ he:{navHome:'בית',navCal:'הלוח',heroTitle:'בית המקדש, יום אח
  howTitle:'איך משתמשים',how:['בוחרים יום. הלוח נפתח על היום, ואפשר לעבור ליום אחר או לתצוגת חודש.','עוברים על סדר העבודה. העבודות מוצגות לפי סדרן, והעבודות המיוחדות לשבת, לראש חודש ולמועדים מסומנות.','לוחצים על עבודה. נפתחים הסבר, קישור לוויקימקדש, המקורות בציטוט, והזמן המוקדם ביותר בירושלים.','מדפיסים. אפשר להדפיס דף ליום או לוח לחודש.'],
  sourcesTitle:'על המקורות',sourcesText:'הלוח מבוסס על מקורות מסורתיים: תורה, משנה, תלמוד ורמב״ם. ההסברים המורחבים מקשרים לוויקימקדש של מכון המקדש. כל ציטוט המסומן ✓ נבדק מול הטקסט המקורי, ופרטים שטרם נבדקו מסומנים בגלוי. כשיש מחלוקת, היא מצוינת בכרטיס. ההסברים עדיין בגדר טיוטה שטרם נבדקה, וסרטונים יתווספו בהמשך.',
  timesTitle:'על הזמנים',timesText:'הזמנים מחושבים לירושלים לכל תאריך. בהגדרות אפשר לבחור את שיטת החישוב (הגר״א או מגן אברהם, ושיעור עלות השחר) ולהשוות בין השיטות.',
- langsTitle:'בחמש שפות',langsText:'הממשק זמין בעברית, באנגלית, בצרפתית, בספרדית וביידיש. שמות העבודות, ההסברים והמקורות מוצגים בלשון הקודש עד שיתווספו תרגומים שנבדקו.',
+ langsTitle:'בחמש שפות',langsText:'הממשק זמין בעברית, באנגלית, בצרפתית, בספרדית וביידיש. באנגלית מתורגמים גם שמות העבודות וההסברים; בשאר השפות הם מוצגים בלשון הקודש.',
  prayerSrc:'מתוך תפילת שמונה עשרה, ברכת העבודה',
  dedTitle:'הקדשה',dedText:'לוח המקדש מוקדש לעילוי נשמת הורינו',dedPending:'השמות יתווספו בקרוב'},
 en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
@@ -4978,7 +5791,7 @@ en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
  howTitle:'How to use it',how:['Choose a day. The calendar opens on today, and you can move to another day or to the month view.','Follow the order of the service. Services appear in order, and those special to Shabbat, Rosh Chodesh and the festivals are marked.','Tap a service. You’ll see an explanation, a link to WikiMikdash, the sources with quotes, and the earliest time in Jerusalem.','Print. You can print a page for one day or a calendar for the month.'],
  sourcesTitle:'About the sources',sourcesText:'The calendar is built on traditional sources: Torah, Mishnah, Talmud and Rambam. Detailed explanations link to WikiMikdash, published by the Temple Institute. Every quote marked ✓ was checked against the original text, and anything not yet checked is clearly marked. Where there is a dispute, the card says so. The explanations are still drafts awaiting review, and videos will be added later.',
  timesTitle:'About the times',timesText:'Times are calculated for Jerusalem for each date. In Settings you can choose the method (the Gra or the Magen Avraham, and how dawn is reckoned) and compare methods side by side.',
- langsTitle:'In five languages',langsText:'The interface is available in Hebrew, English, French, Spanish and Yiddish. Service names, explanations and sources appear in Hebrew until reviewed translations are added.',
+ langsTitle:'In five languages',langsText:'The interface is available in Hebrew, English, French, Spanish and Yiddish. In English the services and their explanations are translated too, following Orthodox translations: the Koren Talmud Bavli, Rabbi Eliyahu Touger’s Mishneh Torah and the Koren Jerusalem Bible. Quotations from the sources stay in the original Hebrew.',
  prayerSrc:'From the Amidah, the blessing of the Avodah',
  dedTitle:'Dedication',dedText:'The Temple Calendar is dedicated in memory of our parents',dedPending:'Names to be added'},
 fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour après jour',
@@ -5121,7 +5934,7 @@ $('todayBtn').onclick=()=>{cur=todayD();openId=null;render()};
 /* Each print sheet must fit one A4 page (210x297mm, 12mm margins: 186x273mm, i.e. 703x1031px at 96dpi).
    Long days are scaled down just enough: measure the sheet at print width, then set --fit for the print zoom. */
 function fitSheets(){
-  const pa=$('printArea'), wasHidden=pa.hidden; const W=703, H=1015;
+  const pa=$('printArea'), wasHidden=pa.hidden; const [W,H] = paper()==='letter' ? [725,950] : [703,1015];
   if(wasHidden){ pa.hidden=false; pa.style.cssText='position:absolute;left:-99999px;top:0'; }
   pa.querySelectorAll('.sheet').forEach(sh=>{
     sh.style.removeProperty('--fit'); let f=1;
@@ -5164,6 +5977,7 @@ onOpt('optZmanim',el=>opt.zmanim=el.checked);
 onOpt('optMethod',el=>opt.method=el.value);
 onOpt('optAlot',el=>opt.alot=el.value);
 onOpt('optCmp',el=>opt.cmp=el.value);
+onOpt('optPaper',el=>opt.paper=el.value);
 applyOpt(); readHash(); render(); booted=true;
 })();
 </script>
