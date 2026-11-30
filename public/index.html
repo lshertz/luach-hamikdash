@@ -5480,7 +5480,7 @@ function whenHTML(a){
 }
 /* Source references in English (for the English interface), read from the Hebrew reference.
    Book names follow the Koren (Talmud, Tanakh) and Touger (Mishneh Torah) editions on Sefaria. */
-const REF_BOOKS={'שמות':'Exodus','ויקרא':'Leviticus','במדבר':'Numbers','תמיד':'Tamid','יומא':'Yoma','מגילה':'Megillah','פסחים':'Pesachim','מנחות':'Menachot','סוכה':'Sukkah','ביכורים':'Bikkurim','ראש השנה':'Rosh Hashanah','כריתות':'Keritot','נגעים':'Negaim','מידות':'Middot','נזיר':'Nazir','זבחים':'Zevachim','ביצה':'Beitzah','מעשר שני':'Maaser Sheni','ברכות':'Berakhot','תמורה':'Temurah','שבת':'Shabbat',
+const REF_BOOKS={'שמות':'Exodus','ויקרא':'Leviticus','במדבר':'Numbers','תמיד':'Tamid','יומא':'Yoma','מגילה':'Megillah','פסחים':'Pesachim','מנחות':'Menachot','סוכה':'Sukkah','ביכורים':'Bikkurim','ראש השנה':'Rosh Hashanah','כריתות':'Keritot','נגעים':'Negaim','מידות':'Middot','נזיר':'Nazir','זבחים':'Zevachim','ביצה':'Beitzah','מעשר שני':'Ma\'aser Sheni','ברכות':'Berakhot','תמורה':'Temurah','שבת':'Shabbat',
   'הלכות תמידין ומוספין':'Temidin uMusafin','הלכות עבודת יום הכיפורים':'Avodat Yom HaKippurim','הלכות חגיגה':'Chagigah','מגן אברהם':'Magen Avraham','שולחן ערוך אורח חיים':'Shulchan Arukh, Orach Chayim'};
 const REF_EN={'בבלי פסחים צג, ב – צד, א (ברייתא דר׳ יהודה), כמובא ברבנו חננאל':'Pesachim 93b–94a (baraita of Rabbi Yehudah), as cited by Rabbeinu Chananel'};
 const ungem = s => { const v={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ל:30,מ:40,נ:50,ס:60,ע:70,פ:80,צ:90,ק:100,ר:200,ש:300,ת:400}; let n=0; for(const ch of s.replace(/[״׳"'.]/g,'')) n+=v[ch]||0; return n; };
