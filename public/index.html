@@ -148,24 +148,40 @@ body:not(.show-z) .z-only{display:none!important}
 .sheet .s-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double #A97E22;padding-bottom:10px;margin-bottom:14px}
 .sheet .s-title{font-family:var(--title);font-weight:800;font-size:30px;line-height:1.1}
 .sheet .s-sub{font-size:13px;color:#555}
-.sheet .s-brand{font-family:var(--display);font-size:16px;color:#A97E22;font-weight:700}
+.sheet .s-brand{font-family:var(--display);font-size:16px;color:#A97E22;font-weight:700;white-space:nowrap}
 .sheet h3{font-family:var(--display);font-size:18px;margin:14px 0 4px;color:#2C5A86;border-bottom:1px solid #ddd}
 .sheet ol{margin:0;padding-inline-start:22px}
 .sheet li{margin:3px 0;font-size:13.5px;break-inside:avoid}
 .sheet li b{font-family:var(--display);font-size:15px}
 .sheet li .r{color:#777;font-size:12px}
 .sheet .s-foot{margin-top:18px;font-size:11px;color:#777;border-top:1px solid #ddd;padding-top:6px}
+.sheet .s-strip{display:flex;gap:6px;margin:4px 0 6px;padding:8px;border-radius:8px;background:linear-gradient(to left,#2B3A63 0%,#C9735A 18%,#F0C77A 32%,#9CC3E0 55%,#F0C77A 80%,#C9735A 92%,#2B3A63 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .s-ph{flex:var(--n) 1 0;min-width:0}
+.sheet .s-phl{font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.sheet .s-dots{display:flex;gap:3px}
+.sheet .s-dots span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(255,255,255,.88);color:#A97E22;border-radius:5px;padding:3px 0}
+.sheet .s-dots span.x{background:#fff;color:#6A2C5C;box-shadow:inset 0 0 0 1.5px #6A2C5C}
+.sheet .s-dots svg{width:14px;height:14px}
+.sheet .s-dots i{font-style:normal;font-size:9px;font-weight:700;color:#333}
+.sheet ol.s-list{list-style:none;padding:0;margin:0}
+.sheet .s-list li{display:grid;grid-template-columns:18px 20px 1fr;gap:5px;align-items:start;padding:1px 0;margin:0;border-bottom:1px dotted #ddd;font-size:12.5px;line-height:1.45}
+.sheet .s-list li.x{background:#f7f0f5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .s-n{font-size:11px;font-weight:700;color:#777;text-align:center;padding-top:2px}
+.sheet .s-ic{color:#A97E22}.sheet .s-list li.x .s-ic{color:#6A2C5C}
+.sheet .s-ic svg{width:16px;height:16px}
+.sheet .s-t{font-size:12px;font-weight:700;color:#2C5A86}
 .sheet .pm{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #bbb;border-inline-start:1px solid #bbb}
 .sheet .pm div{border-inline-end:1px solid #bbb;border-bottom:1px solid #bbb;min-height:84px;padding:4px 6px;font-size:11px}
+.sheet .pm > div > div{border:0;min-height:0;padding:0;line-height:1.25}
 .sheet .pm .w{min-height:0;font-weight:700;text-align:center;background:#f3efe4}
 .sheet .pm .n{font-family:var(--display);font-weight:700;font-size:16px}
 .sheet .pm .x{color:#6A2C5C;font-weight:700}
+.pv-btns{display:flex;gap:8px}
 .preview-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:18px;font-size:14px}
 
 @media (max-width:560px){
   .dayhead{grid-template-columns:auto 1fr auto;gap:10px}
-  .sky .phases{display:none}
-  .sky .dots button{height:28px;font-size:11px}
+
   .sheet{padding:24px 18px}
 }
 @media (prefers-reduced-motion:no-preference){.card,.mday{transition:border-color .15s}}
@@ -214,6 +230,75 @@ body.home .cal-only{display:none!important}
 .ded-name.pending{font-family:var(--body);font-size:15px;font-weight:400;color:var(--draft-ink);background:var(--draft-bg);border-radius:8px;padding:4px 12px}
 .sitefoot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
 @media print{.sitefoot{display:none!important}}
+.btn .bi{display:none;width:20px;height:20px;vertical-align:middle}
+.wdS{display:none}
+.sky .phbtns button{flex:var(--n) 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:0;color:#fff;font:inherit;text-align:start;padding:0;text-shadow:0 1px 2px rgba(0,0,0,.45);cursor:pointer}
+.sky .dots{align-items:stretch}
+.sky .dots button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:46px}
+.sky .dots button svg{width:18px;height:18px}
+.sky .dots button span{font-size:11px;line-height:1}
+.nowpin{flex:0 0 3px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.added{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--argaman);font-size:14px}
+.added b{color:var(--argaman)}
+.addchip{border:0;background:var(--argaman);color:var(--surface);border-radius:999px;padding:3px 12px;font-size:14px;font-family:var(--display);font-weight:700}
+.nowline{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:2px solid var(--shani);padding-top:6px;color:var(--shani);font-size:14px;font-weight:700}
+.nowline small{color:var(--muted);font-weight:400;font-size:13px}
+.card.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+.card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mday .cnt{display:flex;flex-direction:column;gap:1px}
+.mday .cnt .ex{font-family:var(--display);font-size:12px;font-weight:700;color:var(--argaman);line-height:1.2}
+.mday .cnt .more{font-size:11px}
+.mday .dotx{display:none}
+.mnav{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sheet .pm .sh{background:#faf5f8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.drawer .expl{font-size:17px;line-height:1.7}
+.setH{flex-basis:100%;margin:6px 0 0;font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:700}
+.setHelp{flex-basis:100%;margin:0;font-size:13px;color:var(--muted)}
+.settings label{white-space:normal}
+.todaychip{display:inline-block;margin-top:8px;font-size:14px;padding:4px 12px}
+.monthhead .todaychip{margin:0}
+@media (max-width:560px){
+  header.top{gap:10px 8px;align-items:center;padding-bottom:10px}
+  .brand{font-size:24px}
+  .brand small{display:none}
+  body:not(.home) .sitenav{display:none}
+  .controls{gap:6px;margin-inline-start:auto}
+  .seg button,.btn{padding:6px 11px;font-size:14px}
+  body:not(.home) #todayBtn{display:none}
+  .btn.iconable{padding:0;width:36px;height:36px;display:inline-grid;place-items:center}
+  .btn.iconable .bi{display:block}
+  .btn.iconable .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .langpick{position:relative;width:36px;height:36px;padding:0!important;justify-content:center}
+  .langpick select{position:absolute;inset:0;opacity:0;width:100%}
+  .grid-scroll{overflow:visible}
+  .mgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;min-width:0}
+  .mgrid .wd .wdL{display:none} .mgrid .wd .wdS{display:inline}
+  .mday{min-height:58px;padding:5px 4px;border-radius:8px;gap:2px}
+  .mday .hd{font-size:17px}
+  .mday .lbl{font-size:10px;line-height:1.15;overflow-wrap:anywhere}
+  .mday .cnt{display:none}
+  .mday .dotx{display:block;margin-top:auto;width:6px;height:6px;border-radius:50%;background:var(--argaman)}
+  .mnav .mlbl{display:none}
+  .mnav{width:40px;height:40px;padding:0;border-radius:50%;font-size:18px}
+  .monthhead{flex-wrap:nowrap}
+  .sky{padding:10px}
+  .sky .phases{display:flex;font-size:11px}
+  .sky .dots{gap:2px}
+  .sky .dots button{height:30px;border-radius:6px;padding:0}
+  .sky .dots button svg{display:none}
+  .cards{gap:8px}
+  .card{grid-template-columns:40px 1fr;gap:10px;padding:10px 12px}
+  .card .ico{width:40px;height:40px;border-radius:8px}
+  .card .ico svg{width:24px;height:24px}
+  .card h3{font-size:18px}
+  .card p{-webkit-line-clamp:2;font-size:14px;margin:4px 0 0}
+  .card .chips{display:none}
+  .phase{margin-top:22px}
+  .phase h2{font-size:21px}
+  .monthhead .btn{font-size:13px;padding:6px 10px}
+  .monthhead{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -232,15 +317,18 @@ body.home .cal-only{display:none!important}
       </div>
       <input type="date" id="datePick" data-t-aria="datePickAria" class="sec-only cal-only">
       <button class="btn cal-only" id="todayBtn" data-t="today"></button>
-      <button class="btn cal-only" id="printBtn"></button>
-      <button class="btn" id="setBtn" aria-expanded="false" aria-controls="settings" data-t="settings"></button>
+      <button class="btn cal-only iconable" id="printBtn"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="bl"></span></button>
+      <button class="btn iconable" id="setBtn" aria-expanded="false" aria-controls="settings"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="bl" data-t="settings"></span></button>
     </div>
     <div class="settings" id="settings" hidden>
+      <h3 class="setH" data-t="setDisplay"></h3>
       <label><span data-t="language"></span> <select id="optLang">
         <option value="he">עברית</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="yi">ייִדיש</option>
       </select></label>
       <label><input type="checkbox" id="optSecular"> <span data-t="optSecular"></span></label>
       <label><input type="checkbox" id="optZmanim" checked> <span data-t="optZmanim"></span></label>
+      <h3 class="setH z-only" data-t="setTimes"></h3>
+      <p class="setHelp z-only" data-t="hoursHelp"></p>
       <label class="z-only"><span data-t="hoursLbl"></span> <select id="optMethod"><option value="gra"></option><option value="mga"></option></select></label>
       <label class="z-only"><span data-t="alotLbl"></span> <select id="optAlot"><option value="m72"></option><option value="m90"></option><option value="m96"></option><option value="d161"></option></select></label>
       <label class="z-only"><span data-t="cmpLbl"></span> <select id="optCmp"><option value=""></option><option value="mga"></option><option value="gra"></option><option value="m72"></option><option value="m90"></option><option value="m96"></option><option value="d161"></option></select></label>
@@ -3063,6 +3151,7 @@ body.home .cal-only{display:none!important}
 const D = JSON.parse(document.getElementById('data').textContent);
 const ACT = D.activities;
 const byId = Object.fromEntries(ACT.map(a=>[a.id,a]));
+/* @core:begin  Day logic shared with the public API (scripts/build-core.mjs). Keep DOM code out of this part. */
 
 /* ---------- Interface languages ----------
    Interface strings only. Activity content stays in Hebrew unless the data carries a reviewed translation (activity.i18n[lang]).
@@ -3071,8 +3160,8 @@ const RTL = new Set(['he','yi']);
 const LOCALE = {he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es',yi:'he-IL'};
 const I18N = {
 he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש, יום אחר יום',
- viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
- datePickAria:'בחירת תאריך לועזי',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות',alotLbl:'עלות השחר',cmpLbl:'השוואה ל־',none:'ללא',methodSources:'מקורות השיטות',
+ viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
+ datePickAria:'בחירת תאריך לועזי',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות לפי',alotLbl:'עלות השחר',cmpLbl:'הצגת שיטה נוספת להשוואה',none:'ללא',methodSources:'מקורות השיטות',
  weekdays:['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],weekdayFmt:'יום {0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום הכיפורים',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
  z:{alot:'עלות השחר',netz:'הנץ החמה',chatzot:'חצות היום','mincha-gedola':'מנחה גדולה',shkia:'שקיעה',tzeit:'צאת הכוכבים'},
@@ -3096,8 +3185,8 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  previewDay:'תצוגת הדפסה של היום (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',previewMonth:'תצוגת הדפסה של החודש (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',
  langNote:''},
 en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by day',
- viewAria:'View',day:'Day',month:'Month',today:'Today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
- datePickAria:'Choose a civil date',optSecular:'Show the civil date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Compare with',none:'None',methodSources:'Sources for the methods',
+ viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
+ datePickAria:'Choose a civil date',optSecular:'Show the civil date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
  weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Shabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabbat',roshchodesh:'Rosh Chodesh','rosh-hashana':'Rosh Hashanah','yom-kippur':'Yom Kippur',sukkot:'Sukkot','chm-sukkot':'Chol HaMoed Sukkot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Erev Pesach',pesach:'Pesach','chm-pesach':'Chol HaMoed Pesach','shvii-pesach':'Seventh day of Pesach',shavuot:'Shavuot'},
  z:{alot:'Dawn',netz:'Sunrise',chatzot:'Midday (chatzot)','mincha-gedola':'Mincha gedolah',shkia:'Sunset',tzeit:'Nightfall'},
@@ -3121,8 +3210,8 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  previewDay:'Print preview of the day (A4). On the full website this version prints directly from the browser.',previewMonth:'Print preview of the month (A4). On the full website this version prints directly from the browser.',
  langNote:'Service names, explanations and sources are shown in Hebrew until reviewed translations are added.'},
 fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour après jour',
- viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
- datePickAria:'Choisir une date civile',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières',alotLbl:'Aube (alot hachahar)',cmpLbl:'Comparer avec',none:'Aucune',methodSources:'Sources des méthodes',
+ viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
+ datePickAria:'Choisir une date civile',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières selon',alotLbl:'Aube (alot hachahar)',cmpLbl:'Afficher aussi une autre méthode',none:'Aucune',methodSources:'Sources des méthodes',
  weekdays:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Chabbat',roshchodesh:'Roch Hodech','rosh-hashana':'Roch Hachana','yom-kippur':'Yom Kippour',sukkot:'Souccot','chm-sukkot':'Hol Hamoèd Souccot','shemini-atzeret':'Chemini Atséret','erev-pesach':'Veille de Pessah',pesach:'Pessah','chm-pesach':'Hol Hamoèd Pessah','shvii-pesach':'Septième jour de Pessah',shavuot:'Chavouot'},
  z:{alot:'Aube',netz:'Lever du soleil',chatzot:'Midi (hatsot)','mincha-gedola':'Minha guedola',shkia:'Coucher du soleil',tzeit:'Tombée de la nuit'},
@@ -3146,8 +3235,8 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  previewDay:'Aperçu avant impression du jour (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',previewMonth:'Aperçu avant impression du mois (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',
  langNote:'Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.'},
 es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, día a día',
- viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
- datePickAria:'Elegir una fecha civil',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales',alotLbl:'Alba (alot hashajar)',cmpLbl:'Comparar con',none:'Ninguno',methodSources:'Fuentes de los métodos',
+ viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
+ datePickAria:'Elegir una fecha civil',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales según',alotLbl:'Alba (alot hashajar)',cmpLbl:'Mostrar también otro método',none:'Ninguno',methodSources:'Fuentes de los métodos',
  weekdays:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Shabat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabat',roshchodesh:'Rosh Jodesh','rosh-hashana':'Rosh Hashaná','yom-kippur':'Yom Kipur',sukkot:'Sucot','chm-sukkot':'Jol Hamoed Sucot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Víspera de Pésaj',pesach:'Pésaj','chm-pesach':'Jol Hamoed Pésaj','shvii-pesach':'Séptimo día de Pésaj',shavuot:'Shavuot'},
  z:{alot:'Alba',netz:'Salida del sol',chatzot:'Mediodía (jatzot)','mincha-gedola':'Minjá guedolá',shkia:'Puesta del sol',tzeit:'Anochecer'},
@@ -3171,8 +3260,8 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  previewDay:'Vista previa de impresión del día (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',previewMonth:'Vista previa de impresión del mes (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',
  langNote:'Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.'},
 yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המקדש, טאָג נאָך טאָג',
- viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
- datePickAria:'קלייבט אַ ציווילע דאַטע',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות',alotLbl:'עלות השחר',cmpLbl:'פֿאַרגלײַכן מיט',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
+ viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
+ datePickAria:'קלייבט אַ ציווילע דאַטע',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות לויט',alotLbl:'עלות השחר',cmpLbl:'ווײַזן נאָך אַ שיטה צום פֿאַרגלײַכן',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
  weekdays:['זונטיק','מאָנטיק','דינסטיק','מיטוואָך','דאָנערשטיק','פֿרײַטיק','שבת'],weekdayFmt:'{0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום כיפור',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
  z:{alot:'עלות השחר',netz:'הנץ החמה',chatzot:'חצות',['mincha-gedola']:'מנחה גדולה',shkia:'שקיעה',tzeit:'צאת הכוכבים'},
@@ -3270,7 +3359,7 @@ const isExtra = a => !a.days.includes('all');
 const LAT=31.7767, LNG=35.2345, R=Math.PI/180;
 function sunAt(d, alt){
   const J = d.getTime()/864e5 + 2440587.5;
-  const n = Math.ceil(J - 2451545.0 + 0.0008);
+  const n = Math.round(J - 2451545.0 + 0.0008); // d is noon UTC, so round (ceil would give the next day)
   const Js = n - LNG/360;
   const M = (357.5291 + 0.98560028*Js) % 360;
   const C = 1.9148*Math.sin(M*R) + 0.02*Math.sin(2*M*R) + 0.0003*Math.sin(3*M*R);
@@ -3352,8 +3441,8 @@ function whenHTML(a){
   const night = NIGHT.includes(r.zman) ? esc(t('nightBefore')) : '';
   const T=tt(Z=>earliest(a,Z)), U=usual(a,zmanim(cur))!=null?tt(Z=>usual(a,Z)):'';
   const disp = heSpan(r.display,r,'display');
-  const lbl = r.after ? `${disp} (${t('notBefore',T)}${night})` : `${t('from',T)}${night} · ${disp}`;
-  return `<span class="when z-only">${lbl}${U?` · ${t('usual',U)}`:''}</span>`;
+  const lbl = r.after ? `${t('notBefore',T)}${night}` : `${t('from',T)}${night}`;
+  return `<span class="when z-only" title="${esc(c(r,'display')||'')}">${lbl}${U?` · ${t('usual',U)}`:''}</span>`;
 }
 function srcBlock(s,check){
   return `<div class="src"><div class="ref he" lang="he">${esc(s.ref)} ${check}</div>${s.quote?`<blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>`:''}${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t('fullSource'))}</a>`:''}</div>`;
@@ -3367,6 +3456,8 @@ function earliestText(a){
   return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}${r.unverified?`<div class="draftbox">${esc(t('unverifiedStart'))}</div>`:''}
    ${(r.sources||[]).map(s=>srcBlock(s,s.verified?'<span class="chip ok">✓</span>':'')).join('')}`;
 }
+
+/* @core:end */
 
 /* ---------- Viewer options ---------- */
 const opt={secular:false,zmanim:true,method:'gra',alot:'m72',cmp:'',lang:'he'};
@@ -3430,19 +3521,33 @@ function srcChips(a){
 
 /* ---------- State & routing ---------- */
 let cur = utc(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
-let view = 'day', printing = false;
+let view = 'day', printing = false, openId = null, booted = false, pushedDetail = false;
+function todayD(){ const n=new Date(); return utc(n.getFullYear(),n.getMonth(),n.getDate()); }
+function shortWd(i){ const d=utc(2026,10,29+i); return d.toLocaleDateString(LOCALE[LANG],{weekday:RTL.has(LANG)?'narrow':'short',timeZone:'UTC'}); }
 function readHash(){
-  const m = location.hash.match(/^#(d|m)-(\d{8})$/);
-  if(m){ view = m[1]==='d'?'day':'month'; cur = fromKey(m[2]); }
-  else view = 'home';
+  const m = location.hash.match(/^#(d|m)-(\d{8})(?:\/([\w-]+))?$/);
+  if(m){ view = m[1]==='d'?'day':'month'; cur = fromKey(m[2]); openId = (m[1]==='d' && m[3] && byId[m[3]]) ? m[3] : null; }
+  else { view = 'home'; openId = null; }
 }
-function writeHash(){ const h = view==='home' ? '#home' : `#${view==='day'?'d':'m'}-${key(cur)}`; if(location.hash!==h) history.replaceState(null,'',h); }
+function baseHash(){ return view==='home' ? '#home' : `#${view==='day'?'d':'m'}-${key(cur)}`; }
+function writeHash(){
+  const h = baseHash() + (openId && view==='day' ? '/'+openId : '');
+  if(location.hash===h) return;
+  if(booted) history.pushState(null,'',h); else history.replaceState(null,'',h);
+}
 
 /* ---------- Day view ---------- */
 function renderDay(){
   const info = dayInfo(cur), list = schedule(info); curInfo=info;
   const phases = D.phases.map(p=>({...p, items:list.filter(a=>a.phase===p.id)})).filter(p=>p.items.length);
   let n=0; const numbered = new Map(list.map(a=>[a.id,++n]));
+  const extras = list.filter(isExtra);
+  let nowIdx = -1; const nowMs = Date.now();
+  if(opt.zmanim && key(cur)===key(todayD())){
+    const Z=zmanim(cur), ex=list.map(a=>earliest(a,Z));
+    for(let i=0;i<list.length;i++){ if(ex[i]!=null && ex[i]>nowMs && ex.slice(i).every(x=>x==null||x>nowMs)){ nowIdx=i; break; } }
+  }
+  const nowLine = `<div class="nowline z-only" role="note"><span>${esc(t('nowJlm',hm(nowMs)))}</span><small>${esc(t('nowNote'))}</small></div>`;
   document.getElementById('dayView').innerHTML = `
     <div class="dayhead">
       <button class="nav" data-step="-1" aria-label="${esc(t('prevDay'))}">${t('prevArrow')}</button>
@@ -3450,20 +3555,22 @@ function renderDay(){
         <p class="hdate">${esc(hebLabel(info.h))}</p>
         <div class="gdate">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}<span class="sec-only"> · ${esc(secular(cur))}</span></div>
         <div class="tags">${info.labels.map(l=>`<span class="tag ${l[0]}">${esc(labelText(l))}</span>`).join('')}</div>
+        ${key(cur)!==key(todayD())?`<button class="btn todaychip" data-today="1">${esc(t('backToday'))}</button>`:''}
       </div>
       <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${t('nextArrow')}</button>
     </div>
     <div class="sky" aria-label="${esc(t('skyAria'))}">
-      <div class="phases">${phases.map(p=>`<span style="--n:${p.items.length}">${heSpan(p.title,p,'title')}</span>`).join('')}</div>
-      <div class="dots">${list.map(a=>`<button data-open="${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}">${numbered.get(a.id)}</button>`).join('')}</div>
+      <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${p.items.length}">${heSpan(p.title,p,'title')}</button>`).join('')}</div>
+      <div class="dots">${list.map((a,i)=>`${nowIdx===i?'<i class="nowpin" aria-hidden="true"></i>':''}<button data-jump="c-${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}" aria-label="${numbered.get(a.id)}. ${esc(c(a,'title'))}">${icon(a.icon)}<span>${numbered.get(a.id)}</span></button>`).join('')}</div>
     </div>
+    ${extras.length?`<div class="added"><b>${esc(t('addedToday'))}</b> ${extras.map(a=>`<button class="addchip" data-jump="c-${a.id}">${heSpan(a.title,a,'title')}</button>`).join('')}</div>`:''}
     <div class="zmanim z-only"><span class="zt">${esc(t('zTitle'))}</span>${ZKEYS.map(k=>`<span>${esc(tl('z',k))} <b>${tt(Z=>Z[k])}</b></span>`).join('')}<span style="flex-basis:100%;font-size:12px">${esc(t('calcLine',methodName(opt.method),tl('alots',opt.alot)))}</span></div>
     <div class="sky-legend"><span>${esc(t('legendCount',list.length))}</span><span><i style="background:var(--argaman)"></i>${esc(t('legendSpecial'))}</span><span><i style="background:var(--ok-bg)"></i>${esc(t('legendVerified'))}</span></div>
     ${phases.map(p=>`
-      <section class="phase">
+      <section class="phase" id="ph-${p.id}">
         <h2>${heSpan(p.title,p,'title')}</h2><p class="phase-sub">${heSpan(p.sub,p,'sub')}</p>
-        <div class="cards">${p.items.map(a=>`
-          <button class="card ${isExtra(a)?'extra':''}" data-open="${a.id}">
+        <div class="cards">${p.items.map(a=>`${nowIdx>=0&&list[nowIdx]===a?nowLine:''}
+          <button class="card ${isExtra(a)?'extra':''}" data-open="${a.id}" id="c-${a.id}">
             <span class="num">${numbered.get(a.id)}</span>
             <span class="ico">${icon(a.icon)}</span>
             <span>
@@ -3496,16 +3603,17 @@ function renderMonth(){
       <span class="hd">${dayNum(info.h.day)}</span>
       <span class="gd sec-only">${d.getUTCDate()}/${d.getUTCMonth()+1}</span>
       ${lbl?`<span class="lbl">${esc(lbl)}</span>`:''}
-      <span class="cnt">${extras.length?esc(t('monthExtras',extras.length)):''}</span>
+      ${extras.length?`<span class="cnt">${extras.slice(0,2).map(a=>`<span class="ex">${heSpan(a.title,a,'title')}</span>`).join('')}${extras.length>2?`<span class="more">${esc(t('monthExtras',extras.length-2))}</span>`:''}</span><span class="dotx" aria-hidden="true"></span>`:''}
     </button>`;}).join('');
   document.getElementById('monthView').innerHTML = `
     <div class="monthhead">
-      <button class="btn" data-mstep="-1">${esc(t('prevMonth'))}</button>
+      <button class="btn mnav" data-mstep="-1" aria-label="${esc(t('prevMonth').replace(/[‹›]/g,'').trim())}"><span aria-hidden="true">${t('prevArrow')}</span><span class="mlbl">${esc(t('prevMonth').replace(/[‹›]/g,'').trim())}</span></button>
       <h2>${esc(monthLabel(h0))}</h2>
-      <button class="btn" data-mstep="1">${esc(t('nextMonth'))}</button>
+      ${monthDays(todayD())[0].getTime()!==days[0].getTime()?`<button class="btn todaychip" data-today="1">${esc(t('backToday'))}</button>`:''}
+      <button class="btn mnav" data-mstep="1" aria-label="${esc(t('nextMonth').replace(/[‹›]/g,'').trim())}"><span class="mlbl">${esc(t('nextMonth').replace(/[‹›]/g,'').trim())}</span><span aria-hidden="true">${t('nextArrow')}</span></button>
     </div>
     <div class="grid-scroll"><div class="mgrid">
-      ${t('weekdays').map(w=>`<div class="wd">${esc(w)}</div>`).join('')}${cells}
+      ${t('weekdays').map((w,i)=>`<div class="wd"><span class="wdL">${esc(w)}</span><span class="wdS" aria-hidden="true">${esc(shortWd(i))}</span></div>`).join('')}${cells}
     </div></div>`;
 }
 
@@ -3519,8 +3627,9 @@ function daySheet(){
       <div class="s-sub">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}${info.labels.length?' · '+esc(info.labels.map(labelText).join(' · ')):''}${opt.secular?' · '+esc(secular(cur)):''}</div>
       ${opt.zmanim?`<div class="s-sub">${esc(t('sheetZ',methodName(opt.method),tl('alotsShort',opt.alot)))}${ZKEYS.map(k=>`${esc(tl('z',k))} ${hm(Z[k])}`).join(' · ')}</div>`:''}</div>
       <div class="s-brand">${esc(t('appName'))}</div></div>
-    ${phases.map(p=>`<h3>${heSpan(p.title,p,'title')}</h3><ol start="${n+1}">${p.items.map(a=>{n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
-      return `<li><b>${heSpan(a.title,a,'title')}</b>${isExtra(a)?' ★':''}${opt.zmanim&&x!=null?` <b style="font-family:var(--body);font-size:12px;color:#2C5A86">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</b>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:''}</span></li>`}).join('')}</ol>`).join('')}
+    <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.map(a=>{const k=list.indexOf(a)+1;return `<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${k}</i></span>`}).join('')}</div></div>`).join('')}</div>
+    ${phases.map(p=>`<h3>${heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.map(a=>{n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
+      return `<li class="${isExtra(a)?'x':''}"><span class="s-n">${n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:''}</span></span></li>`}).join('')}</ol>`).join('')}
     <div class="s-foot">${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
   </div>`;
 }
@@ -3529,7 +3638,7 @@ function monthSheet(){
   const cells=Array.from({length:days[0].getUTCDay()},()=>'<div></div>').join('')+days.map(d=>{
     const info=dayInfo(d), ex=schedule(info).filter(isExtra);
     const lbl=info.labels.map(labelText).join(' · ');
-    return `<div><span class="n">${dayNum(info.h.day)}</span> ${opt.secular?`<span style="color:#888">${d.getUTCDate()}/${d.getUTCMonth()+1}</span>`:''}${lbl?`<div class="x">${esc(lbl)}</div>`:''}${ex.map(a=>`<div>• ${heSpan(a.title,a,'title')}</div>`).join('')}</div>`;}).join('');
+    return `<div class="${ex.length?'sh':''}"><span class="n">${dayNum(info.h.day)}</span> ${opt.secular?`<span style="color:#888">${d.getUTCDate()}/${d.getUTCMonth()+1}</span>`:''}${lbl?`<div class="x">${esc(lbl)}</div>`:''}${ex.slice(0,2).map(a=>`<div>• ${heSpan(a.title,a,'title')}</div>`).join('')}${ex.length>2?`<div style="color:#777">${esc(t('monthExtras',ex.length-2))}</div>`:''}</div>`;}).join('');
   return `<div class="sheet" dir="${RTL.has(LANG)?'rtl':'ltr'}">
     <div class="s-head"><div><div class="s-title">${esc(monthLabel(h0))}</div><div class="s-sub">${esc(t('sheetMonthSub'))}</div></div><div class="s-brand">${esc(t('appName'))}</div></div>
     <div class="pm">${t('weekdays').map(w=>`<div class="w">${esc(w)}</div>`).join('')}${cells}</div>
@@ -3538,8 +3647,9 @@ function monthSheet(){
 }
 
 /* ---------- Drawer ---------- */
-function openDetail(id){
+function openDetail(id,fromHistory){
   const a=byId[id]; if(!a) return; curInfo=dayInfo(cur);
+  if(!fromHistory && view==='day'){ openId=id; const h=baseHash()+'/'+id; if(location.hash!==h){ history.pushState(null,'',h); pushedDetail=true; } }
   const srcs=a.sources.map(resolveSrc);
   const ph=D.phases.find(p=>p.id===a.phase);
   const dr=document.getElementById('drawer');
@@ -3548,17 +3658,22 @@ function openDetail(id){
     <div class="chips">${srcChips(a)}</div>
     <h2 id="dTitle">${heSpan(a.title,a,'title')}</h2>
     <dl class="facts"><dt>${esc(t('place'))}</dt><dd>${heSpan(a.place,a,'place')}</dd><dt>${esc(t('who'))}</dt><dd>${heSpan(a.who,a,'who')}</dd><dt>${esc(t('when'))}</dt><dd>${heSpan(ph.title,ph,'title')} · ${esc(isExtra(a)?t('specialToday'):t('everyDay'))}</dd></dl>
-    <h4 class="z-only">${esc(t('earliestH',hebLabel(heb(cur))))}</h4><div class="z-only">${earliestText(a)}</div>
-    ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he">${esc(w.title)}</span><small>${esc(w.by||'')} ↗</small></a>`).join('')}</div>`:''}
     <h4>${esc(t('explanation'))}</h4>
-    <p>${heSpan(a.summary,a,'summary')} ${heSpan(a.detail||'',a,'detail')}</p>
+    <p class="expl">${heSpan(a.summary,a,'summary')} ${heSpan(a.detail||'',a,'detail')}</p>
+    ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he">${esc(w.title)}</span><small>${esc(w.by||'')} ↗</small></a>`).join('')}</div>`:''}
+    <h4 class="z-only">${esc(t('earliestH',hebLabel(heb(cur))))}</h4><div class="z-only">${earliestText(a)}</div>
     <h4>${esc(t('sources'))}</h4>
     ${srcs.length?srcs.map(s=>srcBlock(s, s.verified?`<span class="chip ok">${esc(t('verifiedText'))}</span>`:'')).join(''):''}
     ${(a.media||[]).length?`<h4>${esc(t('video'))}</h4>${a.media.map(m=>`<div class="src"><a href="${esc(m.url)}" target="_blank" rel="noopener">▶ ${esc(m.title)}</a><div class="meta">${esc(m.by||'')}</div></div>`).join('')}`:''}`;
   dr.hidden=false; document.getElementById('scrim').hidden=false;
   document.getElementById('dClose').focus();
 }
-function closeDetail(){document.getElementById('drawer').hidden=true;document.getElementById('scrim').hidden=true}
+function hideDrawer(){document.getElementById('drawer').hidden=true;document.getElementById('scrim').hidden=true}
+function closeDetail(){
+  if(document.getElementById('drawer').hidden) return;
+  hideDrawer(); openId=null;
+  if(/\/[\w-]+$/.test(location.hash)){ if(pushedDetail){ pushedDetail=false; history.back(); } else history.replaceState(null,'',baseHash()); }
+}
 
 /* ---------- Website text (home page) ---------- */
 const SITE = {
@@ -3652,7 +3767,7 @@ function render(){
   $('navCal').href=`#d-${key(cur)}`;
   $('siteFoot').innerHTML=`<span>${esc(t('appName'))} · ${esc(t('tagline'))}</span><span>${esc(st('dedText'))}${DEDICATION.names.length?': '+DEDICATION.names.map(esc).join(' · '):''}</span><span>${COPYRIGHT}</span>`;
   $('homeView').hidden=!home;
-  if(home){ printing=false; $('dayView').hidden=true; $('monthView').hidden=true; $('printArea').hidden=true; renderHome(); writeHash(); return; }
+  if(home){ printing=false; hideDrawer(); $('dayView').hidden=true; $('monthView').hidden=true; $('printArea').hidden=true; renderHome(); writeHash(); return; }
   document.getElementById('vDay').setAttribute('aria-pressed',view==='day');
   document.getElementById('vMonth').setAttribute('aria-pressed',view==='month');
   document.getElementById('datePick').value=iso(cur);
@@ -3660,39 +3775,65 @@ function render(){
   if(printing){
     document.getElementById('dayView').hidden=true; document.getElementById('monthView').hidden=true;
     pa.hidden=false;
-    pa.innerHTML=`<div class="preview-bar"><span>${esc(t(view==='day'?'previewDay':'previewMonth'))}</span><button class="btn" id="exitPrint">${esc(t('back'))}</button></div>${view==='day'?daySheet():monthSheet()}`;
-    document.getElementById('printBtn').textContent=t('back');
+    pa.innerHTML=`<div class="preview-bar"><span>${esc(t(view==='day'?'previewDay':'previewMonth'))}</span><span class="pv-btns"><button class="cta" id="doPrint">${esc(t('printNow'))}</button><button class="btn" id="exitPrint">${esc(t('back'))}</button></span></div>${view==='day'?daySheet():monthSheet()}`;
+    document.querySelector('#printBtn .bl').textContent=t('back'); $('printBtn').setAttribute('aria-label',t('back'));
   } else {
     pa.hidden=true;
-    document.getElementById('printBtn').textContent=t('print');
+    document.querySelector('#printBtn .bl').textContent=t('print'); $('printBtn').setAttribute('aria-label',t('print'));
     document.getElementById('dayView').hidden=view!=='day';
     document.getElementById('monthView').hidden=view!=='month';
     view==='day'?renderDay():renderMonth();
     pa.innerHTML = view==='day'?daySheet():monthSheet();
   }
   writeHash();
+  if(view==='day' && openId && !printing) openDetail(openId,true); else { hideDrawer(); if(view!=='day') openId=null; }
 }
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-open],[data-step],[data-mstep],[data-day],#exitPrint,#ctaToday,#ctaMonth,#navHome,#navCal,.brandlink');
+  const el=e.target.closest('[data-jump],[data-open],[data-step],[data-mstep],[data-day],[data-today],#exitPrint,#doPrint,#dClose,#ctaToday,#ctaMonth,#navHome,#navCal,.brandlink');
   if(!el) return;
   if(el.id==='navHome'||el.classList.contains('brandlink')){e.preventDefault();view='home';window.scrollTo({top:0});return render()}
   if(el.id==='navCal'){e.preventDefault();if(view==='home')view='day';return render()}
   if(el.id==='ctaToday'){const n=new Date();cur=utc(n.getFullYear(),n.getMonth(),n.getDate());view='day';window.scrollTo({top:0});return render()}
   if(el.id==='ctaMonth'){const n=new Date();cur=utc(n.getFullYear(),n.getMonth(),n.getDate());view='month';window.scrollTo({top:0});return render()}
+  if(el.dataset.jump){ const tg=document.getElementById(el.dataset.jump); if(tg){ tg.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); if(tg.classList.contains('card')){ tg.classList.remove('flash'); void tg.offsetWidth; tg.classList.add('flash'); tg.focus({preventScroll:true}); } } return; }
   if(el.dataset.open) return openDetail(el.dataset.open);
-  if(el.dataset.step){cur=addDays(cur,+el.dataset.step);return render()}
-  if(el.dataset.mstep){const days=monthDays(cur);cur=+el.dataset.mstep>0?addDays(days[days.length-1],1):addDays(days[0],-1);cur=monthDays(cur)[0];return render()}
+  if(el.dataset.step) return stepBy(+el.dataset.step);
+  if(el.dataset.mstep) return stepBy(+el.dataset.mstep);
   if(el.dataset.day){cur=fromKey(el.dataset.day);view='day';window.scrollTo({top:0});return render()}
+  if(el.id==='dClose') return closeDetail();
   if(el.id==='exitPrint'){printing=false;return render()}
+  if(el.id==='doPrint') return window.print();
+  if(el.dataset.today){cur=todayD();return render()}
 });
 const $=id=>document.getElementById(id);
+function stepBy(n){
+  openId=null;
+  if(view==='month'){const days=monthDays(cur);cur=n>0?addDays(days[days.length-1],1):addDays(days[0],-1);cur=monthDays(cur)[0];}
+  else cur=addDays(cur,n);
+  render();
+}
 $('vDay').onclick=()=>{view='day';render()};
 $('vMonth').onclick=()=>{view='month';render()};
-$('todayBtn').onclick=()=>{const n=new Date();cur=utc(n.getFullYear(),n.getMonth(),n.getDate());render()};
+$('todayBtn').onclick=()=>{cur=todayD();openId=null;render()};
 $('printBtn').onclick=()=>{printing=!printing;render()};
 $('datePick').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);cur=utc(y,m-1,d);render()}};
 $('scrim').onclick=closeDetail;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') return closeDetail();
+  if(view==='home'||printing||!$('drawer').hidden||e.altKey||e.ctrlKey||e.metaKey) return;
+  if(e.target.closest('input,select,textarea')) return;
+  const next = RTL.has(LANG)?'ArrowLeft':'ArrowRight', prev = RTL.has(LANG)?'ArrowRight':'ArrowLeft';
+  if(e.key===next){e.preventDefault();stepBy(1)} else if(e.key===prev){e.preventDefault();stepBy(-1)}
+});
+/* Swipe between days (or months). In right-to-left languages the next day comes from the left. */
+let tStart=null;
+document.addEventListener('touchstart',e=>{ tStart = (e.touches.length===1 && !printing && view!=='home' && $('drawer').hidden && e.target.closest('#dayView,#monthView')) ? [e.touches[0].clientX,e.touches[0].clientY] : null; },{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!tStart) return; const t0=tStart; tStart=null;
+  const dx=e.changedTouches[0].clientX-t0[0], dy=e.changedTouches[0].clientY-t0[1];
+  if(Math.abs(dx)<70 || Math.abs(dy)>Math.abs(dx)*0.6) return;
+  stepBy((dx>0)===RTL.has(LANG) ? 1 : -1);
+},{passive:true});
 window.addEventListener('hashchange',()=>{readHash();render()});
 $('setBtn').onclick=()=>{const p=$('settings');p.hidden=!p.hidden;$('setBtn').setAttribute('aria-expanded',!p.hidden)};
 const onOpt=(id,f)=>{$(id).onchange=e=>{f(e.target);applyOpt();render()}};
@@ -3703,7 +3844,7 @@ onOpt('optZmanim',el=>opt.zmanim=el.checked);
 onOpt('optMethod',el=>opt.method=el.value);
 onOpt('optAlot',el=>opt.alot=el.value);
 onOpt('optCmp',el=>opt.cmp=el.value);
-applyOpt(); readHash(); render();
+applyOpt(); readHash(); render(); booted=true;
 })();
 </script>
 
