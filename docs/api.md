@@ -1,0 +1,100 @@
+# לוח המקדש: public API
+
+Other sites and calendar apps can link to a day on the site, or fetch the day's service as JSON. The API is free and needs no key. CORS is open to all origins.
+
+Base URL: `https://luachhamikdash.org/api/v1`
+
+## Linking to a day
+
+The simplest way for another calendar to show the avodah of a day is a link:
+
+```
+https://luachhamikdash.org/day/2026-12-01
+```
+
+It opens the site on that day. The direct form `https://luachhamikdash.org/#d-20261201` works too.
+
+## Endpoints
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/v1` | A list of the endpoints and parameters |
+| `GET /api/v1/today` | The full service for today's date in Jerusalem |
+| `GET /api/v1/day/YYYY-MM-DD` | The full service for one day |
+| `GET /api/v1/month/YYYY-MM` | A summary of every day in a civil month |
+| `GET /api/v1/range?from=YYYY-MM-DD&to=YYYY-MM-DD` | A summary for up to 62 days. Add `&full=1` for the full service of each day |
+| `GET /api/v1/activities` | Every activity in the calendar, with its sources |
+| `GET /api/v1/activities/{id}` | One activity |
+
+Dates are civil dates. The service listed is the service of that day, which is the day part of the Hebrew date shown. Steps marked `nightBefore` start in the night before that day.
+
+### Parameters
+
+| Parameter | Values | Default |
+|---|---|---|
+| `lang` | `he`, `en`, `fr`, `es`, `yi` | `he` |
+| `method` | `gra`, `mga` (how seasonal hours are counted) | `gra` |
+| `alot` | `m72`, `m90`, `m96` (minutes before sunrise), `d161` (sun 16.1° below the horizon) | `m72` |
+
+`lang` changes the labels and the month names. The content (titles, explanations, sources) stays in Hebrew unless the calendar has a reviewed translation in that language.
+
+## A day
+
+`GET /api/v1/day/2026-12-05?lang=en` returns (shortened):
+
+```json
+{
+ "date": "2026-12-05",
+ "weekday": 6,
+ "hebrewDate": { "day": 25, "month": "Kislev", "year": 5787, "hebrew": "כ״ה כסלו תשפ״ז", "label": "25 Kislev 5787" },
+ "dayTypes": ["all", "shabbat"],
+ "labels": ["Shabbat"],
+ "url": "https://luachhamikdash.org/#d-20261205",
+ "count": 19,
+ "method": { "hours": "gra", "alot": "m72" },
+ "zmanim": {
+  "alot": { "utc": "2026-12-05T03:12:…Z", "jerusalem": "05:12" },
+  "netz": { "utc": "2026-12-05T04:24:…Z", "jerusalem": "06:24" }
+ },
+ "phases": [ { "id": "prep", "title": "הכנת המזבח", "sub": "…" } ],
+ "services": [
+  {
+   "n": 1,
+   "id": "terumat-hadeshen",
+   "phase": "prep",
+   "title": "תרומת הדשן",
+   "summary": "…",
+   "detail": "…",
+   "place": "המזבח החיצון",
+   "who": "הכהן שזכה בפייס",
+   "icon": "fire",
+   "special": false,
+   "earliest": { "utc": "…", "jerusalem": "05:12", "zman": "alot", "hours": null, "after": null, "nightBefore": false, "display": "…", "note": null, "sources": [] },
+   "usual": null,
+   "sources": [ { "ref": "משנה תמיד א, ב", "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he", "quote": "…", "verified": true } ],
+   "learnMore": [ { "title": "תרומת הדשן", "url": "https://wiki.temple.org.il/…", "by": "ויקימקדש (מכון המקדש)" } ],
+   "media": [],
+   "textStatus": "draft"
+  }
+ ],
+ "copyright": "© 2026 Shertz Consulting"
+}
+```
+
+- `services` are in the order they were done. `special` is true for a step that is not part of every day.
+- `earliest` is the earliest time the step could be done on that date in Jerusalem. `after` names the step it must follow, and the time is then a lower bound. `usual` is the usual time, where the sources give one.
+- `zmanim` gives `alot`, `netz`, `chatzot`, `mincha-gedola`, `shkia`, `tzeit`, and for the night before, `chatzot-layla` and `night-start`.
+- Times are in two forms: `utc` (ISO 8601) and `jerusalem` (HH:MM, Israel time). Sun times are computed for Jerusalem and are accurate to about a minute.
+- `textStatus` is `draft` until the explanation has been checked against the sources.
+
+## A month or range (summary)
+
+Each day in `month` and `range` has `date`, `weekday`, `hebrewDate`, `dayTypes`, `labels`, `url`, `count`, and `services` as a short list of `{id, title, special, time}`.
+
+## Errors and caching
+
+Errors come back as `{"error": "…"}` with status 400 (bad date) or 404 (unknown path or activity). Responses can be cached: a day, month or range for a day, `today` for five minutes.
+
+## How it is built
+
+The API is a Cloudflare Worker (`src/worker.js`) in front of the static site. It does not keep its own copy of the calendar. Before each deploy, `scripts/build-core.mjs` copies the data block and the day logic (the code between `@core:begin` and `@core:end` in `public/index.html`) into `src/generated/core.js`. The page and the API therefore always give the same days, order and times.
