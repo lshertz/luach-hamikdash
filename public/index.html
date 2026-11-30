@@ -149,7 +149,7 @@ body:not(.show-z) .z-only{display:none!important}
 .sheet .s-title{font-family:var(--title);font-weight:800;font-size:30px;line-height:1.1}
 .sheet .s-sub{font-size:13px;color:#555}
 .sheet .s-brand{font-family:var(--display);font-size:16px;color:#A97E22;font-weight:700;white-space:nowrap}
-.sheet h3{font-family:var(--display);font-size:18px;margin:14px 0 4px;color:#2C5A86;border-bottom:1px solid #ddd}
+.sheet h3{font-family:var(--display);font-size:17px;margin:9px 0 3px;color:#2C5A86;border-bottom:1px solid #ddd}
 .sheet ol{margin:0;padding-inline-start:22px}
 .sheet li{margin:3px 0;font-size:13.5px;break-inside:avoid}
 .sheet li b{font-family:var(--display);font-size:15px}
@@ -164,7 +164,7 @@ body:not(.show-z) .z-only{display:none!important}
 .sheet .s-dots svg{width:14px;height:14px}
 .sheet .s-dots i{font-style:normal;font-size:9px;font-weight:700;color:#333}
 .sheet ol.s-list{list-style:none;padding:0;margin:0}
-.sheet .s-list li{display:grid;grid-template-columns:18px 20px 1fr;gap:5px;align-items:start;padding:1px 0;margin:0;border-bottom:1px dotted #ddd;font-size:12.5px;line-height:1.45}
+.sheet .s-list li{display:grid;grid-template-columns:18px 20px 1fr;gap:5px;align-items:start;padding:1px 0;margin:0;border-bottom:1px dotted #ddd;font-size:12.5px;line-height:1.4}
 .sheet .s-list li.x{background:#f7f0f5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet .s-n{font-size:11px;font-weight:700;color:#777;text-align:center;padding-top:2px}
 .sheet .s-ic{color:#A97E22}.sheet .s-list li.x .s-ic{color:#6A2C5C}
@@ -250,6 +250,24 @@ body.home .cal-only{display:none!important}
 .mday .cnt .ex{font-family:var(--display);font-size:12px;font-weight:700;color:var(--argaman);line-height:1.2}
 .mday .cnt .more{font-size:11px}
 .mday .dotx{display:none}
+.card.yachid{border-style:dashed;background:color-mix(in srgb,var(--surface) 70%,var(--bg))}
+.card.yachid .ico{background:var(--bg);color:var(--techelet)}
+.chip.yach{background:transparent;border-style:dashed;color:var(--techelet);border-color:var(--techelet)}
+.chip.no{background:#FBEAEA;color:var(--shani);border-color:transparent}
+.sky .dots button.ygroup{border-style:dashed;background:rgba(255,255,255,.18)}
+.sky-legend .lg-y{border:1px dashed var(--techelet)!important;background:transparent}
+.ysub{grid-column:1/-1;margin-top:8px}.ysub h3{font-family:var(--title);font-size:19px;margin:0}.ysub p{margin:0;color:var(--muted);font-size:14px}
+.anchor{grid-column:1/-1;height:0;scroll-margin-top:80px}
+.offday h2,.notes h2{font-size:20px;color:var(--muted)}
+.offlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.offlist button{width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--shani);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--ink)}
+.offlist b{font-family:var(--display);font-size:16px;margin-inline-end:6px}
+.offlist span{color:var(--shani)}
+.notecard{display:grid;gap:2px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--muted)}
+.notecard b{font-family:var(--display);font-size:16px;color:var(--ink)}
+.sheet .s-list li.y{color:#333}.sheet .s-list li.y .s-ic{color:#2C5A86}.sheet .s-list li.y .s-n{color:#2C5A86}
+.sheet .s-dots span.y{background:rgba(255,255,255,.6);color:#2C5A86;outline:1px dashed #2C5A86;outline-offset:-2px}
+.sheet .s-off{font-size:12px;margin:8px 0 0;color:#444}
 .mnav{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .sheet .pm .sh{background:#faf5f8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .drawer .expl{font-size:17px;line-height:1.7}
@@ -293,7 +311,8 @@ body.home .cal-only{display:none!important}
   .card .ico svg{width:24px;height:24px}
   .card h3{font-size:18px}
   .card p{-webkit-line-clamp:2;font-size:14px;margin:4px 0 0}
-  .card .chips{display:none}
+  .card .chips{margin-top:4px}
+  .card .chips .chip:not(.no){display:none}
   .phase{margin-top:22px}
   .phase h2{font-size:21px}
   .monthhead .btn{font-size:13px;padding:6px 10px}
@@ -3141,6 +3160,1059 @@ body.home .cal-only{display:none!important}
      }
     }
    }
+  },
+  {
+   "id": "mechusrei-kippurim",
+   "title": "קרבנות מחוסרי כפרה: זב, זבה ויולדת",
+   "phase": "musaf",
+   "order": 505,
+   "days": [
+    "all"
+   ],
+   "icon": "dove",
+   "place": "שער ניקנור ומזבח החיצון",
+   "who": "בעלי הקרבן, כהנים",
+   "summary": "מי שנטהר מטומאת זיבה או לידה מביא את קרבנו כדי להשלים את טהרתו ולהיות מותר באכילת קדשים: זב וזבה ביום השמיני, יולדת במלאת ימי טהרה.",
+   "detail": "סדר הקדימה בעזרה: חטאת קודמת לעולה. אין לקרבנות אלה שעה קבועה; כל היום כשר, אחרי תמיד של שחר ולפני תמיד של בין הערביים.",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat",
+    "yom-kippur"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת: קרבן יחיד אינו דוחה שבת.",
+     "i18n": {
+      "en": "Not on Shabbat: a private offering does not override Shabbat."
+     }
+    },
+    {
+     "he": "ביום טוב: לא אומת אם קרבנות חובה אלה קרבים ביום טוב.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Tov: not confirmed whether these obligatory offerings are brought on Yom Tov."
+     }
+    },
+    {
+     "he": "ביום הכיפורים: לא נמצא מקור מפורש לקרבנות חובה של יחיד; מוצג כמו נדרים ונדבות.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Kippur: no explicit source found for obligatory private offerings; treated like vows and freewill offerings."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "משנה כריתות ב, א",
+     "url": "https://www.sefaria.org/Mishnah_Keritot.2.1?lang=he",
+     "quote": "אֵלּוּ הֵן מְחֻסְּרֵי כִפּוּרִים. הַזָּב, וְהַזָּבָה, וְהַיּוֹלֶדֶת, וְהַמְצֹרָע",
+     "verified": true
+    },
+    {
+     "ref": "ויקרא טו, יד",
+     "url": "https://www.sefaria.org/Leviticus.15.14?lang=he",
+     "quote": "וּבַיּוֹם הַשְּׁמִינִי יִקַּח לוֹ שְׁתֵּי תֹרִים אוֹ שְׁנֵי בְּנֵי יוֹנָה",
+     "verified": true
+    },
+    {
+     "ref": "ויקרא יב, ו",
+     "url": "https://www.sefaria.org/Leviticus.12.6?lang=he",
+     "quote": "וּבִמְלֹאת יְמֵי טׇהֳרָהּ לְבֵן אוֹ לְבַת תָּבִיא כֶּבֶשׂ בֶּן שְׁנָתוֹ לְעֹלָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+     "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "verified": false
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "מחוסר כיפורים",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%97%D7%95%D7%A1%D7%A8_%D7%9B%D7%99%D7%A4%D7%95%D7%A8%D7%99%D7%9D",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "זב",
+     "url": "https://wiki.temple.org.il/wt/%D7%96%D7%91",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "זבה",
+     "url": "https://wiki.temple.org.il/wt/%D7%96%D7%91%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "יולדת",
+     "url": "https://wiki.temple.org.il/wt/%D7%99%D7%95%D7%9C%D7%93%D7%AA",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "taharat-metzora",
+   "title": "טהרת המצורע וקרבנותיו",
+   "phase": "musaf",
+   "order": 506,
+   "days": [
+    "all"
+   ],
+   "icon": "dove",
+   "place": "לשכת המצורעים ושער ניקנור",
+   "who": "המצורע, כהן",
+   "summary": "ביום השמיני המצורע טובל בלשכת המצורעים, עומד בשער ניקנור, ומביא שני כבשים וכבשה ומנחה ולוג שמן.",
+   "detail": "טהרת המצורע כשרה כל היום (משנה מגילה ב, ה).",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat",
+    "yom-kippur"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת: קרבן יחיד אינו דוחה שבת.",
+     "i18n": {
+      "en": "Not on Shabbat: a private offering does not override Shabbat."
+     }
+    },
+    {
+     "he": "ביום הכיפורים: לא נמצא מקור מפורש לקרבנות חובה של יחיד; מוצג כמו נדרים ונדבות.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Kippur: no explicit source found for obligatory private offerings; treated like vows and freewill offerings."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "ויקרא יד, י",
+     "url": "https://www.sefaria.org/Leviticus.14.10?lang=he",
+     "quote": "וּבַיּוֹם הַשְּׁמִינִי יִקַּח שְׁנֵי כְבָשִׂים תְּמִימִם וְכַבְשָׂה אַחַת",
+     "verified": true
+    },
+    {
+     "ref": "משנה נגעים יד, ח",
+     "url": "https://www.sefaria.org/Mishnah_Negaim.14.8?lang=he",
+     "quote": "וְהַמְּצֹרָע טָבַל בְּלִשְׁכַּת הַמְּצֹרָעִים. בָּא וְעָמַד בְּשַׁעַר נִקָּנוֹר",
+     "verified": true
+    },
+    {
+     "ref": "משנה מגילה ב, ה",
+     "url": "https://www.sefaria.org/Mishnah_Megillah.2.5?lang=he",
+     "quote": "כָּל הַיּוֹם כָּשֵׁר ... וּלְטַהֲרַת הַמְּצֹרָע",
+     "verified": true
+    },
+    {
+     "ref": "משנה מידות ב, ה",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
+     "quote": "צְפוֹנִית מַעֲרָבִית, הִיא הָיְתָה לִשְׁכַּת מְצֹרָעִים",
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "verified": false
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "טהרת מצורע",
+     "url": "https://wiki.temple.org.il/wt/%D7%98%D7%94%D7%A8%D7%AA_%D7%9E%D7%A6%D7%95%D7%A8%D7%A2",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "מצורע",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A6%D7%95%D7%A8%D7%A2",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "לשכת המצורעים",
+     "url": "https://wiki.temple.org.il/wt/%D7%9C%D7%A9%D7%9B%D7%AA_%D7%94%D7%9E%D7%A6%D7%95%D7%A8%D7%A2%D7%99%D7%9D",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "שער ניקנור",
+     "url": "https://wiki.temple.org.il/wt/%D7%A9%D7%A2%D7%A8_%D7%A0%D7%99%D7%A7%D7%A0%D7%95%D7%A8",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "korbanot-nazir",
+   "title": "קרבנות הנזיר ותגלחתו",
+   "phase": "musaf",
+   "order": 520,
+   "days": [
+    "all"
+   ],
+   "icon": "fire",
+   "place": "לשכת הנזירים ומזבח החיצון",
+   "who": "הנזיר, כהנים",
+   "summary": "בסוף נזירותו הנזיר מביא כבש לעולה, כבשה לחטאת ואיל לשלמים. בלשכת הנזירים מבשל את שלמיו, מגלח את שערו ומשליכו תחת הדוד.",
+   "detail": "איל נזיר נאכל ליום ולילה עד חצות, כמו התודה. בסדר הקדימה הוא אחרי האשם ולפני השלמים.",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat",
+    "yom-kippur"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת: קרבן יחיד אינו דוחה שבת.",
+     "i18n": {
+      "en": "Not on Shabbat: a private offering does not override Shabbat."
+     }
+    },
+    {
+     "he": "ביום טוב: לא אומת אם קרבנות הנזיר קרבים ביום טוב.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Tov: not confirmed whether the nazir's offerings are brought on Yom Tov."
+     }
+    },
+    {
+     "he": "ביום הכיפורים: לא נמצא מקור מפורש לקרבנות חובה של יחיד; מוצג כמו נדרים ונדבות.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Kippur: no explicit source found for obligatory private offerings; treated like vows and freewill offerings."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "במדבר ו, יד",
+     "url": "https://www.sefaria.org/Numbers.6.14?lang=he",
+     "quote": "כֶּבֶשׂ בֶּן שְׁנָתוֹ תָמִים אֶחָד לְעֹלָה וְכַבְשָׂה אַחַת בַּת שְׁנָתָהּ תְּמִימָה לְחַטָּאת וְאַיִל אֶחָד תָּמִים לִשְׁלָמִים",
+     "verified": true
+    },
+    {
+     "ref": "משנה מידות ב, ה",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
+     "quote": "לִשְׁכַּת הַנְּזִירִים, שֶׁשָּׁם הַנְּזִירִים מְבַשְּׁלִין אֶת שַׁלְמֵיהֶן, וּמְגַלְּחִין אֶת שְׂעָרָן, וּמְשַׁלְּחִים תַּחַת הַדּוּד",
+     "verified": true
+    },
+    {
+     "ref": "משנה נזיר ו, ח",
+     "url": "https://www.sefaria.org/Mishnah_Nazir.6.8?lang=he",
+     "quote": "הָיָה נוֹטֵל שְׂעַר רֹאשׁ נִזְרוֹ וּמְשַׁלֵּחַ תַּחַת הַדּוּד",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים ה, ו",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.5.6?lang=he",
+     "quote": "הַתּוֹדָה וְאֵיל נָזִיר ... לְיוֹם וָלַיְלָה עַד חֲצוֹת",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, ב",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
+     "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "verified": false
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "נזיר",
+     "url": "https://wiki.temple.org.il/wt/%D7%A0%D7%96%D7%99%D7%A8",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "לשכת הנזירים",
+     "url": "https://wiki.temple.org.il/wt/%D7%9C%D7%A9%D7%9B%D7%AA_%D7%94%D7%A0%D7%96%D7%99%D7%A8%D7%99%D7%9D",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "korban-todah",
+   "title": "קרבן תודה",
+   "phase": "musaf",
+   "order": 525,
+   "days": [
+    "all"
+   ],
+   "icon": "flour",
+   "place": "מזבח החיצון",
+   "who": "בעל הקרבן, כהנים",
+   "summary": "מי שניצל מסכנה מביא תודה: זבח שלמים ועמו לחמי תודה, חלות מצות, רקיקים ורבוכה. נאכלת ליום ולילה עד חצות.",
+   "detail": "בסדר הקדימה התודה באה אחרי האשם ולפני השלמים.",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat",
+    "chag",
+    "yom-kippur"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת: קרבן יחיד אינו דוחה שבת.",
+     "i18n": {
+      "en": "Not on Shabbat: a private offering does not override Shabbat."
+     }
+    },
+    {
+     "he": "לא ביום טוב: אין מקריבים נדרים ונדבות ביום טוב (להלכה כרמב״ם; מחלוקת בביצה כ, ב).",
+     "i18n": {
+      "en": "Not on Yom Tov: vows and freewill offerings are not brought on Yom Tov (Rambam's ruling; disputed in Beitzah 20b)."
+     }
+    },
+    {
+     "he": "לא ביום הכיפורים: לפי הגמרא, גם לר׳ ישמעאל שנדרים ונדבות קרבים ביום טוב, ביום הכיפורים הוצרך פסוק להתיר אפילו את חלבי השבת.",
+     "i18n": {
+      "en": "Not on Yom Kippur: per the Gemara, even according to R' Yishmael, who allows vows and freewill offerings on Yom Tov, a verse was needed to allow even Shabbat's fats on Yom Kippur."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "ויקרא ז, יב",
+     "url": "https://www.sefaria.org/Leviticus.7.12?lang=he",
+     "quote": "אִם עַל תּוֹדָה יַקְרִיבֶנּוּ וְהִקְרִיב עַל זֶבַח הַתּוֹדָה חַלּוֹת מַצּוֹת בְּלוּלֹת בַּשֶּׁמֶן",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים ה, ו",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.5.6?lang=he",
+     "quote": "הַתּוֹדָה וְאֵיל נָזִיר ... לְיוֹם וָלַיְלָה עַד חֲצוֹת",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, ב",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
+     "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות חגיגה א, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.8?lang=he",
+     "quote": "וְאַף עַל פִּי שֶׁאֵין מַקְרִיבִין בְּיוֹם טוֹב נְדָרִים וּנְדָבוֹת מַקְרִיבִין עוֹלַת רְאִיָּה וְשַׁלְמֵי חֲגִיגָה וְשַׁלְמֵי שִׂמְחָה",
+     "verified": true
+    },
+    {
+     "ref": "ביצה כ, ב",
+     "url": "https://www.sefaria.org/Beitzah.20b?lang=he",
+     "quote": "מָר סָבַר: נְדָרִים וּנְדָבוֹת קְרֵבִין בְּיוֹם טוֹב, וּמַר סָבַר: אֵין קְרֵבִין",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "תודה",
+     "url": "https://wiki.temple.org.il/wt/%D7%AA%D7%95%D7%93%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "נדר",
+     "url": "https://wiki.temple.org.il/wt/%D7%A0%D7%93%D7%A8",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "נדבה",
+     "url": "https://wiki.temple.org.il/wt/%D7%A0%D7%93%D7%91%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "korban-shelamim",
+   "title": "שלמים של נדר ונדבה",
+   "phase": "musaf",
+   "order": 530,
+   "days": [
+    "all"
+   ],
+   "icon": "fire",
+   "place": "מזבח החיצון",
+   "who": "בעל הקרבן, כהנים",
+   "summary": "שלמים שאדם נדר או התנדב. נאכלים לשני ימים ולילה אחד. בסדר הקדימה באים אחרי התודה ואיל הנזיר, ולפני הבכור.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat",
+    "chag",
+    "yom-kippur"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת: קרבן יחיד אינו דוחה שבת.",
+     "i18n": {
+      "en": "Not on Shabbat: a private offering does not override Shabbat."
+     }
+    },
+    {
+     "he": "לא ביום טוב: אין מקריבים נדרים ונדבות ביום טוב (להלכה כרמב״ם; מחלוקת בביצה כ, ב).",
+     "i18n": {
+      "en": "Not on Yom Tov: vows and freewill offerings are not brought on Yom Tov (Rambam's ruling; disputed in Beitzah 20b)."
+     }
+    },
+    {
+     "he": "לא ביום הכיפורים: לפי הגמרא, גם לר׳ ישמעאל שנדרים ונדבות קרבים ביום טוב, ביום הכיפורים הוצרך פסוק להתיר אפילו את חלבי השבת.",
+     "i18n": {
+      "en": "Not on Yom Kippur: per the Gemara, even according to R' Yishmael, who allows vows and freewill offerings on Yom Tov, a verse was needed to allow even Shabbat's fats on Yom Kippur."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "משנה זבחים ה, ז",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.5.7?lang=he",
+     "quote": "שְׁלָמִים ... לִשְׁנֵי יָמִים וְלַיְלָה אֶחָד",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, ב",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
+     "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות חגיגה א, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.8?lang=he",
+     "quote": "וְאַף עַל פִּי שֶׁאֵין מַקְרִיבִין בְּיוֹם טוֹב נְדָרִים וּנְדָבוֹת מַקְרִיבִין עוֹלַת רְאִיָּה וְשַׁלְמֵי חֲגִיגָה וְשַׁלְמֵי שִׂמְחָה",
+     "verified": true
+    },
+    {
+     "ref": "ביצה כ, ב",
+     "url": "https://www.sefaria.org/Beitzah.20b?lang=he",
+     "quote": "מָר סָבַר: נְדָרִים וּנְדָבוֹת קְרֵבִין בְּיוֹם טוֹב, וּמַר סָבַר: אֵין קְרֵבִין",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "שלמים",
+     "url": "https://wiki.temple.org.il/wt/%D7%A9%D7%9C%D7%9E%D7%99%D7%9D",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "נדר",
+     "url": "https://wiki.temple.org.il/wt/%D7%A0%D7%93%D7%A8",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "נדבה",
+     "url": "https://wiki.temple.org.il/wt/%D7%A0%D7%93%D7%91%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "chagigah-reiyah",
+   "title": "עולת ראייה, שלמי חגיגה ושלמי שמחה",
+   "phase": "musaf",
+   "order": 535,
+   "days": [
+    "pesach",
+    "shavuot",
+    "sukkot",
+    "shemini-atzeret",
+    "chol-hamoed-pesach",
+    "chol-hamoed-sukkot",
+    "shvii-pesach"
+   ],
+   "icon": "fire",
+   "place": "מזבח החיצון",
+   "who": "עולי הרגל, כהנים",
+   "summary": "ברגלים כל עולה רגל מביא עולת ראייה ושלמי חגיגה, ושלמי שמחה. אלה חובות ולא נדרים ונדבות, ולכן קרבים גם ביום טוב, אבל לא בשבת.",
+   "detail": "לבית הלל סומכים עליהם ביום טוב (משנה ביצה ב, ד). אם לא חגג היום, חוגג למחר.",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת; כן ביום טוב.",
+     "i18n": {
+      "en": "Not on Shabbat; yes on Yom Tov."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "רמב״ם הלכות חגיגה א, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.8?lang=he",
+     "quote": "עוֹלַת רְאִיָּה וְשַׁלְמֵי חֲגִיגָה אֵינָן דּוֹחִין לֹא אֶת הַשַּׁבָּת ... אֲבָל דּוֹחִין אֶת יוֹם טוֹב",
+     "verified": true
+    },
+    {
+     "ref": "משנה ביצה ב, ד",
+     "url": "https://www.sefaria.org/Mishnah_Beitzah.2.4?lang=he",
+     "quote": "וּבֵית הִלֵּל אוֹמְרִים, מְבִיאִין שְׁלָמִים וְעוֹלוֹת וְסוֹמְכִין עֲלֵיהֶם",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "עולת ראייה",
+     "url": "https://wiki.temple.org.il/wt/%D7%A2%D7%95%D7%9C%D7%AA_%D7%A8%D7%90%D7%99%D7%99%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "חגיגה",
+     "url": "https://wiki.temple.org.il/wt/%D7%97%D7%92%D7%99%D7%92%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "שלמי שמחה",
+     "url": "https://wiki.temple.org.il/wt/%D7%A9%D7%9C%D7%9E%D7%99_%D7%A9%D7%9E%D7%97%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "bechor-maaser-behema",
+   "title": "בכור ומעשר בהמה",
+   "phase": "musaf",
+   "order": 540,
+   "days": [
+    "all"
+   ],
+   "icon": "fire",
+   "place": "מזבח החיצון",
+   "who": "כהנים",
+   "summary": "בכור בהמה טהורה ומעשר בהמה קרבים על המזבח. בסדר הקדימה הם אחרונים, אחרי השלמים.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat",
+    "yom-kippur"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת: קרבן יחיד אינו דוחה שבת.",
+     "i18n": {
+      "en": "Not on Shabbat: a private offering does not override Shabbat."
+     }
+    },
+    {
+     "he": "ביום טוב: לא נבדק.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Tov: not checked."
+     }
+    },
+    {
+     "he": "ביום הכיפורים: לא נמצא מקור מפורש לקרבנות חובה של יחיד; מוצג כמו נדרים ונדבות.",
+     "unverified": true,
+     "i18n": {
+      "en": "Yom Kippur: no explicit source found for obligatory private offerings; treated like vows and freewill offerings."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "משנה זבחים י, ב",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
+     "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "verified": false
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "מעשר בהמה",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A2%D7%A9%D7%A8_%D7%91%D7%94%D7%9E%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "nesachim",
+    "display": "אחרי תמיד של שחר",
+    "sources": [
+     {
+      "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+      "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+      "verified": true
+     }
+    ],
+    "note": "אחרי תמיד של שחר ועד תמיד של בין הערביים; התמיד מתאחר לשמונה ומחצה כדי לפנות זמן לנדרים ולנדבות"
+   }
+  },
+  {
+   "id": "mechusar-kippurim-erev-pesach",
+   "title": "מחוסרי כפרה בערב פסח",
+   "phase": "erev",
+   "order": 695,
+   "days": [
+    "erev-pesach"
+   ],
+   "icon": "dove",
+   "place": "מזבח החיצון",
+   "who": "מחוסרי כפרה, כהנים",
+   "summary": "בערב פסח מחוסר כפרה מביא את קרבנו אחרי תמיד של בין הערביים, כדי שיוכל לאכול מן הפסח בלילה. זה אחד מארבעה דברים בלבד שנעשים אחרי התמיד.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-erev-pesach",
+    "to": "shkia"
+   },
+   "sources": [
+    {
+     "ref": "פסחים נט, א",
+     "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+     "quote": "וְאֵין לְךָ דָּבָר שֶׁמִּתְעַכֵּב אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבָּיִם אֶלָּא קְטֹרֶת, וְנֵרוֹת, וּפֶסַח, וּמְחוּסַּר כִּפּוּרִים בְּעֶרֶב הַפֶּסַח",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "מחוסר כיפורים",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%97%D7%95%D7%A1%D7%A8_%D7%9B%D7%99%D7%A4%D7%95%D7%A8%D7%99%D7%9D",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "tamid-erev-pesach",
+    "display": "אחרי תמיד של בין הערביים",
+    "sources": [
+     {
+      "ref": "פסחים נט, א",
+      "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+      "quote": "וּמְחוּסַּר כִּפּוּרִים בְּעֶרֶב הַפֶּסַח",
+      "verified": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "chagigat-arba-asar",
+   "title": "חגיגת ארבעה עשר",
+   "phase": "erev",
+   "order": 692,
+   "days": [
+    "erev-pesach"
+   ],
+   "icon": "fire",
+   "place": "עזרה",
+   "who": "בעלי הפסח",
+   "summary": "בערב פסח מביאים חגיגה עם הפסח כשהוא בא בחול, בטהרה ובמועט. בשבת, בטומאה או כשהפסח מרובה אין מביאים עמו חגיגה.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "yachid",
+   "window": {
+    "from": "tamid-shachar",
+    "to": "tamid-erev"
+   },
+   "notOn": [
+    "shabbat"
+   ],
+   "restrictions": [
+    {
+     "he": "לא כשערב פסח חל בשבת, בטומאה, או כשהפסח מרובה.",
+     "i18n": {
+      "en": "Not when Erev Pesach is Shabbat, in impurity, or when the pesach is ample."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "משנה פסחים ו, ג",
+     "url": "https://www.sefaria.org/Mishnah_Pesachim.6.3?lang=he",
+     "quote": "אֵימָתַי מֵבִיא חֲגִיגָה עִמּוֹ, בִּזְמַן שֶׁהוּא בָא בְּחֹל, בְּטָהֳרָה וּבְמֻעָט",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "חגיגה",
+     "url": "https://wiki.temple.org.il/wt/%D7%97%D7%92%D7%99%D7%92%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "קרבן פסח",
+     "url": "https://wiki.temple.org.il/wt/%D7%A7%D7%A8%D7%91%D7%9F_%D7%A4%D7%A1%D7%97",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "tamid-erev-pesach",
+    "display": "אחרי תמיד של בין הערביים",
+    "sources": [
+     {
+      "ref": "משנה פסחים ו, ג",
+      "url": "https://www.sefaria.org/Mishnah_Pesachim.6.3?lang=he",
+      "quote": "אֵימָתַי מֵבִיא חֲגִיגָה עִמּוֹ",
+      "verified": false
+     }
+    ],
+    "note": "באה עם הפסח; לא נבדק אם נשחטת לפניו או אחריו",
+    "unverified": true
+   }
+  },
+  {
+   "id": "viduy-maaser",
+   "title": "וידוי מעשרות",
+   "phase": "erev",
+   "order": 640,
+   "days": [
+    "shvii-pesach"
+   ],
+   "icon": "scroll",
+   "place": "",
+   "who": "כל ישראל",
+   "summary": "בשנה הרביעית והשביעית לשמיטה, במנחה של יום טוב האחרון של פסח, מתוודים: ׳בערתי הקדש מן הבית׳.",
+   "detail": "וידוי המעשר כשר כל היום (משנה מגילה ב, ה). המקום אינו מפורש במשנה.",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "other",
+   "years": {
+    "shmitaCycle": [
+     4,
+     7
+    ],
+    "rule": "cycleYear = hebrewYear % 7 || 7 (5782 % 7 == 0, a shemitah year)"
+   },
+   "sources": [
+    {
+     "ref": "משנה מעשר שני ה, י",
+     "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.10?lang=he",
+     "quote": "בַּמִּנְחָה בְיוֹם טוֹב הָאַחֲרוֹן הָיוּ מִתְוַדִּין",
+     "verified": true
+    },
+    {
+     "ref": "משנה מגילה ב, ה",
+     "url": "https://www.sefaria.org/Mishnah_Megillah.2.5?lang=he",
+     "quote": "כָּל הַיּוֹם כָּשֵׁר ... וּלְוִדּוּי הַמַּעֲשֵׂר",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "וידוי מעשר",
+     "url": "https://wiki.temple.org.il/wt/%D7%95%D7%99%D7%93%D7%95%D7%99_%D7%9E%D7%A2%D7%A9%D7%A8",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "מעשר שני",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A2%D7%A9%D7%A8_%D7%A9%D7%A0%D7%99",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "zman": "mincha-gedola",
+    "display": "במנחה",
+    "sources": [
+     {
+      "ref": "משנה מעשר שני ה, י",
+      "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.10?lang=he",
+      "quote": "בַּמִּנְחָה בְיוֹם טוֹב הָאַחֲרוֹן הָיוּ מִתְוַדִּין",
+      "verified": false
+     }
+    ],
+    "note": "׳במנחה׳; זיהוי השעה עם מנחה גדולה לא אומת",
+    "unverified": true
+   }
+  },
+  {
+   "id": "biur-maasrot",
+   "title": "ביעור מעשרות",
+   "phase": "prep",
+   "order": 60,
+   "days": [
+    "erev-pesach"
+   ],
+   "icon": "scroll",
+   "place": "",
+   "who": "כל ישראל",
+   "summary": "בערב יום טוב הראשון של פסח בשנה הרביעית והשביעית לשמיטה היה ביעור: נותנים תרומה ותרומת מעשר לבעליהם, ומבערים את המעשרות שעדיין בבית.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "other",
+   "years": {
+    "shmitaCycle": [
+     4,
+     7
+    ]
+   },
+   "sources": [
+    {
+     "ref": "משנה מעשר שני ה, ו",
+     "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.6?lang=he",
+     "quote": "עֶרֶב יוֹם טוֹב הָרִאשׁוֹן שֶׁל פֶּסַח שֶׁל רְבִיעִית וְשֶׁל שְׁבִיעִית, הָיָה בִעוּר",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "מעשר שני",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A2%D7%A9%D7%A8_%D7%A9%D7%A0%D7%99",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "zman": "alot",
+    "display": "בערב יום טוב",
+    "sources": [
+     {
+      "ref": "משנה מעשר שני ה, ו",
+      "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.6?lang=he",
+      "quote": "עֶרֶב יוֹם טוֹב הָרִאשׁוֹן שֶׁל פֶּסַח",
+      "verified": false
+     }
+    ],
+    "note": "המשנה אומרת ׳ערב יום טוב׳ בלי שעה",
+    "unverified": true
+   }
+  },
+  {
+   "id": "terumot-maasrot",
+   "title": "הפרשת תרומות ומעשרות",
+   "phase": "musaf",
+   "order": 560,
+   "days": [
+    "all"
+   ],
+   "icon": "flour",
+   "place": "",
+   "who": "בעלי התבואה",
+   "summary": "הפרשת תרומות ומעשרות אינה חלק מעבודת המקדש ואין לה שעה קבועה ביום. אסור להפריש תרומה ומעשר בשבת וביום טוב.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "researched": true,
+   "kind": "note",
+   "notOn": [
+    "shabbat",
+    "chag"
+   ],
+   "restrictions": [
+    {
+     "he": "אסור להפריש בשבת וביום טוב.",
+     "i18n": {
+      "en": "Not separated on Shabbat or Yom Tov."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "ref": "משנה ביצה ה, ב",
+     "url": "https://www.sefaria.org/Mishnah_Beitzah.5.2?lang=he",
+     "quote": "וְלֹא מַגְבִּיהִין תְּרוּמָה וּמַעֲשֵׂר. כָּל אֵלּוּ בְּיוֹם טוֹב אָמְרוּ, קַל וָחֹמֶר בְּשַׁבָּת",
+     "verified": true
+    }
+   ],
+   "learnMore": [
+    {
+     "title": "תרומה גדולה",
+     "url": "https://wiki.temple.org.il/wt/%D7%AA%D7%A8%D7%95%D7%9E%D7%94_%D7%92%D7%93%D7%95%D7%9C%D7%94",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "מעשר ראשון",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A2%D7%A9%D7%A8_%D7%A8%D7%90%D7%A9%D7%95%D7%9F",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "תרומת מעשר",
+     "url": "https://wiki.temple.org.il/wt/%D7%AA%D7%A8%D7%95%D7%9E%D7%AA_%D7%9E%D7%A2%D7%A9%D7%A8",
+     "by": "ויקימקדש (מכון המקדש)"
+    },
+    {
+     "title": "מעשר שני",
+     "url": "https://wiki.temple.org.il/wt/%D7%9E%D7%A2%D7%A9%D7%A8_%D7%A9%D7%A0%D7%99",
+     "by": "ויקימקדש (מכון המקדש)"
+    }
+   ]
   }
  ],
  "note": "Base daily order from the display thread; festival, Shabbat additions and Yom Kippur from research/temple-service-activities.json (2026-11-29)."
@@ -3160,7 +4232,7 @@ const RTL = new Set(['he','yi']);
 const LOCALE = {he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es',yi:'he-IL'};
 const I18N = {
 he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש, יום אחר יום',
- viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
+ viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',yachidTitle:'קרבנות יחיד',yachidSub:'כשאדם מביא אותם: כל היום, אחרי תמיד של שחר ולפני תמיד של בין הערביים',betweenTamids:'בין התמידים',notToday:'לא מקריבים היום',restrictionsH:'הגבלות',notesTitle:'לידיעה',legendYachid:'קרבן יחיד, כשמביאים אותו',yachidChip:'קרבן יחיד',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
  datePickAria:'בחירת תאריך לועזי',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות לפי',alotLbl:'עלות השחר',cmpLbl:'הצגת שיטה נוספת להשוואה',none:'ללא',methodSources:'מקורות השיטות',
  weekdays:['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],weekdayFmt:'יום {0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום הכיפורים',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
@@ -3185,7 +4257,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  previewDay:'תצוגת הדפסה של היום (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',previewMonth:'תצוגת הדפסה של החודש (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',
  langNote:''},
 en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by day',
- viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
+ viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',yachidTitle:'Private offerings',yachidSub:'When someone brings one: any time of day, after the morning tamid and before the afternoon tamid',betweenTamids:'between the two tamid offerings',notToday:'Not brought today',restrictionsH:'Restrictions',notesTitle:'Good to know',legendYachid:'Private offering, when someone brings it',yachidChip:'Private offering',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
  datePickAria:'Choose a civil date',optSecular:'Show the civil date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
  weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Shabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabbat',roshchodesh:'Rosh Chodesh','rosh-hashana':'Rosh Hashanah','yom-kippur':'Yom Kippur',sukkot:'Sukkot','chm-sukkot':'Chol HaMoed Sukkot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Erev Pesach',pesach:'Pesach','chm-pesach':'Chol HaMoed Pesach','shvii-pesach':'Seventh day of Pesach',shavuot:'Shavuot'},
@@ -3210,7 +4282,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  previewDay:'Print preview of the day (A4). On the full website this version prints directly from the browser.',previewMonth:'Print preview of the month (A4). On the full website this version prints directly from the browser.',
  langNote:'Service names, explanations and sources are shown in Hebrew until reviewed translations are added.'},
 fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour après jour',
- viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
+ viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',yachidTitle:'Offrandes individuelles',yachidSub:'Quand quelqu’un en apporte : à toute heure, après le tamid du matin et avant le tamid de l’après-midi',betweenTamids:'entre les deux tamid',notToday:'Pas offert aujourd’hui',restrictionsH:'Restrictions',notesTitle:'À savoir',legendYachid:'Offrande individuelle, quand quelqu’un l’apporte',yachidChip:'Offrande individuelle',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
  datePickAria:'Choisir une date civile',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières selon',alotLbl:'Aube (alot hachahar)',cmpLbl:'Afficher aussi une autre méthode',none:'Aucune',methodSources:'Sources des méthodes',
  weekdays:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Chabbat',roshchodesh:'Roch Hodech','rosh-hashana':'Roch Hachana','yom-kippur':'Yom Kippour',sukkot:'Souccot','chm-sukkot':'Hol Hamoèd Souccot','shemini-atzeret':'Chemini Atséret','erev-pesach':'Veille de Pessah',pesach:'Pessah','chm-pesach':'Hol Hamoèd Pessah','shvii-pesach':'Septième jour de Pessah',shavuot:'Chavouot'},
@@ -3235,7 +4307,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  previewDay:'Aperçu avant impression du jour (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',previewMonth:'Aperçu avant impression du mois (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',
  langNote:'Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.'},
 es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, día a día',
- viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
+ viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',yachidTitle:'Ofrendas individuales',yachidSub:'Cuando alguien trae una: a cualquier hora del día, después del tamid de la mañana y antes del tamid de la tarde',betweenTamids:'entre los dos tamid',notToday:'No se ofrece hoy',restrictionsH:'Restricciones',notesTitle:'Para saber',legendYachid:'Ofrenda individual, cuando alguien la trae',yachidChip:'Ofrenda individual',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
  datePickAria:'Elegir una fecha civil',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales según',alotLbl:'Alba (alot hashajar)',cmpLbl:'Mostrar también otro método',none:'Ninguno',methodSources:'Fuentes de los métodos',
  weekdays:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Shabat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabat',roshchodesh:'Rosh Jodesh','rosh-hashana':'Rosh Hashaná','yom-kippur':'Yom Kipur',sukkot:'Sucot','chm-sukkot':'Jol Hamoed Sucot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Víspera de Pésaj',pesach:'Pésaj','chm-pesach':'Jol Hamoed Pésaj','shvii-pesach':'Séptimo día de Pésaj',shavuot:'Shavuot'},
@@ -3260,7 +4332,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  previewDay:'Vista previa de impresión del día (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',previewMonth:'Vista previa de impresión del mes (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',
  langNote:'Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.'},
 yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המקדש, טאָג נאָך טאָג',
- viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
+ viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',yachidTitle:'קרבנות יחיד',yachidSub:'ווען אַ מענטש ברענגט: דעם גאַנצן טאָג, נאָך דעם תמיד של שחר און פֿאַר דעם תמיד של בין הערביים',betweenTamids:'צווישן די צוויי תמידים',notToday:'היינט ברענגט מען ניט',restrictionsH:'באַגרענעצונגען',notesTitle:'צו וויסן',legendYachid:'אַ קרבן יחיד, ווען מען ברענגט אים',yachidChip:'קרבן יחיד',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
  datePickAria:'קלייבט אַ ציווילע דאַטע',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות לויט',alotLbl:'עלות השחר',cmpLbl:'ווײַזן נאָך אַ שיטה צום פֿאַרגלײַכן',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
  weekdays:['זונטיק','מאָנטיק','דינסטיק','מיטוואָך','דאָנערשטיק','פֿרײַטיק','שבת'],weekdayFmt:'{0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום כיפור',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
@@ -3347,11 +4419,18 @@ function dayInfo(d){
 }
 const labelText = l => tl('labels',l[1]);
 const PH = Object.fromEntries(D.phases.map((p,i)=>[p.id,i]));
-function schedule(info){
-  const on = ACT.filter(a=>a.days.some(t=>info.types.has(t)));
-  const hidden = new Set(on.flatMap(a=>a.replaces||[]));
+/* Yom Tov proper: the "chag" day type also covers Chol HaMoed, which notOn:"chag" does not mean. */
+const isYomTov = info => info.types.has('chag') && !info.types.has('chol-hamoed-pesach') && !info.types.has('chol-hamoed-sukkot');
+const notOnHit = (a,info) => (a.notOn||[]).some(t => t==='chag' ? isYomTov(info) : info.types.has(t));
+const inYears = (a,info) => !(a.years&&a.years.shmitaCycle) || a.years.shmitaCycle.includes(info.h.year%7||7);
+function candidates(info){
+  const on = ACT.filter(a=>a.days.some(t=>info.types.has(t)) && inYears(a,info));
+  const hidden = new Set(on.filter(a=>!notOnHit(a,info)).flatMap(a=>a.replaces||[]));
   return on.filter(a=>!hidden.has(a.id)).sort((a,b)=>(PH[a.phase]-PH[b.phase])||(a.order-b.order));
 }
+function schedule(info){ return candidates(info).filter(a=>!notOnHit(a,info)); }
+/* Activities that would apply today but may not be done today (e.g. private offerings on Shabbat). */
+function blocked(info){ return candidates(info).filter(a=>notOnHit(a,info)); }
 const isExtra = a => !a.days.includes('all');
 
 /* ---------- Jerusalem zmanim ----------
@@ -3442,7 +4521,8 @@ function whenHTML(a){
   const T=tt(Z=>earliest(a,Z)), U=usual(a,zmanim(cur))!=null?tt(Z=>usual(a,Z)):'';
   const disp = heSpan(r.display,r,'display');
   const lbl = r.after ? `${t('notBefore',T)}${night}` : `${t('from',T)}${night}`;
-  return `<span class="when z-only" title="${esc(c(r,'display')||'')}">${lbl}${U?` · ${t('usual',U)}`:''}</span>`;
+  const btw = (a.window && a.window.to==='tamid-erev') ? ` · ${esc(t('betweenTamids'))}` : '';
+  return `<span class="when z-only" title="${esc(c(r,'display')||'')}">${lbl}${btw}${U?` · ${t('usual',U)}`:''}</span>`;
 }
 function srcBlock(s,check){
   return `<div class="src"><div class="ref he" lang="he">${esc(s.ref)} ${check}</div>${s.quote?`<blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>`:''}${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t('fullSource'))}</a>`:''}</div>`;
@@ -3453,7 +4533,7 @@ function earliestText(a){
   const T=tt(Z=>earliest(a,Z));
   const disp = heSpan(r.display,r,'display');
   const main = r.after ? `${disp}, ${t('notBefore',T)}` : `${T} · ${disp}`;
-  return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}${r.unverified?`<div class="draftbox">${esc(t('unverifiedStart'))}</div>`:''}
+  return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}
    ${(r.sources||[]).map(s=>srcBlock(s,s.verified?'<span class="chip ok">✓</span>':'')).join('')}`;
 }
 
@@ -3500,6 +4580,8 @@ const I = {
   flour:'<path d="M5 12h14a7 7 0 0 1-14 0z"/><path d="M9 9c1-1 2-1 3 0s2 1 3 0"/>',
   bread:'<rect x="4" y="8" width="16" height="9" rx="3"/><path d="M8 8v9M12 8v9M16 8v9"/>',
   wine:'<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v6M8 20h8"/>',
+  dove:'<path d="M4 14c3 0 5-2 6-5 1-2 3-3 5-3l3 1-2 1c1 4-2 9-8 9-2 0-4-1-4-3z"/><path d="M10 13l4 4"/>',
+  scroll:'<path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2"/><path d="M9 9h6M9 12h6M9 15h4"/>',
   moon:'<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/>'
 };
 const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||I.fire}</svg>`;
@@ -3509,9 +4591,17 @@ const esc = s => String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>
 function resolveSrc(s){ return s.shared ? {...D.sharedSources[s.shared], quote:s.quote} : s; }
 /* Hebrew content shown inside a non-Hebrew page keeps its own direction */
 const heSpan = (txt,obj,field) => { const tr = obj && obj.i18n && obj.i18n[LANG] && obj.i18n[LANG][field]; return tr ? esc(tr) : (LANG==='he'?esc(txt):`<span lang="he" dir="rtl">${esc(txt)}</span>`); };
+const rText = r => (r.i18n && r.i18n[LANG]) || r.he;
+const restr = a => (a.restrictions||[]).filter(r=>!r.unverified);
+const R_WORDS = {shabbat:/שבת/, chag:/יום טוב/, 'yom-kippur':/כיפור/};
+/* The verified restrictions that explain why the item is not done on this day (matched by the day types they name). */
+const restrToday = (a,info) => restr(a).filter(r=>Object.entries(R_WORDS).some(([ty,re])=>re.test(r.he.split(':')[0]) && (a.notOn||[]).includes(ty) && (ty==='chag'?isYomTov(info):info.types.has(ty))));
+const restrShort = a => restr(a).map(r=>rText(r).split(/[:;：]/)[0].replace(/\.$/,'')).join(' · ');
 function srcChips(a){
   const out=[];
-  if(isExtra(a)) out.push(`<span class="chip extra">${esc(t('specialChip'))}</span>`);
+  if(isExtra(a) && a.kind!=='yachid') out.push(`<span class="chip extra">${esc(t('specialChip'))}</span>`);
+  if(a.kind==='yachid') out.push(`<span class="chip yach">${esc(t('yachidChip'))}</span>`);
+  if(restr(a).length) out.push(`<span class="chip no" lang="he" dir="rtl">⛔ ${esc(restrShort(a))}</span>`);
   const v = a.sources.map(resolveSrc);
   if(v.length) { const refs=[...new Set(v.map(s=>s.ref))]; out.push(`<span class="chip ${v.every(s=>s.verified)?'ok':''}" lang="he" dir="rtl">${v.every(s=>s.verified)?'✓ ':''}${esc(refs.join(' · '))}</span>`); }
   if((a.learnMore||[]).length) out.push(`<span class="chip wiki">${esc(t('wikiChip'))}</span>`);
@@ -3538,10 +4628,14 @@ function writeHash(){
 
 /* ---------- Day view ---------- */
 function renderDay(){
-  const info = dayInfo(cur), list = schedule(info); curInfo=info;
-  const phases = D.phases.map(p=>({...p, items:list.filter(a=>a.phase===p.id)})).filter(p=>p.items.length);
+  const info = dayInfo(cur), all = schedule(info); curInfo=info;
+  const notes = all.filter(a=>a.kind==='note'), main = all.filter(a=>a.kind!=='note');
+  const list = main.filter(a=>a.kind!=='yachid'), off = blocked(info);
+  const phases = D.phases.map(p=>({...p, items:main.filter(a=>a.phase===p.id)})).filter(p=>p.items.length);
   let n=0; const numbered = new Map(list.map(a=>[a.id,++n]));
-  const extras = list.filter(isExtra);
+  const extras = all.filter(a=>isExtra(a) && a.kind!=='note');
+  const stripFor = p => { let yDone=false; return p.items.map(a=>{ if(a.kind!=='yachid') return a; if(yDone) return null; yDone=true; return {group:true, id:'y-'+p.id, n:p.items.filter(x=>x.kind==='yachid').length}; }).filter(Boolean); };
+  const phaseTitle = p => p.items.every(a=>a.kind==='yachid') && p.id==='musaf' ? [esc(t('yachidTitle')),esc(t('yachidSub'))] : [heSpan(p.title,p,'title'),heSpan(p.sub,p,'sub')];
   let nowIdx = -1; const nowMs = Date.now();
   if(opt.zmanim && key(cur)===key(todayD())){
     const Z=zmanim(cur), ex=list.map(a=>earliest(a,Z));
@@ -3560,18 +4654,18 @@ function renderDay(){
       <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${t('nextArrow')}</button>
     </div>
     <div class="sky" aria-label="${esc(t('skyAria'))}">
-      <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${p.items.length}">${heSpan(p.title,p,'title')}</button>`).join('')}</div>
-      <div class="dots">${list.map((a,i)=>`${nowIdx===i?'<i class="nowpin" aria-hidden="true"></i>':''}<button data-jump="c-${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}" aria-label="${numbered.get(a.id)}. ${esc(c(a,'title'))}">${icon(a.icon)}<span>${numbered.get(a.id)}</span></button>`).join('')}</div>
+      <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${stripFor(p).length}">${phaseTitle(p)[0]}</button>`).join('')}</div>
+      <div class="dots">${phases.flatMap(stripFor).map(a=>a.group?`<button data-jump="${a.id}" class="ygroup" title="${esc(t('yachidTitle'))}" aria-label="${esc(t('yachidTitle'))}">${icon('dove')}<span>${a.n}</span></button>`:`${nowIdx>=0&&list[nowIdx]===a?'<i class="nowpin" aria-hidden="true"></i>':''}<button data-jump="c-${a.id}" class="${isExtra(a)?'extra':''}" title="${esc(c(a,'title'))}" aria-label="${numbered.get(a.id)}. ${esc(c(a,'title'))}">${icon(a.icon)}<span>${numbered.get(a.id)}</span></button>`).join('')}</div>
     </div>
     ${extras.length?`<div class="added"><b>${esc(t('addedToday'))}</b> ${extras.map(a=>`<button class="addchip" data-jump="c-${a.id}">${heSpan(a.title,a,'title')}</button>`).join('')}</div>`:''}
     <div class="zmanim z-only"><span class="zt">${esc(t('zTitle'))}</span>${ZKEYS.map(k=>`<span>${esc(tl('z',k))} <b>${tt(Z=>Z[k])}</b></span>`).join('')}<span style="flex-basis:100%;font-size:12px">${esc(t('calcLine',methodName(opt.method),tl('alots',opt.alot)))}</span></div>
-    <div class="sky-legend"><span>${esc(t('legendCount',list.length))}</span><span><i style="background:var(--argaman)"></i>${esc(t('legendSpecial'))}</span><span><i style="background:var(--ok-bg)"></i>${esc(t('legendVerified'))}</span></div>
+    <div class="sky-legend"><span>${esc(t('legendCount',list.length))}</span><span><i style="background:var(--argaman)"></i>${esc(t('legendSpecial'))}</span>${main.some(a=>a.kind==='yachid')?`<span><i class="lg-y"></i>${esc(t('legendYachid'))}</span>`:''}<span><i style="background:var(--ok-bg)"></i>${esc(t('legendVerified'))}</span></div>
     ${phases.map(p=>`
       <section class="phase" id="ph-${p.id}">
-        <h2>${heSpan(p.title,p,'title')}</h2><p class="phase-sub">${heSpan(p.sub,p,'sub')}</p>
-        <div class="cards">${p.items.map(a=>`${nowIdx>=0&&list[nowIdx]===a?nowLine:''}
-          <button class="card ${isExtra(a)?'extra':''}" data-open="${a.id}" id="c-${a.id}">
-            <span class="num">${numbered.get(a.id)}</span>
+        <h2>${phaseTitle(p)[0]}</h2><p class="phase-sub">${phaseTitle(p)[1]}</p>
+        <div class="cards">${p.items.map((a,i)=>`${nowIdx>=0&&list[nowIdx]===a?nowLine:''}${a.kind==='yachid'&&p.id==='musaf'&&!p.items.every(x=>x.kind==='yachid')&&p.items.findIndex(x=>x.kind==='yachid')===i?`<div class="ysub"><h3>${esc(t('yachidTitle'))}</h3><p>${esc(t('yachidSub'))}</p></div>`:''}${a.kind==='yachid'&&p.items.findIndex(x=>x.kind==='yachid')===i?`<span class="anchor" id="y-${p.id}"></span>`:''}
+          <button class="card ${isExtra(a)&&a.kind!=='yachid'?'extra':''} ${a.kind==='yachid'?'yachid':''}" data-open="${a.id}" id="c-${a.id}">
+            ${numbered.has(a.id)?`<span class="num">${numbered.get(a.id)}</span>`:''}
             <span class="ico">${icon(a.icon)}</span>
             <span>
               <h3>${heSpan(a.title,a,'title')}</h3>
@@ -3581,7 +4675,9 @@ function renderDay(){
               <span class="chips">${srcChips(a)}</span>
             </span>
           </button>`).join('')}</div>
-      </section>`).join('')}`;
+      </section>`).join('')}
+    ${off.length?`<section class="phase offday" id="ph-off"><h2>${esc(t('notToday'))}</h2><ul class="offlist">${off.map(a=>`<li><button data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b>${restrToday(a,info).length?` <span lang="he" dir="rtl">${esc(restrToday(a,info).map(rText).join(' '))}</span>`:''}</button></li>`).join('')}</ul></section>`:''}
+    ${notes.length?`<section class="phase notes"><h2>${esc(t('notesTitle'))}</h2>${notes.map(a=>`<button class="notecard" data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b><span>${heSpan(a.summary,a,'summary')}</span></button>`).join('')}</section>`:''}`;
 }
 
 /* ---------- Month view ---------- */
@@ -3619,7 +4715,8 @@ function renderMonth(){
 
 /* ---------- Print sheets ---------- */
 function daySheet(){
-  const info=dayInfo(cur), list=schedule(info), Z=zmanim(cur); curInfo=info;
+  const info=dayInfo(cur), all=schedule(info), Z=zmanim(cur); curInfo=info;
+  const list=all.filter(a=>a.kind!=='note'), pub=list.filter(a=>a.kind!=='yachid'), notes=all.filter(a=>a.kind==='note'), off=blocked(info);
   const phases=D.phases.map(p=>({...p,items:list.filter(a=>a.phase===p.id)})).filter(p=>p.items.length);
   let n=0;
   return `<div class="sheet" dir="${RTL.has(LANG)?'rtl':'ltr'}">
@@ -3627,10 +4724,15 @@ function daySheet(){
       <div class="s-sub">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}${info.labels.length?' · '+esc(info.labels.map(labelText).join(' · ')):''}${opt.secular?' · '+esc(secular(cur)):''}</div>
       ${opt.zmanim?`<div class="s-sub">${esc(t('sheetZ',methodName(opt.method),tl('alotsShort',opt.alot)))}${ZKEYS.map(k=>`${esc(tl('z',k))} ${hm(Z[k])}`).join(' · ')}</div>`:''}</div>
       <div class="s-brand">${esc(t('appName'))}</div></div>
-    <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.map(a=>{const k=list.indexOf(a)+1;return `<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${k}</i></span>`}).join('')}</div></div>`).join('')}</div>
-    ${phases.map(p=>`<h3>${heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.map(a=>{n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
-      return `<li class="${isExtra(a)?'x':''}"><span class="s-n">${n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:''}</span></span></li>`}).join('')}</ol>`).join('')}
-    <div class="s-foot">${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
+    <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>a.kind==='yachid'?`<span class="y">${icon('dove')}<i>${p.items.filter(x=>x.kind==='yachid').length}</i></span>`:`<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${pub.indexOf(a)+1}</i></span>`).join('')}</div></div>`).join('')}</div>
+    ${phases.map(p=>`<h3>${p.id==='musaf'&&p.items.every(a=>a.kind==='yachid')?esc(t('yachidTitle')):heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.filter((a,i)=>!(p.id==='musaf'&&a.kind==='yachid')||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>{
+      if(p.id==='musaf'&&a.kind==='yachid'){ const ys=p.items.filter(x=>x.kind==='yachid'); return `<li class="y"><span class="s-n">◇</span><span class="s-ic">${icon('dove')}</span><span class="s-tx"><b>${esc(t('yachidTitle'))}</b> <span class="s-t">${esc(t('betweenTamids'))}</span> — ${ys.map(y=>heSpan(y.title,y,'title')).join(' · ')}</span></li>`; }
+      n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
+      if(a.kind==='yachid') n--;
+      return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:''}</span></span></li>`}).join('')}</ol>`).join('')}
+    ${off.length?`<p class="s-off"><b>${esc(t('notToday'))}:</b> ${off.map(a=>heSpan(a.title,a,'title')).join(' · ')}</p>`:''}
+    ${notes.length?`<p class="s-off"><b>${esc(t('notesTitle'))}:</b> ${notes.map(a=>`${heSpan(a.title,a,'title')}: ${heSpan(a.summary,a,'summary')}`).join(' ')}</p>`:''}
+    <div class="s-foot">${list.some(a=>a.kind==='yachid')?`◇ ${esc(t('legendYachid'))} · `:''}${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
   </div>`;
 }
 function monthSheet(){
@@ -3657,7 +4759,7 @@ function openDetail(id,fromHistory){
     <button class="close" id="dClose" aria-label="${esc(t('close'))}">✕</button>
     <div class="chips">${srcChips(a)}</div>
     <h2 id="dTitle">${heSpan(a.title,a,'title')}</h2>
-    <dl class="facts"><dt>${esc(t('place'))}</dt><dd>${heSpan(a.place,a,'place')}</dd><dt>${esc(t('who'))}</dt><dd>${heSpan(a.who,a,'who')}</dd><dt>${esc(t('when'))}</dt><dd>${heSpan(ph.title,ph,'title')} · ${esc(isExtra(a)?t('specialToday'):t('everyDay'))}</dd></dl>
+    <dl class="facts"><dt>${esc(t('place'))}</dt><dd>${heSpan(a.place,a,'place')}</dd><dt>${esc(t('who'))}</dt><dd>${heSpan(a.who,a,'who')}</dd><dt>${esc(t('when'))}</dt><dd>${a.kind==='yachid'?esc(t('yachidSub')):`${heSpan(ph.title,ph,'title')} · ${esc(isExtra(a)?t('specialToday'):t('everyDay'))}`}</dd>${restr(a).length?`<dt>${esc(t('restrictionsH'))}</dt><dd lang="he" dir="rtl">${restr(a).map(r=>esc(rText(r))).join('<br>')}</dd>`:''}</dl>
     <h4>${esc(t('explanation'))}</h4>
     <p class="expl">${heSpan(a.summary,a,'summary')} ${heSpan(a.detail||'',a,'detail')}</p>
     ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he">${esc(w.title)}</span><small>${esc(w.by||'')} ↗</small></a>`).join('')}</div>`:''}
