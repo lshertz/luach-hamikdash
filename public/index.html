@@ -2262,18 +2262,30 @@ body.home .cal-only{display:none!important}
   {
    "id": "simchat-beit-hashoeva",
    "title": "שמחת בית השואבה",
-   "phase": "erev",
-   "order": 900,
+   "phase": "prep",
+   "order": 1,
    "days": [
     "chol-hamoed-sukkot"
    ],
    "icon": "fire",
    "place": "עזרת נשים, חמש עשרה המעלות",
    "who": "חסידים ואנשי מעשה, הלוויים",
-   "summary": "בלילות החג רוקדים באבוקות, והלוויים מנגנים על חמש עשרה המעלות עד קריאת הגבר.",
-   "detail": "לפי משנה סוכה ד, א החליל חמשה ושישה ימים; אין שמחת בית השואבה בשבת וביום טוב.",
+   "summary": "מליל ט״ז בתשרי (מוצאי יום טוב הראשון של החג) ואילך, בעזרת נשים מדליקים מנורות זהב, חסידים ואנשי מעשה רוקדים באבוקות, והלוויים מנגנים על חמש עשרה המעלות.",
+   "detail": "החליל של בית השואבה חמישה או שישה ימים, ואינו דוחה לא את השבת ולא את יום טוב.",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה סוכה ה, ב",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
+     "quote": "בְּמוֹצָאֵי יוֹם טוֹב הָרִאשׁוֹן שֶׁל חָג, יָרְדוּ לְעֶזְרַת נָשִׁים",
+     "verified": true
+    },
+    {
+     "ref": "משנה סוכה ה, א",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.1?lang=he",
+     "quote": "זֶהוּ הֶחָלִיל שֶׁל בֵּית הַשּׁוֹאֵבָה, שֶׁאֵינָה דּוֹחָה לֹא אֶת הַשַּׁבָּת וְלֹא אֶת יוֹם טוֹב",
+     "verified": true
+    },
     {
      "ref": "משנה סוכה ה, ד",
      "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
@@ -2291,22 +2303,44 @@ body.home .cal-only{display:none!important}
    ],
    "researched": true,
    "earliest": {
-    "zman": "tzeit",
-    "display": "בלילה, עד קריאת הגבר",
-    "note": "הסיום בקריאת הגבר מפורש במשנה; שעת ההתחלה לא נמצאה במקור שנבדק.",
-    "unverified": true,
+    "zman": "night-start",
+    "display": "בלילה שבתחילת היום, עד קריאת הגבר",
+    "i18n": {
+     "en": {
+      "display": "on the night that begins the day, until cockcrow"
+     }
+    },
     "sources": [
+     {
+      "ref": "משנה סוכה ה, ב",
+      "url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
+      "quote": "בְּמוֹצָאֵי יוֹם טוֹב הָרִאשׁוֹן שֶׁל חָג",
+      "verified": true
+     },
      {
       "ref": "משנה סוכה ה, ד",
       "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
       "quote": "קָרָא הַגֶּבֶר, תָּקְעוּ וְהֵרִיעוּ וְתָקָעוּ",
       "verified": true
      }
-    ],
-    "i18n": {
-     "en": {
-      "note": "The end at cockcrow is in the Mishnah; the start time is not stated in what I opened."
+    ]
+   },
+   "notOn": [
+    "shabbat"
+   ],
+   "restrictions": [
+    {
+     "he": "לא בשבת ולא ביום טוב.",
+     "i18n": {
+      "en": "Not on Shabbat or Yom Tov."
      }
+    }
+   ],
+   "i18n": {
+    "en": {
+     "title": "Simchat Beit HaShoevah",
+     "summary": "From the night of 16 Tishrei (the night after the first Yom Tov of Sukkot), golden lamps are lit in the Women's Court, the pious dance with torches, and the Levites play on the fifteen steps.",
+     "detail": "The flute of Beit HaShoevah played five or six days; it does not override Shabbat or Yom Tov."
     }
    }
   },
@@ -4233,6 +4267,73 @@ body.home .cal-only{display:none!important}
      "by": "ויקימקדש (מכון המקדש)"
     }
    ]
+  },
+  {
+   "id": "hekter-chalavim-laila",
+   "title": "הקטר חלבים ואברים בלילה",
+   "phase": "erev",
+   "order": 950,
+   "days": [
+    "all"
+   ],
+   "icon": "fire",
+   "place": "מזבח החיצון",
+   "who": "כהנים",
+   "summary": "החלבים והאברים של קרבנות היום שלא הוקטרו עדיין מוקטרים על המזבח כל הלילה, עד שיעלה עמוד השחר.",
+   "detail": "",
+   "textStatus": "draft",
+   "media": [],
+   "learnMore": [],
+   "i18n": {
+    "en": {
+     "title": "Burning fats and limbs through the night",
+     "summary": "Fats and limbs of the day's offerings not yet burned are burned on the altar all night, until dawn."
+    }
+   },
+   "researched": true,
+   "sources": [
+    {
+     "ref": "משנה ברכות א, א",
+     "url": "https://www.sefaria.org/Mishnah_Berakhot.1.1?lang=he",
+     "quote": "הֶקְטֵר חֲלָבִים וְאֵבָרִים, מִצְוָתָן עַד שֶׁיַּעֲלֶה עַמּוּד הַשָּׁחַר",
+     "verified": true
+    },
+    {
+     "ref": "משנה מגילה ב, ו",
+     "url": "https://www.sefaria.org/Mishnah_Megillah.2.6?lang=he",
+     "quote": "כָּל הַלַּיְלָה כָּשֵׁר לִקְצִירַת הָעֹמֶר וּלְהֶקְטֵר חֲלָבִים וְאֵבָרִים",
+     "verified": true
+    }
+   ],
+   "earliest": {
+    "after": "tamid-erev",
+    "display": "כל הלילה, עד עלות השחר",
+    "i18n": {
+     "en": {
+      "display": "all night, until dawn"
+     }
+    },
+    "sources": [
+     {
+      "ref": "משנה מגילה ב, ו",
+      "url": "https://www.sefaria.org/Mishnah_Megillah.2.6?lang=he",
+      "quote": "כָּל הַלַּיְלָה כָּשֵׁר ... לְהֶקְטֵר חֲלָבִים וְאֵבָרִים",
+      "verified": true
+     }
+    ]
+   },
+   "latest": {
+    "zman": "alot",
+    "nextDay": true,
+    "sources": [
+     {
+      "ref": "משנה ברכות א, א",
+      "url": "https://www.sefaria.org/Mishnah_Berakhot.1.1?lang=he",
+      "quote": "מִצְוָתָן עַד שֶׁיַּעֲלֶה עַמּוּד הַשָּׁחַר",
+      "verified": true
+     }
+    ]
+   }
   }
  ],
  "note": "Base daily order from the display thread; festival, Shabbat additions and Yom Kippur from research/temple-service-activities.json (2026-11-29)."
@@ -4252,7 +4353,7 @@ const RTL = new Set(['he','yi']);
 const LOCALE = {he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es',yi:'he-IL'};
 const I18N = {
 he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש, יום אחר יום',
- viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',yachidAll:'לכל קרבנות היחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'כשאדם מביא אותם: כל היום, אחרי תמיד של שחר ולפני תמיד של בין הערביים',betweenTamids:'בין התמידים',notToday:'לא מקריבים היום',restrictionsH:'הגבלות',notesTitle:'לידיעה',legendYachid:'קרבן יחיד, כשמביאים אותו',yachidChip:'קרבן יחיד',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
+ viewAria:'תצוגה',day:'יום',month:'חודש',today:'היום',printNow:'הדפסה',yachidAll:'לכל קרבנות היחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'כשאדם מביא אותם: כל היום, אחרי תמיד של שחר ולפני תמיד של בין הערביים',betweenTamids:'בין התמידים',notToday:'לא היום',restrictionsH:'הגבלות',notesTitle:'לידיעה',legendYachid:'קרבן יחיד, כשמביאים אותו',yachidChip:'קרבן יחיד',addedToday:'נוסף היום:',nowJlm:'עכשיו בירושלים {0}',nowNote:'לעבודות שמתחת לקו עוד לא הגיע הזמן המוקדם ביותר',setDisplay:'תצוגה',setTimes:'זמני היום',hoursHelp:'שעה זמנית היא חלק אחד משנים עשר של היום. לפי הגר״א היום נמנה מהנץ עד השקיעה, ולפי המגן אברהם מעלות השחר עד צאת הכוכבים.',backToday:'חזרה להיום',print:'גרסה להדפסה',back:'חזרה ללוח',settings:'הגדרות',language:'שפה',
  datePickAria:'בחירת תאריך לועזי',optSecular:'הצגת התאריך הלועזי',optZmanim:'הצגת זמני היום בירושלים',hoursLbl:'שעות זמניות לפי',alotLbl:'עלות השחר',cmpLbl:'הצגת שיטה נוספת להשוואה',none:'ללא',methodSources:'מקורות השיטות',
  weekdays:['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],weekdayFmt:'יום {0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום הכיפורים',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
@@ -4277,8 +4378,8 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  previewDay:'תצוגת הדפסה של היום (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',previewMonth:'תצוגת הדפסה של החודש (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',
  langNote:''},
 en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by day',
- viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',yachidAll:'All private offerings ↓',yachidShort:'private',yachidTitle:'Private offerings',yachidSub:'When someone brings one: any time of day, after the morning tamid and before the afternoon tamid',betweenTamids:'between the two tamid offerings',notToday:'Not brought today',restrictionsH:'Restrictions',notesTitle:'Good to know',legendYachid:'Private offering, when someone brings it',yachidChip:'Private offering',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
- datePickAria:'Choose a civil date',optSecular:'Show the civil date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
+ viewAria:'View',day:'Day',month:'Month',today:'Today',printNow:'Print',yachidAll:'All private offerings ↓',yachidShort:'private',yachidTitle:'Private offerings',yachidSub:'When someone brings one: any time of day, after the morning tamid and before the afternoon tamid',betweenTamids:'between the two tamid offerings',notToday:'Not today',restrictionsH:'Restrictions',notesTitle:'Good to know',legendYachid:'Private offering, when someone brings it',yachidChip:'Private offering',addedToday:'Added today:',nowJlm:'Now in Jerusalem {0}',nowNote:'The services below this line have not reached their earliest time yet',setDisplay:'Display',setTimes:'Times of day',hoursHelp:'A seasonal hour is one twelfth of the day. The Gra counts the day from sunrise to sunset; the Magen Avraham counts it from dawn to nightfall.',backToday:'Back to today',print:'Print version',back:'Back to calendar',settings:'Settings',language:'Language',
+ datePickAria:'Choose a secular date',optSecular:'Show the secular date',optZmanim:'Show Jerusalem times',hoursLbl:'Seasonal hours according to',alotLbl:'Dawn (alot hashachar)',cmpLbl:'Also show another method',none:'None',methodSources:'Sources for the methods',
  weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Shabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabbat',roshchodesh:'Rosh Chodesh','rosh-hashana':'Rosh Hashanah','yom-kippur':'Yom Kippur',sukkot:'Sukkot','chm-sukkot':'Chol HaMoed Sukkot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Erev Pesach',pesach:'Pesach','chm-pesach':'Chol HaMoed Pesach','shvii-pesach':'Seventh day of Pesach',shavuot:'Shavuot'},
  z:{alot:'Dawn',netz:'Sunrise',chatzot:'Midday (chatzot)','mincha-gedola':'Mincha gedolah',shkia:'Sunset',tzeit:'Nightfall'},
@@ -4302,7 +4403,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  previewDay:'Print preview of the day (A4). On the full website this version prints directly from the browser.',previewMonth:'Print preview of the month (A4). On the full website this version prints directly from the browser.',
  langNote:'Service names, explanations and sources are shown in Hebrew until reviewed translations are added.'},
 fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour après jour',
- viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',yachidAll:'Toutes les offrandes individuelles ↓',yachidShort:'indiv.',yachidTitle:'Offrandes individuelles',yachidSub:'Quand quelqu’un en apporte : à toute heure, après le tamid du matin et avant le tamid de l’après-midi',betweenTamids:'entre les deux tamid',notToday:'Pas offert aujourd’hui',restrictionsH:'Restrictions',notesTitle:'À savoir',legendYachid:'Offrande individuelle, quand quelqu’un l’apporte',yachidChip:'Offrande individuelle',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
+ viewAria:'Affichage',day:'Jour',month:'Mois',today:'Aujourd’hui',printNow:'Imprimer',yachidAll:'Toutes les offrandes individuelles ↓',yachidShort:'indiv.',yachidTitle:'Offrandes individuelles',yachidSub:'Quand quelqu’un en apporte : à toute heure, après le tamid du matin et avant le tamid de l’après-midi',betweenTamids:'entre les deux tamid',notToday:'Pas aujourd’hui',restrictionsH:'Restrictions',notesTitle:'À savoir',legendYachid:'Offrande individuelle, quand quelqu’un l’apporte',yachidChip:'Offrande individuelle',addedToday:'Ajouté aujourd’hui :',nowJlm:'Maintenant à Jérusalem : {0}',nowNote:'Pour les services sous cette ligne, l’heure la plus matinale n’est pas encore arrivée',setDisplay:'Affichage',setTimes:'Horaires du jour',hoursHelp:'Une heure saisonnière est un douzième de la journée. Le Gaon de Vilna compte la journée du lever au coucher du soleil ; le Maguen Avraham, de l’aube à la tombée de la nuit.',backToday:'Revenir à aujourd’hui',print:'Version imprimable',back:'Retour au calendrier',settings:'Réglages',language:'Langue',
  datePickAria:'Choisir une date civile',optSecular:'Afficher la date civile',optZmanim:'Afficher les horaires de Jérusalem',hoursLbl:'Heures saisonnières selon',alotLbl:'Aube (alot hachahar)',cmpLbl:'Afficher aussi une autre méthode',none:'Aucune',methodSources:'Sources des méthodes',
  weekdays:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'],weekdayFmt:'{0}',
  labels:{shabbat:'Chabbat',roshchodesh:'Roch Hodech','rosh-hashana':'Roch Hachana','yom-kippur':'Yom Kippour',sukkot:'Souccot','chm-sukkot':'Hol Hamoèd Souccot','shemini-atzeret':'Chemini Atséret','erev-pesach':'Veille de Pessah',pesach:'Pessah','chm-pesach':'Hol Hamoèd Pessah','shvii-pesach':'Septième jour de Pessah',shavuot:'Chavouot'},
@@ -4327,7 +4428,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  previewDay:'Aperçu avant impression du jour (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',previewMonth:'Aperçu avant impression du mois (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',
  langNote:'Les noms des services, les explications et les sources restent en hébreu jusqu’à l’ajout de traductions relues.'},
 es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, día a día',
- viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',yachidAll:'Todas las ofrendas individuales ↓',yachidShort:'indiv.',yachidTitle:'Ofrendas individuales',yachidSub:'Cuando alguien trae una: a cualquier hora del día, después del tamid de la mañana y antes del tamid de la tarde',betweenTamids:'entre los dos tamid',notToday:'No se ofrece hoy',restrictionsH:'Restricciones',notesTitle:'Para saber',legendYachid:'Ofrenda individual, cuando alguien la trae',yachidChip:'Ofrenda individual',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
+ viewAria:'Vista',day:'Día',month:'Mes',today:'Hoy',printNow:'Imprimir',yachidAll:'Todas las ofrendas individuales ↓',yachidShort:'indiv.',yachidTitle:'Ofrendas individuales',yachidSub:'Cuando alguien trae una: a cualquier hora del día, después del tamid de la mañana y antes del tamid de la tarde',betweenTamids:'entre los dos tamid',notToday:'Hoy no',restrictionsH:'Restricciones',notesTitle:'Para saber',legendYachid:'Ofrenda individual, cuando alguien la trae',yachidChip:'Ofrenda individual',addedToday:'Se añade hoy:',nowJlm:'Ahora en Jerusalén: {0}',nowNote:'Para los servicios debajo de esta línea aún no ha llegado la hora más temprana',setDisplay:'Visualización',setTimes:'Horarios del día',hoursHelp:'Una hora proporcional es la duodécima parte del día. El Gaón de Vilna cuenta el día desde la salida hasta la puesta del sol; el Maguén Avraham, desde el alba hasta la salida de las estrellas.',backToday:'Volver a hoy',print:'Versión para imprimir',back:'Volver al calendario',settings:'Ajustes',language:'Idioma',
  datePickAria:'Elegir una fecha civil',optSecular:'Mostrar la fecha civil',optZmanim:'Mostrar los horarios de Jerusalén',hoursLbl:'Horas proporcionales según',alotLbl:'Alba (alot hashajar)',cmpLbl:'Mostrar también otro método',none:'Ninguno',methodSources:'Fuentes de los métodos',
  weekdays:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Shabat'],weekdayFmt:'{0}',
  labels:{shabbat:'Shabat',roshchodesh:'Rosh Jodesh','rosh-hashana':'Rosh Hashaná','yom-kippur':'Yom Kipur',sukkot:'Sucot','chm-sukkot':'Jol Hamoed Sucot','shemini-atzeret':'Shemini Atzeret','erev-pesach':'Víspera de Pésaj',pesach:'Pésaj','chm-pesach':'Jol Hamoed Pésaj','shvii-pesach':'Séptimo día de Pésaj',shavuot:'Shavuot'},
@@ -4352,7 +4453,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  previewDay:'Vista previa de impresión del día (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',previewMonth:'Vista previa de impresión del mes (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',
  langNote:'Los nombres de los servicios, las explicaciones y las fuentes se muestran en hebreo hasta que se añadan traducciones revisadas.'},
 yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המקדש, טאָג נאָך טאָג',
- viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',yachidAll:'אַלע קרבנות יחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'ווען אַ מענטש ברענגט: דעם גאַנצן טאָג, נאָך דעם תמיד של שחר און פֿאַר דעם תמיד של בין הערביים',betweenTamids:'צווישן די צוויי תמידים',notToday:'היינט ברענגט מען ניט',restrictionsH:'באַגרענעצונגען',notesTitle:'צו וויסן',legendYachid:'אַ קרבן יחיד, ווען מען ברענגט אים',yachidChip:'קרבן יחיד',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
+ viewAria:'אָנבליק',day:'טאָג',month:'חודש',today:'היינט',printNow:'דרוקן',yachidAll:'אַלע קרבנות יחיד ↓',yachidShort:'יחיד',yachidTitle:'קרבנות יחיד',yachidSub:'ווען אַ מענטש ברענגט: דעם גאַנצן טאָג, נאָך דעם תמיד של שחר און פֿאַר דעם תמיד של בין הערביים',betweenTamids:'צווישן די צוויי תמידים',notToday:'ניט הײַנט',restrictionsH:'באַגרענעצונגען',notesTitle:'צו וויסן',legendYachid:'אַ קרבן יחיד, ווען מען ברענגט אים',yachidChip:'קרבן יחיד',addedToday:'היינט קומט צו:',nowJlm:'איצט אין ירושלים {0}',nowNote:'פֿאַר די עבודות אונטער דער ליניע איז נאָך ניט געקומען די פֿריִסטע צײַט',setDisplay:'אָנבליק',setTimes:'זמני היום',hoursHelp:'אַ שעה זמנית איז איין צוועלפֿטל פֿונעם טאָג. דער גר״א רעכנט דעם טאָג פֿון הנץ ביז שקיעה, און דער מגן אברהם פֿון עלות השחר ביז צאת הכוכבים.',backToday:'צוריק צו היינט',print:'ווערסיע צום דרוקן',back:'צוריק צום לוח',settings:'איינשטעלונגען',language:'שפּראַך',
  datePickAria:'קלייבט אַ ציווילע דאַטע',optSecular:'ווײַזן די ציווילע דאַטע',optZmanim:'ווײַזן די זמנים אין ירושלים',hoursLbl:'שעות זמניות לויט',alotLbl:'עלות השחר',cmpLbl:'ווײַזן נאָך אַ שיטה צום פֿאַרגלײַכן',none:'קיינס',methodSources:'מקורות פֿון די שיטות',
  weekdays:['זונטיק','מאָנטיק','דינסטיק','מיטוואָך','דאָנערשטיק','פֿרײַטיק','שבת'],weekdayFmt:'{0}',
  labels:{shabbat:'שבת',roshchodesh:'ראש חודש','rosh-hashana':'ראש השנה','yom-kippur':'יום כיפור',sukkot:'סוכות','chm-sukkot':'חול המועד סוכות','shemini-atzeret':'שמיני עצרת','erev-pesach':'ערב פסח',pesach:'פסח','chm-pesach':'חול המועד פסח','shvii-pesach':'שביעי של פסח',shavuot:'שבועות'},
