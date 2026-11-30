@@ -8,7 +8,7 @@ The page (`public/index.html`) renders whatever is in its embedded JSON (`<scrip
 | `id` | stable kebab-case id, e.g. `terumat-hadeshen` |
 | `title` | Hebrew name shown on the card |
 | `phase` | one of `prep`, `shachar`, `musaf`, `erev` (groups on the page; can add more) |
-| `order` | number; sort key within its phase (the page sorts by phase first, then order). Regular `tamid-erev` is 620 and `ketoret-hadlaka` 680 so Yom Kippur and erev Pesach steps slot around them |
+| `order` | number; sort key within its phase (the page sorts by phase first, then order). Regular `tamid-erev` is 620 and `ketoret-erev` 680 and `hadlakat-nerot` 685 so Yom Kippur and erev Pesach steps slot around them |
 | `days` | day types that include it: `all`, `shabbat`, `roshchodesh`, `chag`, or a specific day: `rosh-hashana`, `yom-kippur`, `erev-pesach`, `omer`, `sukkot`, `pesach`, `shavuot`, `shemini-atzeret`, `shvii-pesach`, `chol-hamoed-pesach`, `chol-hamoed-sukkot` (plain `chol-hamoed` is ambiguous, so it was split when merging) |
 | `icon` | `fire`, `wood`, `altar`, `menorah`, `incense`, `lamb`, `flour`, `bread`, `wine`, `moon` |
 | `place`, `who` | where in the Mikdash, who performs it |

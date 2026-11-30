@@ -59,8 +59,9 @@ header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-con
 input[type=date]{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:15px}
 
 /* Day header */
-.dayhead{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin:22px 0 14px}
-.dayhead .nav{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1}
+.dayhead{display:flex;gap:14px;align-items:center;margin:22px 0 14px}
+.dayhead>div{flex:0 1 auto;min-width:0}
+.dayhead .nav{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}
 .hdate{font-family:var(--title);font-weight:700;font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
 .gdate{color:var(--muted);font-size:15px}
 .settings{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
@@ -168,7 +169,7 @@ body:not(.show-z) .z-only{display:none!important}
 .sheet .s-dots svg{width:14px;height:14px}
 .sheet .s-dots i{font-style:normal;font-size:9px;font-weight:700;color:#333}
 .sheet ol.s-list{list-style:none;padding:0;margin:0}
-.sheet .s-list li{display:grid;grid-template-columns:18px 20px 1fr;gap:5px;align-items:start;padding:1px 0;margin:0;border-bottom:1px dotted #ddd;font-size:12.5px;line-height:1.4}
+.sheet .s-list li{display:grid;grid-template-columns:18px 20px 1fr;gap:5px;align-items:start;padding:1px 0;margin:0;border-bottom:1px dotted #ddd;font-size:12px;line-height:1.35}
 .sheet .s-list li.x{background:#f7f0f5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet .s-n{font-size:11px;font-weight:700;color:#777;text-align:center;padding-top:2px}
 .sheet .s-ic{color:#A97E22}.sheet .s-list li.x .s-ic{color:#6A2C5C}
@@ -184,7 +185,7 @@ body:not(.show-z) .z-only{display:none!important}
 .preview-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:18px;font-size:14px}
 
 @media (max-width:560px){
-  .dayhead{grid-template-columns:auto 1fr auto;gap:10px}
+  .dayhead{gap:10px}
 
   .sheet{padding:24px 18px}
 }
@@ -195,8 +196,10 @@ body:not(.show-z) .z-only{display:none!important}
   body{background:#fff}
   .wrap > *:not(#printArea){display:none!important}
   #printArea{display:block!important}
+  .wrap{padding:0!important;margin:0!important;max-width:none!important}
+  html,body{margin:0!important;padding:0!important}
   .preview-bar{display:none!important}
-  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none;zoom:var(--fit,1)}
 }
 .langnote{background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--muted);margin-top:12px}
 [dir="ltr"] .hdate,[dir="ltr"] .brand{letter-spacing:0}
@@ -1380,20 +1383,26 @@ body.home .cal-only{display:none!important}
    }
   },
   {
-   "id": "ketoret-hadlaka",
-   "title": "קטורת והדלקת הנרות",
+   "id": "ketoret-erev",
+   "title": "קטורת של בין הערביים",
    "phase": "erev",
    "order": 680,
    "days": [
     "all"
    ],
-   "icon": "menorah",
-   "place": "ההיכל",
+   "icon": "incense",
+   "place": "ההיכל, מזבח הזהב",
    "who": "הכהנים",
-   "summary": "הקטרת קטורת בין הערביים והעלאת נרות המנורה.",
+   "summary": "הקטרת קטורת הסמים על מזבח הזהב, אחרי העלאת אברי התמיד ולפני נסכיו.",
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה יומא ג, ה",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.3.5?lang=he",
+     "quote": "שֶׁל בֵּין הָעַרְבַּיִם, בֵּין אֵבָרִים לַנְּסָכִים",
+     "verified": true
+    },
     {
      "ref": "שמות ל, ח",
      "url": "https://www.sefaria.org/Exodus.30.8?lang=he",
@@ -1412,7 +1421,51 @@ body.home .cal-only{display:none!important}
      "title": "קטורת",
      "url": "https://wiki.temple.org.il/wt/%D7%A7%D7%98%D7%95%D7%A8%D7%AA",
      "by": "ויקימקדש (מכון המקדש)"
+    }
+   ],
+   "earliest": {
+    "after": "tamid-erev",
+    "display": "אחרי תמיד של בין הערביים",
+    "sources": [
+     {
+      "ref": "פסחים נט, א",
+      "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+      "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת",
+      "verified": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "hadlakat-nerot",
+   "title": "הדלקת הנרות",
+   "phase": "erev",
+   "order": 685,
+   "days": [
+    "all"
+   ],
+   "icon": "menorah",
+   "place": "ההיכל, המנורה",
+   "who": "הכהנים",
+   "summary": "העלאת נרות המנורה, אחרי קטורת של בין הערביים, כדי שידלקו מערב עד בוקר.",
+   "detail": "",
+   "textStatus": "draft",
+   "sources": [
+    {
+     "ref": "פסחים נט, א",
+     "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+     "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת",
+     "verified": true
     },
+    {
+     "ref": "שמות כז, כא",
+     "url": "https://www.sefaria.org/Exodus.27.21?lang=he",
+     "quote": "יַעֲרֹךְ אֹתוֹ אַהֲרֹן וּבָנָיו מֵעֶרֶב עַד בֹּקֶר לִפְנֵי יְהֹוָה",
+     "verified": true
+    }
+   ],
+   "media": [],
+   "learnMore": [
     {
      "title": "הטבת הנרות",
      "url": "https://wiki.temple.org.il/wt/%D7%94%D7%98%D7%91%D7%AA_%D7%94%D7%A0%D7%A8%D7%95%D7%AA",
@@ -1425,13 +1478,13 @@ body.home .cal-only{display:none!important}
     }
    ],
    "earliest": {
-    "after": "tamid-erev",
-    "display": "אחרי תמיד של בין הערביים",
+    "after": "ketoret-erev",
+    "display": "אחרי קטורת של בין הערביים",
     "sources": [
      {
       "ref": "פסחים נט, א",
       "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
-      "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת, וְנֵרוֹת קוֹדְמוֹת לְפֶסַח",
+      "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת",
       "verified": true
      }
     ]
@@ -1755,7 +1808,7 @@ body.home .cal-only{display:none!important}
    ],
    "researched": true,
    "earliest": {
-    "after": "ketoret-hadlaka",
+    "after": "hadlakat-nerot",
     "display": "אחרי התמיד, הקטורת והנרות",
     "sources": [
      {
@@ -3139,7 +3192,8 @@ body.home .cal-only{display:none!important}
     }
    ],
    "replaces": [
-    "ketoret-hadlaka"
+    "ketoret-erev",
+    "hadlakat-nerot"
    ],
    "researched": true,
    "earliest": {
@@ -4662,6 +4716,10 @@ function earliestText(a){
 /* @core:end */
 
 
+/* Chevrons for earlier/later: drawn, not text, so the bidi algorithm can't mirror them.
+   In Hebrew and Yiddish (right to left) later points left; in other languages later points right. */
+const chev = step => { const left = (step>0) === RTL.has(LANG);
+  return `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${left?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`; };
 /* ---------- Viewer options ---------- */
 const opt={secular:false,zmanim:true,method:'gra',alot:'m72',cmp:'',lang:'he'};
 try{Object.assign(opt,JSON.parse(localStorage.getItem('luach-opt')||'{}'))}catch(e){}
@@ -4767,14 +4825,14 @@ function renderDay(){
   const nowLine = `<div class="nowline z-only" role="note"><span>${esc(t('nowJlm',hm(nowMs)))}</span><small>${esc(t('nowNote'))}</small></div>`;
   document.getElementById('dayView').innerHTML = `
     <div class="dayhead">
-      <button class="nav" data-step="-1" aria-label="${esc(t('prevDay'))}">${t('prevArrow')}</button>
+      <button class="nav" data-step="-1" aria-label="${esc(t('prevDay'))}">${chev(-1)}</button>
       <div>
         <p class="hdate">${esc(hebLabel(info.h))}</p>
         <div class="gdate">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}<span class="sec-only"> · ${esc(secular(cur))}</span></div>
         <div class="tags">${info.labels.map(l=>`<span class="tag ${l[0]}">${esc(labelText(l))}</span>`).join('')}</div>
         ${key(cur)!==key(todayD())?`<button class="btn todaychip" data-today="1">${esc(t('backToday'))}</button>`:''}
       </div>
-      <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${t('nextArrow')}</button>
+      <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${chev(1)}</button>
     </div>
     <div class="skywrap"><div class="sky" aria-label="${esc(t('skyAria'))}">
       <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${stripFor(p).length}">${phaseTitle(p)[0]}</button>`).join('')}</div>
@@ -4827,10 +4885,10 @@ function renderMonth(){
     </button>`;}).join('');
   document.getElementById('monthView').innerHTML = `
     <div class="monthhead">
-      <button class="btn mnav" data-mstep="-1" aria-label="${esc(t('prevMonth').replace(/[‹›]/g,'').trim())}"><span aria-hidden="true">${t('prevArrow')}</span><span class="mlbl">${esc(t('prevMonth').replace(/[‹›]/g,'').trim())}</span></button>
+      <button class="btn mnav" data-mstep="-1" aria-label="${esc(t('prevMonth').replace(/[‹›]/g,'').trim())}">${chev(-1)}<span class="mlbl">${esc(t('prevMonth').replace(/[‹›]/g,'').trim())}</span></button>
       <h2>${esc(monthLabel(h0))}</h2>
       ${monthDays(todayD())[0].getTime()!==days[0].getTime()?`<button class="btn todaychip" data-today="1">${esc(t('backToday'))}</button>`:''}
-      <button class="btn mnav" data-mstep="1" aria-label="${esc(t('nextMonth').replace(/[‹›]/g,'').trim())}"><span class="mlbl">${esc(t('nextMonth').replace(/[‹›]/g,'').trim())}</span><span aria-hidden="true">${t('nextArrow')}</span></button>
+      <button class="btn mnav" data-mstep="1" aria-label="${esc(t('nextMonth').replace(/[‹›]/g,'').trim())}"><span class="mlbl">${esc(t('nextMonth').replace(/[‹›]/g,'').trim())}</span>${chev(1)}</button>
     </div>
     <div class="grid-scroll"><div class="mgrid">
       ${t('weekdays').map((w,i)=>`<div class="wd"><span class="wdL">${esc(w)}</span><span class="wdS" aria-hidden="true">${esc(shortWd(i))}</span></div>`).join('')}${cells}
@@ -4855,7 +4913,7 @@ function daySheet(){
       if(a.kind==='yachid') n--;
       return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?`(<span lang="he">${esc(refs)}</span>)`:''}</span></span></li>`}).join('')}</ol>`).join('')}
     ${off.length?`<p class="s-off"><b>${esc(t('notToday'))}:</b> ${off.map(a=>heSpan(a.title,a,'title')).join(' · ')}</p>`:''}
-    ${notes.length?`<p class="s-off"><b>${esc(t('notesTitle'))}:</b> ${notes.map(a=>`${heSpan(a.title,a,'title')}: ${heSpan(a.summary,a,'summary')}`).join(' ')}</p>`:''}
+    ${notes.length?`<p class="s-off"><b>${esc(t('notesTitle'))}:</b> ${notes.map(a=>heSpan(a.summary,a,'summary')).join(' ')}</p>`:''}
     <div class="s-foot">${list.some(a=>a.kind==='yachid')?`◇ ${esc(t('legendYachid'))} · `:''}${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
   </div>`;
 }
@@ -5003,6 +5061,7 @@ function render(){
     pa.hidden=false;
     pa.innerHTML=`<div class="preview-bar"><span>${esc(t(view==='day'?'previewDay':'previewMonth'))}</span><span class="pv-btns"><button class="cta" id="doPrint">${esc(t('printNow'))}</button><button class="btn" id="exitPrint">${esc(t('back'))}</button></span></div>${view==='day'?daySheet():monthSheet()}`;
     document.querySelector('#printBtn .bl').textContent=t('back'); $('printBtn').setAttribute('aria-label',t('back'));
+    requestAnimationFrame(fitSheets);
   } else {
     pa.hidden=true;
     document.querySelector('#printBtn .bl').textContent=t('print'); $('printBtn').setAttribute('aria-label',t('print'));
@@ -5059,6 +5118,23 @@ function stepBy(n){
 $('vDay').onclick=()=>{view='day';render()};
 $('vMonth').onclick=()=>{view='month';render()};
 $('todayBtn').onclick=()=>{cur=todayD();openId=null;render()};
+/* Each print sheet must fit one A4 page (210x297mm, 12mm margins: 186x273mm, i.e. 703x1031px at 96dpi).
+   Long days are scaled down just enough: measure the sheet at print width, then set --fit for the print zoom. */
+function fitSheets(){
+  const pa=$('printArea'), wasHidden=pa.hidden; const W=703, H=1015;
+  if(wasHidden){ pa.hidden=false; pa.style.cssText='position:absolute;left:-99999px;top:0'; }
+  pa.querySelectorAll('.sheet').forEach(sh=>{
+    sh.style.removeProperty('--fit'); let f=1;
+    const keep=sh.getAttribute('style')||'';
+    for(let i=0;i<4;i++){
+      sh.style.cssText=keep+`;width:${W/f}px;max-width:none;padding:0;margin:0;box-shadow:none`;
+      const h=sh.scrollHeight*f; if(h<=H) break; f=Math.max(.5,f*H/h*0.995);
+    }
+    sh.setAttribute('style',keep); if(f<1) sh.style.setProperty('--fit',f.toFixed(3));
+  });
+  if(wasHidden){ pa.style.cssText=''; pa.hidden=true; }
+}
+addEventListener('beforeprint',fitSheets);
 $('printBtn').onclick=()=>{printing=!printing;render()};
 $('datePick').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);cur=utc(y,m-1,d);render()}};
 $('scrim').onclick=closeDetail;
