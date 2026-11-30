@@ -21,12 +21,17 @@ It opens the site on that day. The direct form `https://luachhamikdash.org/#d-20
 | `GET /api/v1` | A list of the endpoints and parameters |
 | `GET /api/v1/today` | The full service for today's date in Jerusalem |
 | `GET /api/v1/day/YYYY-MM-DD` | The full service for one day |
+| `GET /api/v1/hebrew/YEAR/MONTH/DAY` | The same, by Hebrew date, e.g. `/hebrew/5787/kislev/25`. Months: `tishrei`, `cheshvan`, `kislev`, `tevet`, `shevat`, `adar`, `adar-1`, `adar-2`, `nisan`, `iyar`, `sivan`, `tamuz`, `av`, `elul`. In a leap year, `adar` means Adar II |
 | `GET /api/v1/month/YYYY-MM` | A summary of every day in a civil month |
 | `GET /api/v1/range?from=YYYY-MM-DD&to=YYYY-MM-DD` | A summary for up to 62 days. Add `&full=1` for the full service of each day |
 | `GET /api/v1/activities` | Every activity in the calendar, with its sources |
 | `GET /api/v1/activities/{id}` | One activity |
 
-Dates are civil dates. The service listed is the service of that day, which is the day part of the Hebrew date shown. Steps marked `nightBefore` start in the night before that day.
+### Civil dates and the Hebrew day
+
+A civil date stands for the Hebrew date whose daytime falls on it. For example, 2026-12-05 is 25 Kislev 5787. That Hebrew day begins at nightfall on the evening of 2026-12-04 and ends at nightfall on 2026-12-05. The response gives these times in `hebrewDay` (`begins`, `sunset`, `ends`).
+
+The response lists the service of that Hebrew day, including what is done in the night at its start. Those steps are marked `nightBefore`, for example the reaping of the omer or the Yom Kippur lottery from midnight. Anything done after nightfall on the civil date belongs to the next Hebrew day, so it is in the response for the next civil date.
 
 ### Parameters
 

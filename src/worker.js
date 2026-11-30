@@ -25,6 +25,23 @@ function parseDate(s) {
 }
 const todayJerusalem = () => parseDate(jDate.format(new Date()));
 
+// Hebrew date to civil date: /api/v1/hebrew/5787/kislev/25. Month names as on hebcal-style slugs.
+const HMONTH = { tishrei: 'Tishri', tishri: 'Tishri', cheshvan: 'Heshvan', heshvan: 'Heshvan', marcheshvan: 'Heshvan', kislev: 'Kislev', tevet: 'Tevet', shevat: 'Shevat',
+  adar: 'Adar', 'adar-1': 'Adar I', 'adar-i': 'Adar I', 'adar-2': 'Adar II', 'adar-ii': 'Adar II', nisan: 'Nisan', iyar: 'Iyar', sivan: 'Sivan', tamuz: 'Tamuz', tammuz: 'Tamuz', av: 'Av', elul: 'Elul' };
+function fromHebrew(hy, slug, hd) {
+  const want = HMONTH[slug]; if (!want || hd < 1 || hd > 30) return null;
+  // Tishrei of year hy falls in September or October of civil year hy - 3761.
+  let d = utc(hy - 3761, 8, 1);
+  for (let i = 0; i < 400; i++, d = utc(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1)) {
+    const h = C.heb(d);
+    if (h.year === hy && h.monthEn === want && h.day === hd) return d;
+    // A plain Adar request in a leap year means Adar II (the month of Purim).
+    if (want === 'Adar' && h.year === hy && h.monthEn === 'Adar II' && h.day === hd) return d;
+    if (h.year > hy) break;
+  }
+  return null;
+}
+
 function options(url) {
   const q = url.searchParams;
   const lang = LANGS.includes(q.get('lang')) ? q.get('lang') : 'he';
@@ -84,6 +101,8 @@ function day(d, o, full) {
   };
   if (!full) { out.services = list.map(a => ({ id: a.id, title: C.c(a, 'title'), kind: a.kind || 'fixed', special: C.isExtra(a), time: time(C.earliest(a, Z))?.jerusalem ?? null })); return out; }
   out.method = { hours: o.method, alot: o.alot };
+  // The Hebrew day of this date begins at nightfall on the evening before and ends at nightfall this evening.
+  out.hebrewDay = { begins: time(Z['night-start']), sunset: time(Z.shkia), ends: time(Z.tzeit) };
   out.zmanim = Object.fromEntries([...C.ZKEYS, 'chatzot-layla', 'night-start'].map(k => [k, time(Z[k])]));
   out.phases = C.D.phases.filter(p => list.some(a => a.phase === p.id)).map(p => ({ id: p.id, title: C.c(p, 'title'), sub: C.c(p, 'sub') }));
   out.services = list.map((a, i) => ({
@@ -139,6 +158,7 @@ function index() {
     endpoints: {
       today: `${b}/today`,
       day: `${b}/day/YYYY-MM-DD`,
+      hebrew: `${b}/hebrew/YEAR/MONTH/DAY`,
       month: `${b}/month/YYYY-MM`,
       range: `${b}/range?from=YYYY-MM-DD&to=YYYY-MM-DD`,
       activities: `${b}/activities`,
@@ -171,6 +191,11 @@ function api(path, url) {
     const full = url.searchParams.get('full') === '1';
     const days = []; for (let i = 0; i < n; i++) days.push(day(utc(from.getUTCFullYear(), from.getUTCMonth(), from.getUTCDate() + i), o, full));
     return json({ from: iso(from), to: iso(to), days }, 200, 86400);
+  }
+  if ((m = /^\/hebrew\/(\d{4})\/([a-z0-9-]+)\/(\d{1,2})$/.exec(path))) {
+    const d = fromHebrew(+m[1], m[2].toLowerCase(), +m[3]);
+    if (!d) return err(400, 'No such Hebrew date. Use /hebrew/YEAR/MONTH/DAY, for example /hebrew/5787/kislev/25');
+    return json(day(d, o, true), 200, 86400);
   }
   if (path === '/activities') { C.setLang(o.lang); return json({ phases: C.D.phases.map(p => ({ id: p.id, title: C.c(p, 'title'), sub: C.c(p, 'sub') })), activities: C.ACT.map(a => activity(a, o.lang)) }, 200, 86400); }
   if ((m = /^\/activities\/([a-z0-9-]+)$/.exec(path))) {
