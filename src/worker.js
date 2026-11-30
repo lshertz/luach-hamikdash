@@ -81,6 +81,13 @@ function ruleOut(r, a, Z, lang) {
   };
 }
 
+// activity.latest: {zman, nextDay?, sources}; nextDay means the zman of the following morning (e.g. until dawn).
+function latestOut(a, d, o) {
+  const r = a.latest; if (!r) return null;
+  const Zl = C.zmanim(r.nextDay ? utc(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1) : d, o.method, o.alot);
+  return { ...time(Zl[r.zman]), zman: r.zman, nextDay: !!r.nextDay, sources: (r.sources || []).map(src) };
+}
+
 // One day: Hebrew date, day types, Jerusalem times and the service in order.
 function day(d, o, full) {
   C.setLang(o.lang);
@@ -122,6 +129,7 @@ function day(d, o, full) {
     url: pageUrl(d, a.id),
     earliest: ruleOut(C.rule(a), a, Z, o.lang),
     usual: time(C.usual(a, Z)),
+    latest: latestOut(a, d, o),
     sources: a.sources.map(src),
     learnMore: a.learnMore || [],
     media: a.media || [],
