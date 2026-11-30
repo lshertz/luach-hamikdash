@@ -26,9 +26,13 @@ Only traditional sources are used. Classical texts (Mishnah, Gemara, Rambam and 
 
 Each activity has: `id`, `title`, `phase`, `order`, `days`, `icon`, `place`, `who`, `summary`, `detail`, `textStatus`, `sources[]`, `learnMore[]`, `earliest`, `earliestOn`, `replaces`, `media[]`, and `i18n`. The full description is in [docs/data-format.md](docs/data-format.md).
 
-## Deployment (Cloudflare Workers, static assets)
+## API
 
-The site is static: `public/index.html` is the whole site, and `wrangler.jsonc` tells Cloudflare to serve the `public` folder. Nothing needs to be built.
+Other calendars can link to a day (`https://luachhamikdash.org/day/2026-12-01`) or fetch its service as JSON (`https://luachhamikdash.org/api/v1/day/2026-12-01`). See [docs/api.md](docs/api.md).
+
+## Deployment (Cloudflare Workers)
+
+`public/index.html` is the whole site, and `wrangler.jsonc` tells Cloudflare to serve the `public` folder. A small Worker (`src/worker.js`) answers the API and `/day/` links. Before each deploy, Wrangler runs `node scripts/build-core.mjs`, which copies the page's data and day logic for the API. In the page, keep the code between `@core:begin` and `@core:end` free of DOM code.
 
 - In Cloudflare, go to Workers & Pages → Create → **Import a repository**, then pick this repository.
 - Leave the build command empty. The deploy command is `npx wrangler deploy`.

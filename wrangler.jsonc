@@ -1,8 +1,14 @@
 {
   "name": "luach-hamikdash",
   "compatibility_date": "2026-11-29",
+  "main": "src/worker.js",
+  "build": {
+    "command": "node scripts/build-core.mjs",
+    "watch_dir": ["public", "scripts"]
+  },
   "previews": {},
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   }
 }
