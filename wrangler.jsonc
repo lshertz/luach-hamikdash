@@ -6,6 +6,7 @@
     "command": "node scripts/build-core.mjs",
     "watch_dir": ["public", "scripts"]
   },
+  "previews": {},
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
