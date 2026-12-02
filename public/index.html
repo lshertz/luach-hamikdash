@@ -5618,8 +5618,28 @@ function readHash(){
 function baseHash(){ return view==='home' ? '#home' : `#${view==='day'?'d':'m'}-${key(cur)}`; }
 function writeHash(){
   const h = baseHash() + (openId && view==='day' ? '/'+openId : '');
-  if(location.hash===h) return;
-  if(booted) history.pushState(null,'',h); else history.replaceState(null,'',h);
+  // Each history entry remembers the day it was written on (seen), so a tab reopened on a later day can move to today.
+  const st = {seen: key(todayD())};
+  rememberSeen(h, st.seen);
+  if(location.hash===h){ if(!(history.state&&history.state.seen===st.seen)) history.replaceState(st,'',h); return; }
+  if(booted) history.pushState(st,'',h); else history.replaceState(st,'',h);
+}
+function rememberSeen(h, seen){ try{ localStorage.setItem('luach-seen', JSON.stringify({h, seen})); }catch(e){} }
+/* A day or month the visitor was looking at on an earlier day is stale: show today (or this month) instead.
+   A link to a specific date opened fresh carries no record, so it is still honored. */
+function staleView(){
+  if(view==='home') return false;
+  const today = key(todayD()), st = history.state;
+  if(st && st.seen) return st.seen !== today;
+  try{ const last = JSON.parse(localStorage.getItem('luach-seen')||'null'); if(last && last.h===baseHash()) return last.seen !== today; }catch(e){}
+  return false;
+}
+function goTodayIfStale(){
+  if(!staleView()) return false;
+  const n = todayD(); cur = n; openId = null;
+  if(!$('drawer').hidden) hideDrawer();
+  const h = baseHash(); history.replaceState({seen:key(n)},'',h); rememberSeen(h, key(n));
+  return true;
 }
 
 /* ---------- Day view ---------- */
@@ -5772,7 +5792,7 @@ function hideDrawer(){document.getElementById('drawer').hidden=true;document.get
 function closeDetail(){
   if(document.getElementById('drawer').hidden) return;
   hideDrawer(); openId=null;
-  if(/\/[\w-]+$/.test(location.hash)){ if(pushedDetail){ pushedDetail=false; history.back(); } else history.replaceState(null,'',baseHash()); }
+  if(/\/[\w-]+$/.test(location.hash)){ if(pushedDetail){ pushedDetail=false; history.back(); } else history.replaceState({seen:key(todayD())},'',baseHash()); }
 }
 
 /* ---------- Website text (home page) ---------- */
@@ -5981,7 +6001,12 @@ onOpt('optMethod',el=>opt.method=el.value);
 onOpt('optAlot',el=>opt.alot=el.value);
 onOpt('optCmp',el=>opt.cmp=el.value);
 onOpt('optPaper',el=>opt.paper=el.value);
-applyOpt(); readHash(); render(); booted=true;
+applyOpt(); readHash(); goTodayIfStale(); render(); booted=true;
+/* Coming back to a tab left open (switching apps, reopening Safari, back-forward cache) on a new day shows today. */
+const refreshIfStale = () => { if(document.visibilityState==='visible' && !printing && goTodayIfStale()){ window.scrollTo({top:0}); render(); } };
+document.addEventListener('visibilitychange', refreshIfStale);
+window.addEventListener('pageshow', e => { if(e.persisted) refreshIfStale(); });
+window.addEventListener('focus', refreshIfStale);
 })();
 </script>
 
