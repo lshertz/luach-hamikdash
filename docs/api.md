@@ -73,7 +73,8 @@ To show a summary next to the button (for example the number of steps, or the da
 | `GET /api/v1/range?from=YYYY-MM-DD&to=YYYY-MM-DD` | A summary for up to 62 days. Add `&full=1` for the full service of each day |
 | `GET /api/v1/activities` | Every activity in the calendar, with its sources |
 | `GET /api/v1/activities/{id}` | One activity |
-| `GET /api/v1/dedications?date=YYYY-MM-DD` | The dedications shown on that day: `{date, dedications: [{kind, name, nameLatin, byLine, start, end}]}`. `kind` is `memory` or `honor`. When there is none and the invitation is on, it also has `invite: {url}`. Cached for one minute |
+| `GET /api/v1/dedications?date=YYYY-MM-DD` | The dedications shown on that day: `{date, dedications: [{kind, name, nameLatin, byLine, start, end}]}`. `kind` is `memory` or `honor`. When there is none and the invitation is on, it also has `invite: {form: true, email}`. Cached for one minute |
+| `POST /api/v1/dedication-requests` | Used by the site's "Dedicate a day" form (only while the invitation is on). JSON body: `kind`, `name`, `start`, `end`, `byLine`, `requester`, `email`, `phone`, `message`, `lang`. Answers `{ok: true}`, or `{error}` with `required`, `dates`, `tooMany` (3 per hour from one sender, 100 a day in all) or `closed`. Requests are stored for the admin panel only |
 
 ### Secular dates and the Hebrew day
 

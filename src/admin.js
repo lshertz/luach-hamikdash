@@ -63,7 +63,7 @@ async function getSetting(env, key, fallback) {
   const r = await env.DB.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first();
   return r ? JSON.parse(r.value) : fallback;
 }
-const INVITE_DEFAULT = { on: false, url: '' };
+const INVITE_DEFAULT = { on: false };
 
 // Public: GET /api/v1/dedications?date=YYYY-MM-DD. Never returns private notes.
 export async function publicDedications(url, env) {
@@ -75,7 +75,7 @@ export async function publicDedications(url, env) {
     const { results } = await env.DB.prepare('SELECT * FROM dedications WHERE active = 1 AND start_date <= ?1 AND end_date >= ?1 ORDER BY start_date, id').bind(date).all();
     const body = { date, dedications: results.map(pub) };
     const invite = await getSetting(env, 'invite', INVITE_DEFAULT);
-    if (!results.length && invite.on && invite.url) body.invite = { url: invite.url };
+    if (!results.length && invite.on) body.invite = { form: true, email: env.DEDICATIONS_EMAIL || '' };
     return new Response(JSON.stringify(body), { headers });
   } catch (e) {
     return new Response(JSON.stringify({ date, dedications: [] }), { headers });
@@ -122,16 +122,113 @@ async function dedicationsApi(request, env, rest) {
 
 async function settingsApi(request, env) {
   if (!env.DB) return fail(503, 'The dedications database is not connected yet (D1 binding "DB").');
-  if (request.method === 'GET') return out({ invite: await getSetting(env, 'invite', INVITE_DEFAULT) });
+  const info = () => ({ email: env.DEDICATIONS_EMAIL || '', notify: !!(env.EMAIL && env.NOTIFY_TO) });
+  if (request.method === 'GET') {
+    const invite = await getSetting(env, 'invite', INVITE_DEFAULT);
+    return out({ invite: { on: !!invite.on }, ...info() });
+  }
   if (request.method === 'PUT') {
     const b = await request.json();
-    const url = String(b.invite?.url || '').trim();
-    if (url && !/^(https:\/\/|mailto:)/i.test(url)) return fail(400, 'The link must start with https:// or mailto:');
-    const on = !!b.invite?.on;
-    if (on && !/^(https:\/\/[^\s\/]+\.[^\s]+|mailto:[^\s@]+@[^\s@]+\.[^\s]+)$/i.test(url)) return fail(400, 'To show the invitation, add a link for its button: an email such as mailto:you@example.org, or a web page starting with https://');
-    const invite = { on, url };
+    const invite = { on: !!b.invite?.on };
     await env.DB.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind('invite', JSON.stringify(invite)).run();
-    return out({ invite });
+    return out({ invite, ...info() });
+  }
+  return fail(405, 'Method not allowed.');
+}
+
+/* ---------- Dedication requests from visitors ---------- */
+
+const EMAIL_RE = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]+$/;
+const oneLine = (v, max) => (typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim() : '').slice(0, max);
+const isoDay = d => d.toISOString().slice(0, 10);
+
+async function ipHash(request, env) {
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+  const data = new TextEncoder().encode(ip + '|' + (env.ACCESS_AUD || 'luach'));
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Public: POST /api/v1/dedication-requests, from the form on the site. Saved for the admin panel, and emailed to NOTIFY_TO if set.
+export async function dedicationRequest(request, env, ctx) {
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', ...noStore };
+  const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
+  if (request.method !== 'POST') return reply({ error: 'method' }, 405);
+  if (!env.DB) return reply({ error: 'closed' }, 503);
+  if (+(request.headers.get('Content-Length') || 0) > 20000) return reply({ error: 'invalid' }, 413);
+  let b;
+  try { b = await request.json(); } catch (e) { return reply({ error: 'invalid' }, 400); }
+  const invite = await getSetting(env, 'invite', INVITE_DEFAULT);
+  if (!invite.on) return reply({ error: 'closed' }, 403);
+  // Automated senders fill the hidden field or send within a second or two of the form opening; accept quietly and keep nothing.
+  if (b.website || !(+b.elapsed >= 2500)) return reply({ ok: true });
+  const r = {
+    start: oneLine(b.start, 10), end: oneLine(b.end, 10) || oneLine(b.start, 10),
+    kind: b.kind === 'honor' ? 'honor' : 'memory',
+    name: oneLine(b.name, 200), byLine: oneLine(b.byLine, 200),
+    requester: oneLine(b.requester, 120), email: oneLine(b.email, 200).toLowerCase(), phone: oneLine(b.phone, 40),
+    message: (typeof b.message === 'string' ? b.message.replace(/\r/g, '').trim() : '').slice(0, 2000),
+    lang: ['he', 'en', 'fr', 'es', 'yi'].includes(b.lang) ? b.lang : 'he',
+  };
+  if (!r.name || !r.requester || !EMAIL_RE.test(r.email) || !DATE.test(r.start) || !DATE.test(r.end)) return reply({ error: 'required' }, 400);
+  if (r.end < r.start) return reply({ error: 'dates' }, 400);
+  const yesterday = isoDay(new Date(Date.now() - 864e5)), limit = isoDay(new Date(Date.now() + 3 * 366 * 864e5));
+  if (r.start < yesterday || r.end > limit || (Date.parse(r.end) - Date.parse(r.start)) / 864e5 > 366) return reply({ error: 'dates' }, 400);
+  const ip = await ipHash(request, env);
+  const recent = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM dedication_requests WHERE ip_hash = ?1 AND created_at > datetime('now', '-1 hour')) AS mine, (SELECT COUNT(*) FROM dedication_requests WHERE created_at > datetime('now', '-1 day')) AS everyone").bind(ip).first();
+  if (recent.mine >= 3 || recent.everyone >= 100) return reply({ error: 'tooMany' }, 429);
+  const row = await env.DB.prepare('INSERT INTO dedication_requests (start_date, end_date, kind, name, by_line, requester_name, email, phone, message, lang, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id, created_at')
+    .bind(r.start, r.end, r.kind, r.name, r.byLine || null, r.requester, r.email, r.phone || null, r.message || null, r.lang, ip).first();
+  const mail = notifyRequest(env, { ...r, id: row.id }, new URL(request.url).origin).catch(e => console.log('notify failed', e && (e.code || e.message)));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(mail); else await mail;
+  return reply({ ok: true });
+}
+
+async function notifyRequest(env, r, origin) {
+  if (!env.EMAIL || !env.NOTIFY_TO || !env.DEDICATIONS_EMAIL) return;
+  const dates = r.start === r.end ? r.start : `${r.start} to ${r.end}`;
+  const lines = [
+    'A new dedication request arrived from the site.',
+    '',
+    `${r.kind === 'honor' ? 'In honor of' : 'In memory of'}: ${r.name}`,
+    `Dates: ${dates}`,
+    r.byLine ? `Dedicated by: ${r.byLine}` : null,
+    '',
+    `From: ${r.requester} <${r.email}>`,
+    r.phone ? `Phone: ${r.phone}` : null,
+    `Site language: ${r.lang}`,
+    ...(r.message ? ['', 'Message:', r.message] : []),
+    '',
+    `Reply to this email to answer ${r.requester} directly.`,
+    `All requests: ${origin}/admin (Requests tab)`,
+  ];
+  const text = lines.filter(x => typeof x === 'string').join('\n');
+  await env.EMAIL.send({
+    to: env.NOTIFY_TO,
+    from: { email: env.DEDICATIONS_EMAIL, name: 'Luach HaMikdash' },
+    replyTo: { email: r.email, name: r.requester },
+    subject: `Dedication request: ${r.name} (${dates})`,
+    text,
+  });
+}
+
+const reqOut = r => ({ id: r.id, start: r.start_date, end: r.end_date, kind: r.kind, name: r.name, byLine: r.by_line || '', requester: r.requester_name, email: r.email, phone: r.phone || '', message: r.message || '', lang: r.lang || '', status: r.status, created: r.created_at });
+
+async function requestsApi(request, env, rest) {
+  if (!env.DB) return fail(503, 'The dedications database is not connected yet (D1 binding "DB").');
+  const m = /^\/(\d+)$/.exec(rest);
+  if (rest === '' && request.method === 'GET') {
+    const { results } = await env.DB.prepare('SELECT * FROM dedication_requests ORDER BY id DESC LIMIT 500').all();
+    return out({ requests: results.map(reqOut) });
+  }
+  if (m && request.method === 'PUT') {
+    const b = await request.json();
+    if (!['new', 'done', 'declined'].includes(b.status)) return fail(400, 'Unknown status.');
+    const r = await env.DB.prepare('UPDATE dedication_requests SET status = ? WHERE id = ? RETURNING *').bind(b.status, +m[1]).first();
+    return r ? out({ request: reqOut(r) }) : fail(404, 'No such request.');
+  }
+  if (m && request.method === 'DELETE') {
+    await env.DB.prepare('DELETE FROM dedication_requests WHERE id = ?').bind(+m[1]).run();
+    return out({ deleted: +m[1] });
   }
   return fail(405, 'Method not allowed.');
 }
@@ -265,6 +362,7 @@ export async function admin(request, env) {
     if (p === '/me') return out({ email, db: !!env.DB, github: !!env.GITHUB_TOKEN });
     if (p === '/dedications' || p.startsWith('/dedications/')) return await dedicationsApi(request, env, p.slice('/dedications'.length));
     if (p === '/settings') return await settingsApi(request, env);
+    if (p === '/requests' || p.startsWith('/requests/')) return await requestsApi(request, env, p.slice('/requests'.length));
     if (p === '/content' || p.startsWith('/content/')) return await contentApi(request, env, p.slice('/content'.length));
     return fail(404, 'Not found.');
   } catch (e) {

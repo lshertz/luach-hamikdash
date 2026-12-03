@@ -91,6 +91,36 @@ input[type=date]{border:1px solid var(--line);background:var(--surface);color:va
 .plaque.invite span{font-size:14px;color:var(--muted)}
 .plaque.invite a{flex:none;font-family:var(--title);font-weight:700;font-size:14px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;text-decoration:none}
 .plaque.invite a:hover{background:var(--gold-soft)}
+.plaque.invite button{flex:none;font-family:var(--title);font-weight:700;font-size:14px;color:var(--gold);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:4px 14px;cursor:pointer}
+.plaque.invite button:hover{background:var(--gold-soft)}
+.dlg{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:16px;pointer-events:none}
+.dlg[hidden]{display:none}
+.dlg-box{pointer-events:auto;position:relative;width:min(560px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--surface);color:var(--ink);border:1px solid var(--gold);border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.3);padding:22px 22px 18px}
+.dlg-box .close{position:sticky;top:0;float:inline-end;margin-block-start:-8px;margin-inline-end:-8px;z-index:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer}
+.dlg-box h2{font-family:var(--title);font-size:26px;margin:0 0 6px;color:var(--ink)}
+.dlg-box h3{font-family:var(--title);font-size:15px;margin:16px 0 6px;color:var(--muted)}
+.df-intro{margin:0 0 12px;color:var(--muted);font-size:15px;line-height:1.5}
+.df-kind{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.df-kind legend{font-weight:600;font-size:14px;margin-bottom:4px;padding:0}
+.df-kind label{display:flex;align-items:center;gap:6px;font-size:16px}
+.df-kind input{accent-color:var(--gold);width:18px;height:18px}
+.df-f{display:flex;flex-direction:column;gap:3px;margin:0 0 10px;font-size:14px;font-weight:600;min-width:0}
+.df-f input,.df-f textarea{font:inherit;font-size:16px;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.df-f input:focus,.df-f textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.df-f small{font-weight:400;color:var(--muted);font-size:13px}
+.df-f [aria-invalid="true"]{border-color:#c0392b}
+.df-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.df-hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.df-actions{display:flex;justify-content:flex-end;margin-top:6px}
+.df-actions .btn{font-size:16px;padding:9px 20px;border-radius:999px;background:var(--gold);color:#fff;border:1px solid var(--gold);font-weight:700;cursor:pointer}
+.df-actions .btn[disabled]{opacity:.6;cursor:default}
+.df-note{margin:8px 0 0;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--gold-soft);color:var(--ink)}
+.df-note.err{background:color-mix(in srgb,#c0392b 14%,var(--surface))}
+.df-alt{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.df-alt a{color:var(--gold)}
+.df-done{font-size:17px;line-height:1.6;margin:8px 0 14px}
+@media (max-width:520px){.df-row{grid-template-columns:1fr}.dlg{padding:8px}.dlg-box{padding:18px 16px 14px;max-height:calc(100dvh - 16px)}}
+@media print{.dlg{display:none!important}}
 .sheet .s-ded{text-align:center;font-size:14px;border:1px solid #A97E22;border-radius:6px;padding:5px 10px;margin:0 0 12px;color:#333}
 .sheet .s-ded b{font-family:var(--display)}
 .hdate{font-family:var(--title);font-weight:700;font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
@@ -416,6 +446,7 @@ body.home .cal-only{display:none!important}
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"></aside>
+<div class="dlg" id="dedForm" hidden></div>
 
 <!--
   DATA FORMAT (v1): see calendar/data-format.md. Content fields are Hebrew; optional per-language overrides
@@ -7182,7 +7213,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  mgaDesc:'שעות זמניות מעלות השחר עד צאת הכוכבים; צאת הכוכבים במרחק שווה מהשקיעה.',
  alotDesc:'עלות השחר: ארבעה מילין לפני הנץ. 72 דקות: מיל של 18 דקות. 90 או 96 דקות: מיל של 22.5 או 24 דקות. 16.1°: המקבילה האסטרונומית של 72 דקות בירושלים בתקופת השוויון (חישוב מודרני).',nightBefore:' בלילה שלפני',notBefore:'לא לפני {0}',from:'מ־{0}',usual:'בפועל {0}',
  specialChip:'מיוחד ליום זה',wikiChip:'ויקימקדש',wikiBy:'ויקימקדש (מכון המקדש)',videosChip:'▶ {0} סרטונים',
- plCap:'יום זה מוקדש',plMemory:'לעילוי נשמת',plHonor:'לכבוד',plInvite:'הקדישו יום זה לעילוי נשמת או לכבוד אדם יקר',plInviteBtn:'להקדשה',plAria:'הקדשת היום',
+ plCap:'יום זה מוקדש',plMemory:'לעילוי נשמת',plHonor:'לכבוד',plInvite:'הקדישו יום זה לעילוי נשמת או לכבוד אדם יקר',plInviteBtn:'להקדשה',plAria:'הקדשת היום',dfTitle:'הקדשת יום',dfIntro:'הקדישו יום בלוח לעילוי נשמת או לכבוד אדם יקר. ההקדשה מוצגת ליד התאריך, באתר ובדפים המודפסים. נחזור אליכם בדוא״ל.',dfKind:'סוג ההקדשה',dfName:'שם האדם',dfNameHint:'כפי שיופיע, לדוגמה: פלוני בן פלוני',dfFrom:'מתאריך',dfTo:'עד תאריך',dfBy:'הוקדש על ידי (לא חובה)',dfByHint:'יופיע מתחת לשם, לדוגמה: משפחת כהן',dfYou:'הפרטים שלך',dfYourName:'שמך',dfEmail:'דוא״ל',dfPhone:'טלפון (לא חובה)',dfMsg:'הודעה (לא חובה)',dfSend:'שליחת הבקשה',dfSending:'הבקשה נשלחת…',dfThanks:'תודה רבה! הבקשה התקבלה, ונחזור אליכם בדוא״ל.',dfErr:'אירעה שגיאה. נסו שוב, או כתבו אל {0}.',dfOr:'אפשר גם לכתוב אל {0}',dfReq:'נא למלא את השדות המסומנים בכוכבית, עם כתובת דוא״ל תקינה.',dfDateErr:'תאריך הסיום מוקדם מתאריך ההתחלה.',dfTooMany:'נשלחו כמה בקשות בזמן קצר. נסו שוב מאוחר יותר, או כתבו אל {0}.',
  prevDay:'היום הקודם',nextDay:'היום הבא',prevArrow:'›',nextArrow:'‹',skyAria:'סדר היום במבט אחד',
  legendCount:'{0} עבודות היום, לפי הסדר',legendSpecial:'עבודה מיוחדת ליום זה',legendVerified:'מקור אומת',
  monthExtras:'+{0} עבודות מיוחדות',prevMonth:'› החודש הקודם',nextMonth:'החודש הבא ‹',
@@ -7208,7 +7239,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  mgaDesc:'Seasonal hours from dawn to nightfall; nightfall is the same interval after sunset as dawn is before sunrise.',
  alotDesc:'Dawn: four mil before sunrise. 72 minutes: a mil of 18 minutes. 90 or 96 minutes: a mil of 22.5 or 24 minutes. 16.1°: the astronomical equivalent of 72 minutes in Jerusalem at the equinox (a modern calculation).',nightBefore:' (the night before)',notBefore:'not before {0}',from:'from {0}',usual:'in practice {0}',
  specialChip:'Special today',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (The Temple Institute)',videosChip:'▶ {0} videos',
- plCap:'This day is dedicated',plMemory:'In memory of',plHonor:'In honor of',plInvite:'Dedicate this day in memory or in honor of a loved one',plInviteBtn:'Dedicate',plAria:'Dedication of the day',
+ plCap:'This day is dedicated',plMemory:'In memory of',plHonor:'In honor of',plInvite:'Dedicate this day in memory or in honor of a loved one',plInviteBtn:'Dedicate',plAria:'Dedication of the day',dfTitle:'Dedicate a day',dfIntro:'Dedicate a day of the calendar in memory or in honor of a loved one. The dedication appears beside the date, on the site and on printed pages. We will reply by email.',dfKind:'Type of dedication',dfName:'Name of the person',dfNameHint:'As it should appear, for example: Ploni ben Avraham',dfFrom:'From',dfTo:'To',dfBy:'Dedicated by (optional)',dfByHint:'Shown under the name, for example: the Cohen family',dfYou:'Your details',dfYourName:'Your name',dfEmail:'Email',dfPhone:'Phone (optional)',dfMsg:'Message (optional)',dfSend:'Send request',dfSending:'Sending…',dfThanks:'Thank you! Your request has been received. We will reply by email.',dfErr:'Something went wrong. Please try again, or write to {0}.',dfOr:'You can also write to {0}',dfReq:'Please fill in the fields marked with an asterisk, with a valid email address.',dfDateErr:'The end date is before the start date.',dfTooMany:'Several requests were sent in a short time. Please try again later, or write to {0}.',
  prevDay:'Previous day',nextDay:'Next day',prevArrow:'‹',nextArrow:'›',skyAria:'The day at a glance',
  legendCount:'{0} services today, in order',legendSpecial:'Special to this day',legendVerified:'Source verified',
  monthExtras:'+{0} special services',prevMonth:'‹ Previous month',nextMonth:'Next month ›',
@@ -7234,7 +7265,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  mgaDesc:'Heures saisonnières de l’aube à la tombée de la nuit ; la nuit suit le coucher du même intervalle que l’aube précède le lever.',
  alotDesc:'Aube : quatre mil avant le lever. 72 minutes : un mil de 18 minutes. 90 ou 96 minutes : un mil de 22,5 ou 24 minutes. 16,1° : équivalent astronomique de 72 minutes à Jérusalem à l’équinoxe (calcul moderne).',nightBefore:' (la nuit précédente)',notBefore:'pas avant {0}',from:'dès {0}',usual:'en pratique {0}',
  specialChip:'Propre à ce jour',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (Institut du Temple)',videosChip:'▶ {0} vidéos',
- plCap:'Cette journée est dédiée',plMemory:'À la mémoire de',plHonor:'En l’honneur de',plInvite:'Dédiez cette journée à la mémoire ou en l’honneur d’un être cher',plInviteBtn:'Dédier',plAria:'Dédicace du jour',
+ plCap:'Cette journée est dédiée',plMemory:'À la mémoire de',plHonor:'En l’honneur de',plInvite:'Dédiez cette journée à la mémoire ou en l’honneur d’un être cher',plInviteBtn:'Dédier',plAria:'Dédicace du jour',dfTitle:'Dédier une journée',dfIntro:'Dédiez une journée du calendrier à la mémoire ou en l’honneur d’un être cher. La dédicace apparaît à côté de la date, sur le site et sur les pages imprimées. Nous vous répondrons par e-mail.',dfKind:'Type de dédicace',dfName:'Nom de la personne',dfNameHint:'Tel qu’il doit apparaître, par exemple : Ploni ben Avraham',dfFrom:'Du',dfTo:'Au',dfBy:'Dédié par (facultatif)',dfByHint:'Affiché sous le nom, par exemple : la famille Cohen',dfYou:'Vos coordonnées',dfYourName:'Votre nom',dfEmail:'E-mail',dfPhone:'Téléphone (facultatif)',dfMsg:'Message (facultatif)',dfSend:'Envoyer la demande',dfSending:'Envoi…',dfThanks:'Merci ! Votre demande a bien été reçue. Nous vous répondrons par e-mail.',dfErr:'Une erreur s’est produite. Veuillez réessayer, ou écrire à {0}.',dfOr:'Vous pouvez aussi écrire à {0}',dfReq:'Veuillez remplir les champs marqués d’un astérisque, avec une adresse e-mail valide.',dfDateErr:'La date de fin est antérieure à la date de début.',dfTooMany:'Plusieurs demandes ont été envoyées en peu de temps. Veuillez réessayer plus tard, ou écrire à {0}.',
  prevDay:'Jour précédent',nextDay:'Jour suivant',prevArrow:'‹',nextArrow:'›',skyAria:'La journée d’un coup d’œil',
  legendCount:'{0} services aujourd’hui, dans l’ordre',legendSpecial:'Propre à ce jour',legendVerified:'Source vérifiée',
  monthExtras:'+{0} services particuliers',prevMonth:'‹ Mois précédent',nextMonth:'Mois suivant ›',
@@ -7260,7 +7291,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  mgaDesc:'Horas proporcionales desde el alba hasta el anochecer; el anochecer sigue a la puesta del sol con el mismo intervalo con que el alba precede a la salida.',
  alotDesc:'Alba: cuatro mil antes de la salida del sol. 72 minutos: un mil de 18 minutos. 90 o 96 minutos: un mil de 22,5 o 24 minutos. 16,1°: equivalente astronómico de 72 minutos en Jerusalén en el equinoccio (cálculo moderno).',nightBefore:' (la noche anterior)',notBefore:'no antes de {0}',from:'desde {0}',usual:'en la práctica {0}',
  specialChip:'Propio de este día',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (Instituto del Templo)',videosChip:'▶ {0} videos',
- plCap:'Este día está dedicado',plMemory:'En memoria de',plHonor:'En honor de',plInvite:'Dedique este día en memoria o en honor de un ser querido',plInviteBtn:'Dedicar',plAria:'Dedicatoria del día',
+ plCap:'Este día está dedicado',plMemory:'En memoria de',plHonor:'En honor de',plInvite:'Dedique este día en memoria o en honor de un ser querido',plInviteBtn:'Dedicar',plAria:'Dedicatoria del día',dfTitle:'Dedicar un día',dfIntro:'Dedique un día del calendario en memoria o en honor de un ser querido. La dedicatoria aparece junto a la fecha, en el sitio y en las páginas impresas. Le responderemos por correo electrónico.',dfKind:'Tipo de dedicatoria',dfName:'Nombre de la persona',dfNameHint:'Tal como debe aparecer, por ejemplo: Ploni ben Avraham',dfFrom:'Desde',dfTo:'Hasta',dfBy:'Dedicado por (opcional)',dfByHint:'Aparece debajo del nombre, por ejemplo: la familia Cohen',dfYou:'Sus datos',dfYourName:'Su nombre',dfEmail:'Correo electrónico',dfPhone:'Teléfono (opcional)',dfMsg:'Mensaje (opcional)',dfSend:'Enviar solicitud',dfSending:'Enviando…',dfThanks:'¡Gracias! Hemos recibido su solicitud. Le responderemos por correo electrónico.',dfErr:'Se produjo un error. Inténtelo de nuevo o escriba a {0}.',dfOr:'También puede escribir a {0}',dfReq:'Complete los campos marcados con un asterisco, con una dirección de correo válida.',dfDateErr:'La fecha final es anterior a la fecha inicial.',dfTooMany:'Se enviaron varias solicitudes en poco tiempo. Inténtelo más tarde o escriba a {0}.',
  prevDay:'Día anterior',nextDay:'Día siguiente',prevArrow:'‹',nextArrow:'›',skyAria:'El día de un vistazo',
  legendCount:'{0} servicios hoy, en orden',legendSpecial:'Propio de este día',legendVerified:'Fuente verificada',
  monthExtras:'+{0} servicios especiales',prevMonth:'‹ Mes anterior',nextMonth:'Mes siguiente ›',
@@ -7286,7 +7317,7 @@ yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המ�
  mgaDesc:'שעות זמניות פֿון עלות השחר ביז צאת הכוכבים; צאת הכוכבים איז אַזוי ווײַט נאָך דער שקיעה ווי עלות השחר פֿאַרן הנץ.',
  alotDesc:'עלות השחר: פֿיר מיל פֿאַרן הנץ. 72 מינוט: אַ מיל פֿון 18 מינוט. 90 אָדער 96 מינוט: אַ מיל פֿון 22.5 אָדער 24 מינוט. 16.1°: דער אַסטראָנאָמישער גלײַכווערט פֿון 72 מינוט אין ירושלים בײַ דער תקופה (אַ מאָדערנער חשבון).',nightBefore:' (די פֿריִערדיקע נאַכט)',notBefore:'נישט פֿריִער ווי {0}',from:'פֿון {0}',usual:'בפועל {0}',
  specialChip:'מיוחד פֿאַר דעם טאָג',wikiChip:'וויקימקדש',wikiBy:'וויקימקדש (מכון המקדש)',videosChip:'▶ {0} ווידעאָס',
- plCap:'דער טאָג איז געווידמעט',plMemory:'לעילוי נשמת',plHonor:'לכבוד',plInvite:'ווידמעט דעם טאָג לעילוי נשמת אָדער לכבוד אַ נאָענטן',plInviteBtn:'ווידמען',plAria:'די הקדשה פֿונעם טאָג',
+ plCap:'דער טאָג איז געווידמעט',plMemory:'לעילוי נשמת',plHonor:'לכבוד',plInvite:'ווידמעט דעם טאָג לעילוי נשמת אָדער לכבוד אַ נאָענטן',plInviteBtn:'ווידמען',plAria:'די הקדשה פֿונעם טאָג',dfTitle:'ווידמען אַ טאָג',dfIntro:'ווידמעט אַ טאָג אינעם לוח לעילוי נשמת אָדער לכבוד אַ נאָענטן. די הקדשה ווערט געוויזן לעבן דער דאַטע, אויפֿן זייטל און אויף די געדרוקטע בלעטער. מיר וועלן ענטפֿערן דורך בליצפּאָסט.',dfKind:'סאָרט הקדשה',dfName:'דער נאָמען פֿונעם מענטש',dfNameHint:'ווי ער זאָל זיך ווײַזן, למשל: פלוני בן פלוני',dfFrom:'פֿון',dfTo:'ביז',dfBy:'געווידמעט פֿון (ניט נייטיק)',dfByHint:'ווערט געוויזן אונטערן נאָמען, למשל: משפחת כהן',dfYou:'אײַערע פּרטים',dfYourName:'אײַער נאָמען',dfEmail:'בליצפּאָסט',dfPhone:'טעלעפֿאָן (ניט נייטיק)',dfMsg:'מעלדונג (ניט נייטיק)',dfSend:'שיקט די בקשה',dfSending:'מע שיקט…',dfThanks:'אַ דאַנק! מיר האָבן באַקומען אײַער בקשה און וועלן ענטפֿערן דורך בליצפּאָסט.',dfErr:'ס׳איז געשען אַ טעות. פּרוּווט נאָך אַ מאָל, אָדער שרײַבט צו {0}.',dfOr:'מע קען אויך שרײַבן צו {0}',dfReq:'ביטע פֿילט אויס די פֿעלדער מיט אַ שטערנדל, מיט אַ גילטיקן בליצפּאָסט־אַדרעס.',dfDateErr:'דער לעצטער טאָג איז פֿאַר דעם ערשטן.',dfTooMany:'מע האָט געשיקט עטלעכע בקשות אין אַ קורצער צײַט. פּרוּווט שפּעטער, אָדער שרײַבט צו {0}.',
  prevDay:'דער פֿריִערדיקער טאָג',nextDay:'דער קומענדיקער טאָג',prevArrow:'›',nextArrow:'‹',skyAria:'דער טאָג מיט איין בליק',
  legendCount:'{0} עבודות היינט, לויטן סדר',legendSpecial:'מיוחד פֿאַר דעם טאָג',legendVerified:'מקור באַשטעטיקט',
  monthExtras:'+{0} מיוחדע עבודות',prevMonth:'› פֿריִערדיקער חודש',nextMonth:'קומענדיקער חודש ‹',
@@ -7710,7 +7741,6 @@ function plaqueData(d){
 function plaqueRows(x){
   return (x.dedications||[]).map(d=>`<div class="pl-row"><span class="pl-kind">${esc(t(d.kind==='honor'?'plHonor':'plMemory'))}</span> <span lang="he" dir="rtl">${esc(d.name)}</span>${d.nameLatin&&LANG!=='he'&&LANG!=='yi'?`<span class="pl-lat" dir="auto">${esc(d.nameLatin)}</span>`:''}${d.byLine?`<div class="pl-by" dir="auto">${esc(d.byLine)}</div>`:''}</div>`).join('');
 }
-function safeLink(u){ return /^(https:\/\/|mailto:)/i.test(u||'') ? u : ''; }
 function renderPlaque(){
   const d = cur;
   plaqueData(d).then(x=>{
@@ -7718,10 +7748,87 @@ function renderPlaque(){
     if(!el || key(cur)!==key(d)) return;
     if(x && x.dedications && x.dedications.length){
       el.className='plaque'; el.innerHTML=`<span class="pl-cap">${esc(t('plCap'))}</span>${plaqueRows(x)}`; el.hidden=false;
-    } else if(x && x.invite && safeLink(x.invite.url)){
-      el.className='plaque invite'; el.innerHTML=`<span>${esc(t('plInvite'))}</span><a href="${esc(safeLink(x.invite.url))}" target="_blank" rel="noopener">${esc(t('plInviteBtn'))}</a>`; el.hidden=false;
+    } else if(x && x.invite && x.invite.form){
+      el.className='plaque invite'; el.innerHTML=`<span>${esc(t('plInvite'))}</span><button type="button" aria-haspopup="dialog">${esc(t('plInviteBtn'))}</button>`; el.hidden=false;
+      el.querySelector('button').onclick=e=>openDedForm(d, x.invite.email, e.currentTarget);
     } else { el.hidden=true; el.innerHTML=''; }
   });
+}
+
+/* ---------- Dedication request form (opened from the invitation beside the date) ---------- */
+let dfOpened=0, dfReturn=null;
+const dfDate = v => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||''); return m?utc(+m[1],+m[2]-1,+m[3]):null; };
+const dfLink = (key,email) => esc(t(key,'\u0001')).replace('\u0001', email ? `<a href="mailto:${esc(email)}" dir="ltr">${esc(email)}</a>` : '');
+function openDedForm(d,email,from){
+  const el=$('dedForm'), v=iso(d);
+  dfReturn=from||null;
+  el.innerHTML=`<div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dfTitle" lang="${LANG}" dir="${RTL.has(LANG)?'rtl':'ltr'}">
+  <button type="button" class="close" id="dfClose" aria-label="${esc(t('close'))}">✕</button>
+  <h2 id="dfTitle">${esc(t('dfTitle'))}</h2>
+  <div id="dfBody">
+  <p class="df-intro">${esc(t('dfIntro'))}</p>
+  <form id="dfForm" novalidate>
+    <fieldset class="df-kind"><legend>${esc(t('dfKind'))}</legend>
+      <label><input type="radio" name="kind" value="memory" checked> ${esc(t('plMemory'))}</label>
+      <label><input type="radio" name="kind" value="honor"> ${esc(t('plHonor'))}</label>
+    </fieldset>
+    <label class="df-f"><span>${esc(t('dfName'))} *</span><input name="name" required maxlength="200" dir="auto" autocomplete="off"><small>${esc(t('dfNameHint'))}</small></label>
+    <div class="df-row">
+      <label class="df-f"><span>${esc(t('dfFrom'))} *</span><input type="date" name="start" required value="${v}"><small data-heb="start"></small></label>
+      <label class="df-f"><span>${esc(t('dfTo'))}</span><input type="date" name="end" value="${v}"><small data-heb="end"></small></label>
+    </div>
+    <label class="df-f"><span>${esc(t('dfBy'))}</span><input name="byLine" maxlength="200" dir="auto" autocomplete="off"><small>${esc(t('dfByHint'))}</small></label>
+    <h3>${esc(t('dfYou'))}</h3>
+    <div class="df-row">
+      <label class="df-f"><span>${esc(t('dfYourName'))} *</span><input name="requester" required maxlength="120" autocomplete="name" dir="auto"></label>
+      <label class="df-f"><span>${esc(t('dfEmail'))} *</span><input type="email" name="email" required maxlength="200" autocomplete="email" dir="ltr"></label>
+    </div>
+    <label class="df-f"><span>${esc(t('dfPhone'))}</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" dir="ltr"></label>
+    <label class="df-f"><span>${esc(t('dfMsg'))}</span><textarea name="message" rows="3" maxlength="2000" dir="auto"></textarea></label>
+    <label class="df-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+    <div id="dfNote" role="status" aria-live="polite"></div>
+    <div class="df-actions"><button class="btn" type="submit" id="dfSend">${esc(t('dfSend'))}</button></div>
+    ${email?`<p class="df-alt">${dfLink('dfOr',email)}</p>`:''}
+  </form></div></div>`;
+  const f=$('dfForm');
+  const hebNote = n => { const x=dfDate(f[n].value), sm=f.querySelector(`[data-heb="${n}"]`); sm.textContent = x ? hebLabel(heb(x)) : ''; if(hebLetters()) sm.setAttribute('dir','rtl'); };
+  ['start','end'].forEach(n=>{ hebNote(n); f[n].addEventListener('input',()=>{ if(n==='start' && (!f.end.value || f.end.value<f.start.value)) { f.end.value=f.start.value; hebNote('end'); } hebNote(n); }); });
+  f.onsubmit = e => { e.preventDefault(); sendDedForm(f,email); };
+  $('dfClose').onclick=closeDedForm;
+  el.hidden=false; $('scrim').hidden=false; dfOpened=Date.now();
+  f.name.focus();
+}
+function closeDedForm(){
+  const el=$('dedForm'); if(el.hidden) return false;
+  el.hidden=true; el.innerHTML='';
+  if($('drawer').hidden) $('scrim').hidden=true;
+  if(dfReturn && document.contains(dfReturn)) dfReturn.focus();
+  return true;
+}
+async function sendDedForm(f,email){
+  const note = (key,err) => { $('dfNote').innerHTML = `<p class="df-note${err?' err':''}">${key==='dfErr'||key==='dfTooMany'?dfLink(key,email):esc(t(key))}</p>`; };
+  const val = n => (f[n].value||'').trim();
+  const bad = [];
+  ['name','requester'].forEach(n=>{ if(!val(n)) bad.push(n); });
+  if(!/^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]+$/.test(val('email'))) bad.push('email');
+  if(!dfDate(val('start'))) bad.push('start');
+  ['name','requester','email','start'].forEach(n=>f[n].setAttribute('aria-invalid', bad.includes(n)?'true':'false'));
+  if(bad.length){ note('dfReq',true); f[bad[0]].focus(); return; }
+  const end = val('end') || val('start');
+  if(end < val('start')){ f.end.setAttribute('aria-invalid','true'); note('dfDateErr',true); f.end.focus(); return; }
+  const btn=$('dfSend'); btn.disabled=true; btn.textContent=t('dfSending'); $('dfNote').innerHTML='';
+  try{
+    const r = await fetch('/api/v1/dedication-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      kind:f.kind.value, name:val('name'), start:val('start'), end, byLine:val('byLine'), requester:val('requester'), email:val('email'),
+      phone:val('phone'), message:f.message.value.trim(), website:f.website.value, elapsed:Date.now()-dfOpened, lang:LANG })});
+    const j = await r.json().catch(()=>({}));
+    if(r.ok && j.ok){
+      $('dfBody').innerHTML=`<p class="df-done" role="status">${esc(t('dfThanks'))}</p><div class="df-actions"><button type="button" class="btn" id="dfDone">${esc(t('close'))}</button></div>`;
+      $('dfDone').onclick=closeDedForm; $('dfDone').focus(); return;
+    }
+    note(j.error==='required'?'dfReq':j.error==='dates'?'dfDateErr':j.error==='tooMany'?'dfTooMany':'dfErr', true);
+  }catch(e){ note('dfErr',true); }
+  btn.disabled=false; btn.textContent=t('dfSend');
 }
 
 /* ---------- Month view ---------- */
@@ -8007,9 +8114,10 @@ function fitSheets(){
 addEventListener('beforeprint',fitSheets);
 $('printBtn').onclick=()=>{printing=!printing;render()};
 $('datePick').onchange=e=>{if(e.target.value){const [y,m,d]=e.target.value.split('-').map(Number);cur=utc(y,m-1,d);render()}};
-$('scrim').onclick=closeDetail;
+$('scrim').onclick=()=>{ if(!closeDedForm()) closeDetail(); };
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ if(document.querySelector('.ygroup[aria-expanded="true"]')) return ypopHideAll(); return closeDetail(); }
+  if(e.key==='Escape'){ if(closeDedForm()) return; if(document.querySelector('.ygroup[aria-expanded="true"]')) return ypopHideAll(); return closeDetail(); }
+  if(!$('dedForm').hidden) return;
   if(view==='home'||printing||!$('drawer').hidden||e.altKey||e.ctrlKey||e.metaKey) return;
   if(e.target.closest('input,select,textarea')) return;
   const next = RTL.has(LANG)?'ArrowLeft':'ArrowRight', prev = RTL.has(LANG)?'ArrowRight':'ArrowLeft';
@@ -8017,7 +8125,7 @@ document.addEventListener('keydown',e=>{
 });
 /* Swipe between days (or months). In right-to-left languages the next day comes from the left. */
 let tStart=null;
-document.addEventListener('touchstart',e=>{ tStart = (e.touches.length===1 && !printing && view!=='home' && $('drawer').hidden && e.target.closest('#dayView,#monthView')) ? [e.touches[0].clientX,e.touches[0].clientY] : null; },{passive:true});
+document.addEventListener('touchstart',e=>{ tStart = (e.touches.length===1 && !printing && view!=='home' && $('drawer').hidden && e.target.closest('#dayView,#monthView') && $('dedForm').hidden) ? [e.touches[0].clientX,e.touches[0].clientY] : null; },{passive:true});
 document.addEventListener('touchend',e=>{
   if(!tStart) return; const t0=tStart; tStart=null;
   const dx=e.changedTouches[0].clientX-t0[0], dy=e.changedTouches[0].clientY-t0[1];

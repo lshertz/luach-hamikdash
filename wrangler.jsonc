@@ -28,6 +28,13 @@
     "ACCESS_AUD": "d55732547fa1982af28ac9d647ca55cf4898f466e03ac139a4c17d19e7d21fdb",
     "ADMIN_EMAILS": "",
     "GITHUB_REPO": "lshertz/luach-hamikdash",
-    "GITHUB_BRANCH": "main"
-  }
+    "GITHUB_BRANCH": "main",
+    // Shown on the dedication form, and the sender of the email about each new request.
+    "DEDICATIONS_EMAIL": "dedications@luachhamikdash.org"
+  },
+  // Emails each new dedication request to NOTIFY_TO, a secret set in the Cloudflare dashboard
+  // (an address verified in Email Routing). Without NOTIFY_TO, requests are only in the admin panel.
+  "send_email": [
+    { "name": "EMAIL" }
+  ]
 }

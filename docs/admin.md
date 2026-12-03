@@ -7,6 +7,7 @@ The admin panel is at `https://luachhamikdash.org/admin`. It is served by the Wo
 | What | Stored in | When it goes live |
 |---|---|---|
 | Dedications and the "Dedicate this day" invitation | Cloudflare D1 database `luach-hamikdash` (binding `DB`) | Immediately (the site caches a day's dedications for one minute) |
+| Dedication requests sent from the site's form | The same D1 database (table `dedication_requests`), and an email to you if `NOTIFY_TO` is set | Immediately, in the **Requests** tab |
 | Service text, sources, explanation links, videos | `public/index.html` on GitHub, as a commit to `main` | About a minute later, after Cloudflare redeploys |
 
 Each text correction asks for two things, which go into the commit message: what changed and why, and the halachic source or authority. The history of every change is on GitHub under the commits of `public/index.html`, and any change can be reverted there.
@@ -79,7 +80,18 @@ The key can only change files in this one repository, and every change it makes 
 
 When the token expires, the panel says so when you save: make a new one and replace the secret (pencil icon on the row).
 
-### 3. Test
+### 3. Get an email for each dedication request (optional)
+
+When the invitation is on, its **Dedicate** button opens a form. Each request is saved in the **Requests** tab. To also get an email for each one:
+
+1. The address that receives it must be a **verified destination address** in Email Routing (**Compute → Email Service → Email Routing → Destination Addresses**). The address that `dedications@luachhamikdash.org` forwards to already is.
+2. Cloudflare dashboard → **Workers & Pages** → `luach-hamikdash` → **Settings** → top box **Runtime variables and secrets** → **+ Add variable**. Key `NOTIFY_TO`, value that address, tick **Secret** (it keeps your personal address out of the public repository) → **Add variable and deploy**.
+
+The email comes from `dedications@luachhamikdash.org` (the `DEDICATIONS_EMAIL` setting in `wrangler.jsonc`). Pressing **Reply** answers the visitor directly. Sending to your own verified address is free on every plan ([Cloudflare docs](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses)). The Invitation tab says whether email notifications are on.
+
+Protection against automated spam: a hidden field that people never fill in, a minimum time to fill in the form, and a limit of 3 requests per hour from one sender and 100 a day in all. Visitors' contact details are only shown in the admin panel.
+
+### 4. Test
 
 Open `https://luachhamikdash.org/admin`, sign in with Cloudflare, give the second factor. In **Service text**, the list of services should load (that proves the GitHub token works). In **Dedications**, add one for today, check the plaque on the site, then delete it.
 
