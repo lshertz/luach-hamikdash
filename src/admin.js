@@ -138,6 +138,7 @@ async function settingsApi(request, env) {
 
 /* ---------- Dedication requests from visitors ---------- */
 
+const DEDICATION_FEE = 18; // shekels per day, as shown on the site's form (public/index.html)
 const EMAIL_RE = /^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]+$/;
 const oneLine = (v, max) => (typeof v === 'string' ? v.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim() : '').slice(0, max);
 const isoDay = d => d.toISOString().slice(0, 10);
@@ -186,11 +187,13 @@ export async function dedicationRequest(request, env, ctx) {
 async function notifyRequest(env, r, origin) {
   if (!env.EMAIL || !env.NOTIFY_TO || !env.DEDICATIONS_EMAIL) return;
   const dates = r.start === r.end ? r.start : `${r.start} to ${r.end}`;
+  const days = Math.round((Date.parse(r.end) - Date.parse(r.start)) / 864e5) + 1;
   const lines = [
     'A new dedication request arrived from the site.',
     '',
     `${r.kind === 'honor' ? 'In honor of' : 'In memory of'}: ${r.name}`,
     `Dates: ${dates}`,
+    `Fee: ${days} day${days > 1 ? 's' : ''} × ₪${DEDICATION_FEE} = ₪${days * DEDICATION_FEE}`,
     r.byLine ? `Dedicated by: ${r.byLine}` : null,
     '',
     `From: ${r.requester} <${r.email}>`,
