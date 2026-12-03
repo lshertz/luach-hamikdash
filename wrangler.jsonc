@@ -24,8 +24,8 @@
   // ACCESS_TEAM_DOMAIN and ACCESS_AUD come from the Access application that protects /admin.
   // The GitHub key is a secret (GITHUB_TOKEN), set in the Cloudflare dashboard, never here.
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "https://throbbing-hat-9fbf.cloudflareaccess.com",
+    "ACCESS_AUD": "d55732547fa1982af28ac9d647ca55cf4898f466e03ac139a4c17d19e7d21fdb",
     "ADMIN_EMAILS": "",
     "GITHUB_REPO": "lshertz/luach-hamikdash",
     "GITHUB_BRANCH": "main"
