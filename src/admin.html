@@ -220,8 +220,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const msg = (el, kind, html) => { $(el).innerHTML = html ? `<div class="msg ${kind}">${html}</div>` : ''; };
 async function api(path, method = 'GET', body) {
-  const r = await fetch('/admin/api' + path, { method, headers: { 'Content-Type': 'application/json', 'X-Admin': '1' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' });
-  let j = {}; try { j = await r.json(); } catch (e) {}
+  const expired = 'Your sign-in has expired. Open ' + location.origin + '/admin in a new tab and sign in, then come back here and try again. Your changes on this page are still here.';
+  let r;
+  // When the sign-in session ends, Cloudflare Access answers with its login page (a redirect), which a background request cannot follow.
+  try { r = await fetch('/admin/api' + path, { method, headers: { 'Content-Type': 'application/json', 'X-Admin': '1' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin', redirect: 'manual' }); }
+  catch (e) { throw new Error(expired); }
+  if (r.type === 'opaqueredirect' || r.status === 0) throw new Error(expired);
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!j && (r.status === 401 || r.status === 403)) throw new Error(expired);
+  j = j || {};
   if (!r.ok) throw new Error(j.error || `Error ${r.status}`);
   return j;
 }
