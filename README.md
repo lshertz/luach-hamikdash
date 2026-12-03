@@ -30,6 +30,16 @@ Each activity has: `id`, `title`, `phase`, `order`, `days`, `icon`, `place`, `wh
 
 Other calendars can link to a day (`https://luachhamikdash.org/day/2026-12-01`) or fetch its service as JSON (`https://luachhamikdash.org/api/v1/day/2026-12-01`). See [docs/api.md](docs/api.md).
 
+## Dedications and the admin panel
+
+A day can be dedicated in memory or in honor of someone. The dedication shows as a plaque beside the date, in every language, and is printed on the day sheet. Days with no dedication show nothing, or a small "Dedicate this day" invitation if it is turned on.
+
+The admin panel at `/admin` edits:
+- **Dedications**, kept in a Cloudflare D1 database (`migrations/`), live immediately.
+- **The service text** of each step (title, summary, details, place, who, in every language), its sources, explanation links and videos. Each save is a commit to `main` with the reason and the halachic source in the commit message, so every correction has a history and can be undone. The site updates about a minute later.
+
+Only signed-in admins can open it (Cloudflare Access, checked again by the Worker). Setup steps are in [docs/admin.md](docs/admin.md).
+
 ## Deployment (Cloudflare Workers)
 
 `public/index.html` is the whole site, and `wrangler.jsonc` tells Cloudflare to serve the `public` folder. A small Worker (`src/worker.js`) answers the API and `/day/` links. Before each deploy, Wrangler runs `node scripts/build-core.mjs`, which copies the page's data and day logic for the API. In the page, keep the code between `@core:begin` and `@core:end` free of DOM code.
