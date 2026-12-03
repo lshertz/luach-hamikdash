@@ -71,6 +71,13 @@ td .sub{display:block;font-size:13px;color:var(--muted)}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--gold-soft);color:var(--gold)}
 .badge.off{background:var(--bg);color:var(--muted)}
 .badge.now{background:var(--ok-bg);color:var(--ok)}
+.req{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.req.handled{opacity:.7}
+.req-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px}
+.req-from{font-size:14px}
+.req .sub{font-size:13px;color:var(--muted)}
+.req-msg{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px}
+nav.tabs .badge{margin-inline-start:4px}
 .tscroll{overflow-x:auto}
 /* Plaque preview (same look as on the site) */
 .previews{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}
@@ -117,6 +124,7 @@ td .sub{display:block;font-size:13px;color:var(--muted)}
   <div id="status"></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="ded" aria-selected="true">Dedications</button>
+    <button role="tab" data-tab="req" aria-selected="false">Requests <span class="badge" id="reqCount" hidden></span></button>
     <button role="tab" data-tab="text" aria-selected="false">Service text</button>
     <button role="tab" data-tab="invite" aria-selected="false">Invitation</button>
   </nav>
@@ -199,14 +207,25 @@ td .sub{display:block;font-size:13px;color:var(--muted)}
     </div>
   </section>
 
+  <!-- Requests from the form on the site -->
+  <section id="tab-req" hidden>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0">Dedication requests</h2>
+        <label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="showHandled"> Show handled and declined</label>
+      </div>
+      <p class="hint">Sent by visitors from the "Dedicate" button beside the date. Contact details stay here and are never shown on the site. <b>Create dedication</b> fills in the Dedications form; saving it marks the request handled.</p>
+      <div id="reqList"></div>
+      <p class="hint" id="reqEmpty" hidden>No requests.</p>
+    </div>
+  </section>
+
   <!-- Invitation -->
   <section id="tab-invite" hidden>
     <div class="card">
       <h2>"Dedicate this day" invitation</h2>
-      <p class="hint">When this is on, days with no dedication show a small invitation beside the date, with a button that opens the link below. When it is off, those days show nothing.</p>
+      <p class="hint">When this is on, days with no dedication show a small invitation beside the date. Its button opens a form where visitors request a dedication. Requests arrive in the <b>Requests</b> tab<span id="iNotify"></span>. When it is off, those days show nothing.</p>
       <label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="iOn"> Show the invitation on days with no dedication</label>
-      <label for="iUrl">Link for the button <span class="hint">an email (mailto:you@example.org) or a web page (https://…)</span></label>
-      <input type="url" id="iUrl" placeholder="mailto:">
       <h3>Preview</h3>
       <div class="previews" id="iPreview"></div>
       <div id="iMsg"></div>
@@ -254,7 +273,7 @@ function plaqueHTML(d, lang) {
 /* ---------- Tabs ---------- */
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['ded', 'text', 'invite'].forEach(t => $('tab-' + t).hidden = t !== b.dataset.tab);
+  ['ded', 'req', 'text', 'invite'].forEach(t => $('tab-' + t).hidden = t !== b.dataset.tab);
   if (b.dataset.tab === 'text' && !content) loadContent();
 });
 
@@ -279,14 +298,17 @@ function renderDeds() {
 $('showPast').onchange = renderDeds;
 $('dList').onclick = e => { const b = e.target.closest('[data-edit]'); if (b) openDed(deds.find(d => d.id === +b.dataset.edit)); };
 $('dNew').onclick = () => openDed(null);
-function openDed(d) {
-  editing = d;
+let fromRequest = null;
+function openDed(d, pre) {
+  editing = d; fromRequest = pre ? pre.requestId : null;
+  if (pre) d = null;
   const t = todayIso();
   $('dedFormTitle').textContent = d ? 'Edit dedication' : 'New dedication';
-  $('dStart').value = d ? d.start : t; $('dEnd').value = d ? d.end : t;
-  document.querySelector(`input[name=dKind][value=${d && d.kind === 'honor' ? 'honor' : 'memory'}]`).checked = true;
-  $('dName').value = d ? d.name : ''; $('dLatin').value = d ? d.nameLatin : ''; $('dBy').value = d ? d.byLine : '';
-  $('dNote').value = d ? d.privateNote : ''; $('dActive').checked = d ? d.active : true;
+  const v = d || pre || {};
+  $('dStart').value = v.start || t; $('dEnd').value = v.end || v.start || t;
+  document.querySelector(`input[name=dKind][value=${v.kind === 'honor' ? 'honor' : 'memory'}]`).checked = true;
+  $('dName').value = v.name || ''; $('dLatin').value = v.nameLatin || ''; $('dBy').value = v.byLine || '';
+  $('dNote').value = v.privateNote || ''; $('dActive').checked = d ? d.active : true;
   $('dDelete').hidden = !d; msg('dMsg');
   $('dedForm').hidden = false; dedPreview(); $('dedForm').scrollIntoView({ behavior: 'smooth' }); $('dName').focus({ preventScroll: true });
 }
@@ -311,6 +333,7 @@ $('dSave').onclick = async () => {
     const v = dedValue();
     if (editing) await api('/dedications/' + editing.id, 'PUT', v); else await api('/dedications', 'POST', v);
     $('dedForm').hidden = true; await loadDeds();
+    if (fromRequest) { await api('/requests/' + fromRequest, 'PUT', { status: 'done' }); fromRequest = null; loadRequests(); }
   } catch (e) { msg('dMsg', 'err', esc(e.message)); }
   $('dSave').disabled = false;
 };
@@ -322,8 +345,11 @@ $('dDelete').onclick = async () => {
 
 /* ---------- Invitation ---------- */
 async function loadInvite() {
-  try { const { invite } = await api('/settings'); $('iOn').checked = invite.on; $('iUrl').value = invite.url || ''; invitePreview(); }
+  try { const r = await api('/settings'); $('iOn').checked = r.invite.on; inviteInfo(r); invitePreview(); }
   catch (e) { /* shown in the status bar */ }
+}
+function inviteInfo(r) {
+  $('iNotify').innerHTML = r.notify ? ', and each one is also emailed to you' : ' (email notifications are off until the NOTIFY_TO secret is set; see docs/admin.md)';
 }
 function invitePreview() {
   const on = $('iOn').checked;
@@ -331,9 +357,51 @@ function invitePreview() {
 }
 $('iOn').onchange = invitePreview;
 $('iSave').onclick = async () => {
-  if ($('iOn').checked && !/^(https:\/\/[^\s\/]+\.[^\s]+|mailto:[^\s@]+@[^\s@]+\.[^\s]+)$/i.test($('iUrl').value.trim())) { msg('iMsg', 'err', 'To show the invitation, add a link for its button: an email such as <code>mailto:you@example.org</code>, or a web page starting with <code>https://</code>. Nothing was saved.'); $('iUrl').focus(); return; }
-  try { const { invite } = await api('/settings', 'PUT', { invite: { on: $('iOn').checked, url: $('iUrl').value } }); $('iOn').checked = invite.on; invitePreview(); msg('iMsg', 'ok', invite.on ? 'Saved. The invitation now shows on days with no dedication.' : 'Saved. The invitation is off.'); }
+  try { const r = await api('/settings', 'PUT', { invite: { on: $('iOn').checked } }); $('iOn').checked = r.invite.on; inviteInfo(r); invitePreview(); msg('iMsg', 'ok', r.invite.on ? 'Saved. The invitation now shows on days with no dedication.' : 'Saved. The invitation is off.'); }
   catch (e) { msg('iMsg', 'err', esc(e.message)); }
+};
+
+/* ---------- Requests ---------- */
+let reqs = [];
+const LANG_NAMES = { he: 'Hebrew', en: 'English', fr: 'French', es: 'Spanish', yi: 'Yiddish' };
+async function loadRequests() {
+  try { reqs = (await api('/requests')).requests; renderRequests(); }
+  catch (e) { msg('status', 'err', esc(e.message)); }
+}
+function renderRequests() {
+  const all = $('showHandled').checked, rows = reqs.filter(r => all || r.status === 'new');
+  const n = reqs.filter(r => r.status === 'new').length;
+  $('reqCount').hidden = !n; $('reqCount').textContent = n;
+  $('reqEmpty').hidden = rows.length > 0;
+  $('reqList').innerHTML = rows.map(r => {
+    const dates = r.start === r.end ? `${esc(r.start)} · <span class="sub" style="display:inline" dir="rtl">${esc(heb(r.start, hebShort))}</span>` : `${esc(r.start)} – ${esc(r.end)} · <span class="sub" style="display:inline" dir="rtl">${esc(heb(r.start, hebShort))} – ${esc(heb(r.end, hebShort))}</span>`;
+    const subj = encodeURIComponent('Dedication: ' + r.name);
+    return `<div class="req${r.status === 'new' ? '' : ' handled'}">
+      <div class="req-head"><b>${r.kind === 'honor' ? 'In honor of' : 'In memory of'} <span dir="auto">${esc(r.name)}</span></b>${r.status === 'new' ? '<span class="badge now">New</span>' : r.status === 'done' ? '<span class="badge off">Handled</span>' : '<span class="badge off">Declined</span>'}</div>
+      <div>${dates}</div>
+      ${r.byLine ? `<div class="sub" dir="auto">Dedicated by: ${esc(r.byLine)}</div>` : ''}
+      <div class="req-from">From <b dir="auto">${esc(r.requester)}</b> · <a href="mailto:${esc(r.email)}?subject=${subj}">${esc(r.email)}</a>${r.phone ? ` · <span dir="ltr">${esc(r.phone)}</span>` : ''} · ${esc(LANG_NAMES[r.lang] || r.lang)} · <span class="sub" style="display:inline">sent ${esc(r.created)} UTC</span></div>
+      ${r.message ? `<div class="req-msg" dir="auto">${esc(r.message)}</div>` : ''}
+      <div class="btns" style="margin-top:8px">
+        ${r.status === 'new' ? `<button class="btn small primary" data-act="create" data-id="${r.id}">Create dedication</button><button class="btn small" data-act="done" data-id="${r.id}">Mark handled</button><button class="btn small" data-act="declined" data-id="${r.id}">Decline</button>` : `<button class="btn small" data-act="new" data-id="${r.id}">Reopen</button>`}
+        <button class="btn small danger" data-act="delete" data-id="${r.id}">Delete</button>
+      </div></div>`;
+  }).join('');
+}
+$('showHandled').onchange = renderRequests;
+$('reqList').onclick = async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const r = reqs.find(x => x.id === +b.dataset.id); if (!r) return;
+  try {
+    if (b.dataset.act === 'create') {
+      document.querySelector('nav.tabs button[data-tab=ded]').click();
+      const note = `Request #${r.id} from ${r.requester}, ${r.email}${r.phone ? ', ' + r.phone : ''}${r.message ? '. Message: ' + r.message : ''}`;
+      return openDed(null, { requestId: r.id, start: r.start, end: r.end, kind: r.kind, name: r.name, byLine: r.byLine, privateNote: note.slice(0, 2000) });
+    }
+    if (b.dataset.act === 'delete') { if (!confirm('Delete this request? This cannot be undone.')) return; await api('/requests/' + r.id, 'DELETE'); }
+    else await api('/requests/' + r.id, 'PUT', { status: b.dataset.act });
+    await loadRequests();
+  } catch (err) { msg('status', 'err', esc(err.message)); }
 };
 
 /* ---------- Service text ---------- */
@@ -452,7 +520,7 @@ window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault()
     if (!me.db) missing.push('the dedications database is not connected yet');
     if (!me.github) missing.push('the GitHub key for text edits is not set yet');
     if (missing.length) msg('status', 'warn', 'Setup is not finished: ' + missing.join(', and ') + '.');
-    if (me.db) { loadDeds(); loadInvite(); }
+    if (me.db) { loadDeds(); loadRequests(); loadInvite(); }
   } catch (e) { msg('status', 'err', esc(e.message)); }
 })();
 </script>

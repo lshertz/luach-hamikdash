@@ -32,10 +32,11 @@ Other calendars can link to a day (`https://luachhamikdash.org/day/2026-12-01`) 
 
 ## Dedications and the admin panel
 
-A day can be dedicated in memory or in honor of someone. The dedication shows as a plaque beside the date, in every language, and is printed on the day sheet. Days with no dedication show nothing, or a small "Dedicate this day" invitation if it is turned on.
+A day can be dedicated in memory or in honor of someone. The dedication shows as a plaque beside the date, in every language, and is printed on the day sheet. Days with no dedication show nothing, or a small "Dedicate this day" invitation if it is turned on. Its button opens a form where visitors request a dedication; requests go to the admin panel (and by email, if set up).
 
 The admin panel at `/admin` edits:
 - **Dedications**, kept in a Cloudflare D1 database (`migrations/`), live immediately.
+- **Requests** sent from the dedication form, which can be turned into a dedication in one click.
 - **The service text** of each step (title, summary, details, place, who, in every language), its sources, explanation links and videos. Each save is a commit to `main` with the reason and the halachic source in the commit message, so every correction has a history and can be undone. The site updates about a minute later.
 
 Only signed-in admins can open it (Cloudflare Access, checked again by the Worker). Setup steps are in [docs/admin.md](docs/admin.md).
