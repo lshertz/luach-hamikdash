@@ -78,6 +78,7 @@ td .sub{display:block;font-size:13px;color:var(--muted)}
 .plaque .pl-cap{font:600 12px var(--title);color:var(--gold)}
 .plaque .pl-row{font-family:var(--display);font-size:20px;font-weight:700;line-height:1.3}
 .plaque .pl-kind{font-weight:500;color:var(--muted)}
+.plaque [dir]{unicode-bidi:isolate}
 .plaque .pl-lat{display:block;font:500 13px var(--title);color:var(--muted)}
 .plaque .pl-by{font-size:13px;color:var(--muted);font-family:var(--body);font-weight:400}
 .plaque.invite{border-style:dashed;background:transparent;box-shadow:none;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;text-align:start}
@@ -219,7 +220,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const msg = (el, kind, html) => { $(el).innerHTML = html ? `<div class="msg ${kind}">${html}</div>` : ''; };
 async function api(path, method = 'GET', body) {
-  const r = await fetch('/api/admin' + path, { method, headers: { 'Content-Type': 'application/json', 'X-Admin': '1' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' });
+  const r = await fetch('/admin/api' + path, { method, headers: { 'Content-Type': 'application/json', 'X-Admin': '1' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' });
   let j = {}; try { j = await r.json(); } catch (e) {}
   if (!r.ok) throw new Error(j.error || `Error ${r.status}`);
   return j;

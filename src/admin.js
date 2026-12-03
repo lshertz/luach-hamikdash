@@ -1,5 +1,5 @@
 // Admin panel for לוח המקדש: dedications (stored in D1) and corrections to the service text (committed to GitHub).
-// Everything under /admin and /api/admin requires a valid Cloudflare Access token for an allowed email.
+// Everything under /admin (the page and its API at /admin/api) requires a valid Cloudflare Access token for an allowed email.
 import ADMIN_PAGE from './admin.html';
 
 const LANGS = ['he', 'en', 'fr', 'es', 'yi'];
@@ -140,7 +140,7 @@ const PAGE_PATH = 'public/index.html';
 const DATA_RE = /(<script type="application\/json" id="data">)([\s\S]*?)(<\/script>)/;
 
 function gh(env, path, init = {}) {
-  return fetch(`https://api.github.com/repos/${env.GITHUB_REPO || 'lshertz/luach-hamikdash'}${path}`, {
+  return fetch(`${env.GITHUB_API || 'https://api.github.com'}/repos/${env.GITHUB_REPO || 'lshertz/luach-hamikdash'}${path}`, {
     ...init,
     headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'luach-hamikdash-admin', ...(init.headers || {}) },
   });
@@ -156,6 +156,7 @@ function toB64(str) {
 
 async function readPage(env) {
   const r = await gh(env, `/contents/${PAGE_PATH}?ref=${branch(env)}`);
+  if (r.status === 401) throw new Error('GitHub refused the key (GITHUB_TOKEN). It may have expired: make a new one and replace the secret.');
   if (!r.ok) throw new Error(`GitHub read failed (${r.status})`);
   const j = await r.json();
   const html = j.content ? fromB64(j.content) : await (await gh(env, `/git/blobs/${j.sha}`, { headers: { Accept: 'application/vnd.github.raw+json' } })).text();
@@ -257,7 +258,7 @@ export async function admin(request, env) {
   }
   // Writes must come from the panel itself.
   if (request.method !== 'GET' && request.headers.get('X-Admin') !== '1') return fail(403, 'Forbidden.');
-  const p = url.pathname.slice('/api/admin'.length);
+  const p = url.pathname.slice('/admin/api'.length);
   try {
     if (p === '/me') return out({ email, db: !!env.DB, github: !!env.GITHUB_TOKEN });
     if (p === '/dedications' || p.startsWith('/dedications/')) return await dedicationsApi(request, env, p.slice('/dedications'.length));

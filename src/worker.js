@@ -219,7 +219,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     // The admin panel and its API (signed-in only; see src/admin.js).
-    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname.startsWith('/api/admin/')) return admin(request, env);
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/')) return admin(request, env);
     // Dedications for one day, shown as the plaque beside the date.
     if (url.pathname === `/api/${VERSION}/dedications` && (request.method === 'GET' || request.method === 'HEAD')) return publicDedications(url, env);
     if (url.pathname.startsWith('/api/')) {
