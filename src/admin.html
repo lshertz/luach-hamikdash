@@ -331,6 +331,7 @@ function invitePreview() {
 }
 $('iOn').onchange = invitePreview;
 $('iSave').onclick = async () => {
+  if ($('iOn').checked && !/^(https:\/\/[^\s\/]+\.[^\s]+|mailto:[^\s@]+@[^\s@]+\.[^\s]+)$/i.test($('iUrl').value.trim())) { msg('iMsg', 'err', 'To show the invitation, add a link for its button: an email such as <code>mailto:you@example.org</code>, or a web page starting with <code>https://</code>. Nothing was saved.'); $('iUrl').focus(); return; }
   try { const { invite } = await api('/settings', 'PUT', { invite: { on: $('iOn').checked, url: $('iUrl').value } }); $('iOn').checked = invite.on; invitePreview(); msg('iMsg', 'ok', invite.on ? 'Saved. The invitation now shows on days with no dedication.' : 'Saved. The invitation is off.'); }
   catch (e) { msg('iMsg', 'err', esc(e.message)); }
 };
