@@ -127,7 +127,9 @@ async function settingsApi(request, env) {
     const b = await request.json();
     const url = String(b.invite?.url || '').trim();
     if (url && !/^(https:\/\/|mailto:)/i.test(url)) return fail(400, 'The link must start with https:// or mailto:');
-    const invite = { on: !!b.invite?.on && !!url, url };
+    const on = !!b.invite?.on;
+    if (on && !/^(https:\/\/[^\s\/]+\.[^\s]+|mailto:[^\s@]+@[^\s@]+\.[^\s]+)$/i.test(url)) return fail(400, 'To show the invitation, add a link for its button: an email such as mailto:you@example.org, or a web page starting with https://');
+    const invite = { on, url };
     await env.DB.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind('invite', JSON.stringify(invite)).run();
     return out({ invite });
   }
