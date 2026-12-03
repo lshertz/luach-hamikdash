@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>לוח המקדש · Admin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Rubik:wght@500;600;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#F1F2EF; --surface:#FFFFFF; --ink:#1C2230; --muted:#5B6372; --line:#D9DCD6;
+  --techelet:#2C5A86; --argaman:#6A2C5C; --shani:#A3332C; --gold:#A97E22; --gold-soft:#F3E7C8;
+  --ok:#2E6B45; --ok-bg:#E2F1E7; --warn-bg:#FFF4D9; --warn-ink:#7A5600; --err-bg:#FBE4E2;
+  --display:"Frank Ruhl Libre","Times New Roman",serif;
+  --title:"Rubik","Assistant","Segoe UI",Arial,sans-serif;
+  --body:"Assistant","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161F; --surface:#1B2130; --ink:#E8E6E0; --muted:#A3A9B5; --line:#2E3545;
+  --techelet:#7FB0DE; --argaman:#C98BB9; --shani:#E07A72; --gold:#D9B25A; --gold-soft:#3A3020;
+  --ok:#7CC79A; --ok-bg:#1F3A2A; --warn-bg:#3A3020; --warn-ink:#E8C77A; --err-bg:#3E2222; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161F; --surface:#1B2130; --ink:#E8E6E0; --muted:#A3A9B5; --line:#2E3545;
+  --techelet:#7FB0DE; --argaman:#C98BB9; --shani:#E07A72; --gold:#D9B25A; --gold-soft:#3A3020;
+  --ok:#7CC79A; --ok-bg:#1F3A2A; --warn-bg:#3A3020; --warn-ink:#E8C77A; --err-bg:#3E2222; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:18px 0 10px;border-bottom:3px double var(--gold)}
+h1{font-family:var(--title);font-size:24px;margin:0}
+h1 span{color:var(--gold)}
+.who{font-size:14px;color:var(--muted)}
+.who a{color:var(--techelet)}
+nav.tabs{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+nav.tabs button{font:600 15px var(--title);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--techelet);border-color:var(--techelet);color:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card+.card{margin-top:14px}
+h2{font-family:var(--title);font-size:20px;margin:0 0 10px}
+h3{font-family:var(--title);font-size:16px;margin:16px 0 6px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=url],input[type=date],input[type=search],textarea,select{width:100%;font:16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{min-height:76px;resize:vertical}
+textarea.big{min-height:150px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--techelet);outline-offset:1px}
+[dir=rtl]{font-family:var(--body)}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{font:600 15px var(--title);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 16px;cursor:pointer}
+.btn.primary{background:var(--techelet);border-color:var(--techelet);color:var(--surface)}
+.btn.danger{color:var(--shani);border-color:var(--shani)}
+.btn.small{font-size:13px;padding:4px 10px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.msg.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.msg.err{background:var(--err-bg);color:var(--shani)}
+.msg a{color:inherit;font-weight:700}
+.heb{color:var(--gold);font-weight:600;font-size:14px}
+.radio{display:flex;gap:16px;flex-wrap:wrap}
+.radio label{display:flex;gap:6px;align-items:center;font-weight:500;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--title);color:var(--muted)}
+td .sub{display:block;font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--gold-soft);color:var(--gold)}
+.badge.off{background:var(--bg);color:var(--muted)}
+.badge.now{background:var(--ok-bg);color:var(--ok)}
+.tscroll{overflow-x:auto}
+/* Plaque preview (same look as on the site) */
+.previews{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:8px}
+.plaque{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 18px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(135deg,var(--gold-soft),var(--surface));box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px color-mix(in srgb,var(--gold) 45%,transparent);text-align:center}
+.plaque .pl-cap{font:600 12px var(--title);color:var(--gold)}
+.plaque .pl-row{font-family:var(--display);font-size:20px;font-weight:700;line-height:1.3}
+.plaque .pl-kind{font-weight:500;color:var(--muted)}
+.plaque .pl-lat{display:block;font:500 13px var(--title);color:var(--muted)}
+.plaque .pl-by{font-size:13px;color:var(--muted);font-family:var(--body);font-weight:400}
+.plaque.invite{border-style:dashed;background:transparent;box-shadow:none;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;text-align:start}
+.plaque.invite span{font-size:14px;color:var(--muted)}
+.plaque.invite a{font:700 14px var(--title);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;text-decoration:none;white-space:nowrap}
+/* Service text editor */
+.split{display:grid;gap:14px;grid-template-columns:300px 1fr;align-items:start}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.alist{max-height:70vh;overflow:auto;margin-top:8px}
+.alist .ph{font:600 12px var(--title);color:var(--muted);margin:10px 4px 4px;text-transform:uppercase;letter-spacing:.04em}
+.alist button{display:block;width:100%;text-align:start;border:0;background:none;color:var(--ink);padding:6px 8px;border-radius:8px;cursor:pointer;font:15px var(--body)}
+.alist button:hover{background:var(--bg)}
+.alist button[aria-current="true"]{background:var(--gold-soft)}
+.alist button small{display:block;color:var(--muted);font-size:12px}
+.ltabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:10px}
+.ltabs button{font:600 14px var(--title);border:1px solid transparent;border-bottom:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px 8px 0 0;cursor:pointer}
+.ltabs button[aria-selected="true"]{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.ltabs button.dirty::after{content:" •";color:var(--gold)}
+.ref{font-size:13px;color:var(--muted);background:var(--bg);border-radius:6px;padding:4px 8px;margin-bottom:4px;white-space:pre-wrap}
+.lrow{display:grid;gap:6px;grid-template-columns:1fr 1.4fr 1fr auto;align-items:start;margin-bottom:6px}
+.lrow.src{grid-template-columns:1fr 1.2fr 1.6fr auto auto}
+@media (max-width:820px){.lrow,.lrow.src{grid-template-columns:1fr}}
+.lrow .chk{display:flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap;padding-top:8px}
+.shared{font-size:13px;color:var(--muted);padding-top:9px}
+.diff{font-size:14px;margin:6px 0 0;padding-inline-start:20px}
+.diff li{margin:2px 0}
+.save{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>לוח המקדש <span>· Admin</span></h1>
+    <div class="who"><span id="me"></span> · <a href="/" target="_blank" rel="noopener">Open the site</a></div>
+  </header>
+  <div id="status"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="ded" aria-selected="true">Dedications</button>
+    <button role="tab" data-tab="text" aria-selected="false">Service text</button>
+    <button role="tab" data-tab="invite" aria-selected="false">Invitation</button>
+  </nav>
+
+  <!-- Dedications -->
+  <section id="tab-ded">
+    <div class="card" id="dedForm" hidden>
+      <h2 id="dedFormTitle">New dedication</h2>
+      <div class="row">
+        <div><label for="dStart">First day <span class="hint">(secular date)</span></label><input type="date" id="dStart"><div class="heb" id="dStartHeb"></div></div>
+        <div><label for="dEnd">Last day <span class="hint">(same as the first day for one day)</span></label><input type="date" id="dEnd"><div class="heb" id="dEndHeb"></div>
+          <div class="btns" style="margin-top:6px"><button class="btn small" data-len="1">1 day</button><button class="btn small" data-len="7">1 week</button><button class="btn small" data-len="30">30 days</button></div></div>
+      </div>
+      <label>Type</label>
+      <div class="radio"><label><input type="radio" name="dKind" value="memory" checked> In memory of (לעילוי נשמת)</label><label><input type="radio" name="dKind" value="honor"> In honor of (לכבוד)</label></div>
+      <label for="dName">Name in Hebrew <span class="hint">exactly as it should appear, for example with ז״ל or שליט״א</span></label>
+      <input type="text" id="dName" dir="rtl" lang="he" maxlength="200">
+      <div class="row">
+        <div><label for="dLatin">Name in Latin letters <span class="hint">optional; shown under the Hebrew in English, French and Spanish</span></label><input type="text" id="dLatin" maxlength="200"></div>
+        <div><label for="dBy">Dedicated by <span class="hint">optional; shown as written, e.g. נתרם ע״י משפחת כהן</span></label><input type="text" id="dBy" dir="auto" maxlength="200"></div>
+      </div>
+      <label for="dNote">Private note <span class="hint">only you see this: contact details, payment, etc.</span></label>
+      <textarea id="dNote" maxlength="2000"></textarea>
+      <label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="dActive" checked> Show on the site</label>
+      <div id="dOverlap"></div>
+      <h3>Preview</h3>
+      <div class="previews" id="dPreview"></div>
+      <div id="dMsg"></div>
+      <div class="btns">
+        <button class="btn primary" id="dSave">Save</button>
+        <button class="btn" id="dCancel">Cancel</button>
+        <button class="btn danger" id="dDelete" hidden>Delete</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="btns" style="margin:0 0 8px;justify-content:space-between">
+        <h2 style="margin:0">Dedications</h2>
+        <div class="btns" style="margin:0"><label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" id="showPast"> Show past</label><button class="btn primary" id="dNew">New dedication</button></div>
+      </div>
+      <div class="tscroll"><table><thead><tr><th>Dates</th><th>Dedication</th><th>Status</th><th></th></tr></thead><tbody id="dList"></tbody></table></div>
+      <p class="hint" id="dEmpty" hidden>No dedications yet.</p>
+    </div>
+  </section>
+
+  <!-- Service text -->
+  <section id="tab-text" hidden>
+    <div class="split">
+      <div class="card">
+        <h2>Steps of the service</h2>
+        <input type="search" id="aSearch" placeholder="Search by name or id">
+        <div class="alist" id="aList"></div>
+      </div>
+      <div class="card" id="editor">
+        <p class="hint" id="edEmpty">Choose a step on the left to edit its text, sources and links.</p>
+        <div id="edBody" hidden>
+          <h2 id="edTitle"></h2>
+          <div class="hint" id="edId"></div>
+          <div class="ltabs" role="tablist" id="lTabs"></div>
+          <div id="lFields"></div>
+          <div class="row" style="margin-top:6px"><div><label for="edStatus">Text status</label><select id="edStatus"><option value="draft">Draft (not yet checked against the sources)</option><option value="reviewed">Reviewed</option></select></div></div>
+          <h3>Sources</h3>
+          <div id="edSources"></div><button class="btn small" data-add="sources">Add source</button>
+          <h3>Explanations (learn more)</h3>
+          <div id="edLearn"></div><button class="btn small" data-add="learnMore">Add explanation link</button>
+          <h3>Videos</h3>
+          <div id="edMedia"></div><button class="btn small" data-add="media">Add video</button>
+          <div class="save">
+            <h3>Changes</h3>
+            <div id="edDiff" class="hint">No changes yet.</div>
+            <label for="edReason">What changed and why</label>
+            <input type="text" id="edReason" maxlength="200" placeholder="e.g. Correct the order of the incense and the lamps">
+            <label for="edAuth">Halachic source or authority</label>
+            <input type="text" id="edAuth" maxlength="300" dir="auto" placeholder="e.g. Rambam, Hilchot Temidin uMusafin 3:1; reviewed by Rabbi …">
+            <div id="edMsg"></div>
+            <div class="btns"><button class="btn primary" id="edSave" disabled>Save and publish</button><button class="btn" id="edReset" disabled>Discard changes</button></div>
+            <p class="hint">Saving records the change in the site's history on GitHub, with your description and source, and the live site updates about a minute later.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Invitation -->
+  <section id="tab-invite" hidden>
+    <div class="card">
+      <h2>"Dedicate this day" invitation</h2>
+      <p class="hint">When this is on, days with no dedication show a small invitation beside the date, with a button that opens the link below. When it is off, those days show nothing.</p>
+      <label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="iOn"> Show the invitation on days with no dedication</label>
+      <label for="iUrl">Link for the button <span class="hint">an email (mailto:you@example.org) or a web page (https://…)</span></label>
+      <input type="url" id="iUrl" placeholder="mailto:">
+      <h3>Preview</h3>
+      <div class="previews" id="iPreview"></div>
+      <div id="iMsg"></div>
+      <div class="btns"><button class="btn primary" id="iSave">Save</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg = (el, kind, html) => { $(el).innerHTML = html ? `<div class="msg ${kind}">${html}</div>` : ''; };
+async function api(path, method = 'GET', body) {
+  const r = await fetch('/api/admin' + path, { method, headers: { 'Content-Type': 'application/json', 'X-Admin': '1' }, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.error || `Error ${r.status}`);
+  return j;
+}
+
+/* Hebrew dates for the date pickers (the browser's Hebrew calendar). */
+const hebFmt = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'UTC' });
+const hebShort = new Intl.DateTimeFormat('he-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dt = s => new Date(s + 'T12:00:00Z');
+const heb = (s, f = hebFmt) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? f.format(dt(s)) : '';
+const isoAdd = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const todayIso = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+
+/* Plaque text, the same wording as the site. */
+const PL = {
+  he: { cap: 'יום זה מוקדש', memory: 'לעילוי נשמת', honor: 'לכבוד', invite: 'הקדישו יום זה לעילוי נשמת או לכבוד אדם יקר', btn: 'להקדשה', dir: 'rtl' },
+  en: { cap: 'This day is dedicated', memory: 'In memory of', honor: 'In honor of', invite: 'Dedicate this day in memory or in honor of a loved one', btn: 'Dedicate', dir: 'ltr' },
+};
+function plaqueHTML(d, lang) {
+  const t = PL[lang];
+  return `<div class="plaque" dir="${t.dir}"><span class="pl-cap">${esc(t.cap)}</span><div class="pl-row"><span class="pl-kind">${esc(t[d.kind === 'honor' ? 'honor' : 'memory'])}</span> <span lang="he" dir="rtl">${esc(d.name || '…')}</span>${d.nameLatin && lang !== 'he' ? `<span class="pl-lat">${esc(d.nameLatin)}</span>` : ''}${d.byLine ? `<div class="pl-by" dir="auto">${esc(d.byLine)}</div>` : ''}</div></div>`;
+}
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['ded', 'text', 'invite'].forEach(t => $('tab-' + t).hidden = t !== b.dataset.tab);
+  if (b.dataset.tab === 'text' && !content) loadContent();
+});
+
+/* ---------- Dedications ---------- */
+let deds = [], editing = null;
+async function loadDeds() {
+  try { deds = (await api('/dedications')).dedications; renderDeds(); }
+  catch (e) { msg('status', 'err', esc(e.message)); }
+}
+function renderDeds() {
+  const today = todayIso(), past = $('showPast').checked;
+  const rows = deds.filter(d => past || d.end >= today).sort((a, b) => a.start.localeCompare(b.start));
+  $('dEmpty').hidden = rows.length > 0;
+  $('dList').innerHTML = rows.map(d => {
+    const now = d.start <= today && d.end >= today;
+    const dates = d.start === d.end ? `${esc(d.start)}<span class="sub">${esc(heb(d.start, hebShort))}</span>` : `${esc(d.start)} – ${esc(d.end)}<span class="sub">${esc(heb(d.start, hebShort))} – ${esc(heb(d.end, hebShort))}</span>`;
+    return `<tr><td>${dates}</td><td>${d.kind === 'honor' ? 'In honor of' : 'In memory of'} <b dir="rtl" lang="he">${esc(d.name)}</b>${d.byLine ? `<span class="sub" dir="auto">${esc(d.byLine)}</span>` : ''}${d.privateNote ? `<span class="sub">Note: ${esc(d.privateNote)}</span>` : ''}</td>
+      <td>${!d.active ? '<span class="badge off">Hidden</span>' : now ? '<span class="badge now">Showing today</span>' : d.end < today ? '<span class="badge off">Past</span>' : '<span class="badge">Upcoming</span>'}</td>
+      <td><button class="btn small" data-edit="${d.id}">Edit</button></td></tr>`;
+  }).join('');
+}
+$('showPast').onchange = renderDeds;
+$('dList').onclick = e => { const b = e.target.closest('[data-edit]'); if (b) openDed(deds.find(d => d.id === +b.dataset.edit)); };
+$('dNew').onclick = () => openDed(null);
+function openDed(d) {
+  editing = d;
+  const t = todayIso();
+  $('dedFormTitle').textContent = d ? 'Edit dedication' : 'New dedication';
+  $('dStart').value = d ? d.start : t; $('dEnd').value = d ? d.end : t;
+  document.querySelector(`input[name=dKind][value=${d && d.kind === 'honor' ? 'honor' : 'memory'}]`).checked = true;
+  $('dName').value = d ? d.name : ''; $('dLatin').value = d ? d.nameLatin : ''; $('dBy').value = d ? d.byLine : '';
+  $('dNote').value = d ? d.privateNote : ''; $('dActive').checked = d ? d.active : true;
+  $('dDelete').hidden = !d; msg('dMsg');
+  $('dedForm').hidden = false; dedPreview(); $('dedForm').scrollIntoView({ behavior: 'smooth' }); $('dName').focus({ preventScroll: true });
+}
+function dedValue() {
+  return { start: $('dStart').value, end: $('dEnd').value, kind: document.querySelector('input[name=dKind]:checked').value, name: $('dName').value, nameLatin: $('dLatin').value, byLine: $('dBy').value, privateNote: $('dNote').value, active: $('dActive').checked };
+}
+function dedPreview() {
+  const v = dedValue();
+  $('dStartHeb').textContent = heb(v.start); $('dEndHeb').textContent = heb(v.end);
+  $('dPreview').innerHTML = plaqueHTML(v, 'he') + plaqueHTML(v, 'en');
+  const clash = deds.filter(d => d.active && (!editing || d.id !== editing.id) && d.start <= v.end && d.end >= v.start);
+  $('dOverlap').innerHTML = clash.length ? `<div class="msg warn">These dates overlap with ${clash.map(d => `<b dir="rtl">${esc(d.name)}</b> (${esc(d.start)} – ${esc(d.end)})`).join(', ')}. Both will show on the shared days, one under the other.</div>` : '';
+}
+['dStart', 'dEnd', 'dName', 'dLatin', 'dBy'].forEach(id => $(id).oninput = dedPreview);
+document.querySelectorAll('input[name=dKind]').forEach(r => r.onchange = dedPreview);
+$('dStart').addEventListener('change', () => { if ($('dEnd').value < $('dStart').value) { $('dEnd').value = $('dStart').value; dedPreview(); } });
+document.querySelectorAll('[data-len]').forEach(b => b.onclick = () => { if ($('dStart').value) { $('dEnd').value = isoAdd($('dStart').value, +b.dataset.len - 1); dedPreview(); } });
+$('dCancel').onclick = () => { $('dedForm').hidden = true; };
+$('dSave').onclick = async () => {
+  $('dSave').disabled = true;
+  try {
+    const v = dedValue();
+    if (editing) await api('/dedications/' + editing.id, 'PUT', v); else await api('/dedications', 'POST', v);
+    $('dedForm').hidden = true; await loadDeds();
+  } catch (e) { msg('dMsg', 'err', esc(e.message)); }
+  $('dSave').disabled = false;
+};
+$('dDelete').onclick = async () => {
+  if (!editing || !confirm('Delete this dedication? This cannot be undone. To hide it but keep it, untick "Show on the site" instead.')) return;
+  try { await api('/dedications/' + editing.id, 'DELETE'); $('dedForm').hidden = true; await loadDeds(); }
+  catch (e) { msg('dMsg', 'err', esc(e.message)); }
+};
+
+/* ---------- Invitation ---------- */
+async function loadInvite() {
+  try { const { invite } = await api('/settings'); $('iOn').checked = invite.on; $('iUrl').value = invite.url || ''; invitePreview(); }
+  catch (e) { /* shown in the status bar */ }
+}
+function invitePreview() {
+  const on = $('iOn').checked;
+  $('iPreview').innerHTML = on ? ['he', 'en'].map(l => `<div class="plaque invite" dir="${PL[l].dir}"><span>${esc(PL[l].invite)}</span><a>${esc(PL[l].btn)}</a></div>`).join('') : '<p class="hint">Off: days with no dedication show nothing.</p>';
+}
+$('iOn').onchange = invitePreview;
+$('iSave').onclick = async () => {
+  try { const { invite } = await api('/settings', 'PUT', { invite: { on: $('iOn').checked, url: $('iUrl').value } }); $('iOn').checked = invite.on; invitePreview(); msg('iMsg', 'ok', invite.on ? 'Saved. The invitation now shows on days with no dedication.' : 'Saved. The invitation is off.'); }
+  catch (e) { msg('iMsg', 'err', esc(e.message)); }
+};
+
+/* ---------- Service text ---------- */
+const LANGS = [['he', 'עברית', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'], ['yi', 'ייִדיש', 'rtl']];
+const FIELDS = [['title', 'Title', 'input'], ['summary', 'Summary (on the card)', 'textarea'], ['detail', 'Details (when the card is opened)', 'big'], ['place', 'Where', 'input'], ['who', 'Who', 'input']];
+let content = null, sel = null, orig = null, work = null, lang = 'he';
+async function loadContent() {
+  $('aList').innerHTML = '<p class="hint">Loading…</p>';
+  try { content = await api('/content'); renderAList(); }
+  catch (e) { $('aList').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; content = null; }
+}
+function renderAList() {
+  const q = $('aSearch').value.trim().toLowerCase();
+  const hit = a => !q || [a.id, a.title, a.i18n?.en?.title].some(x => (x || '').toLowerCase().includes(q));
+  $('aList').innerHTML = content.phases.map(p => {
+    const items = content.activities.filter(a => a.phase === p.id && hit(a)).sort((a, b) => a.order - b.order);
+    return items.length ? `<div class="ph">${esc(p.i18n?.en?.title || p.title)}</div>` + items.map(a => `<button data-a="${esc(a.id)}" aria-current="${sel === a.id}"><span dir="rtl" lang="he">${esc(a.title)}</span><small>${esc(a.i18n?.en?.title || '')} · ${esc(a.id)}${a.textStatus === 'reviewed' ? ' · reviewed' : ''}</small></button>`).join('') : '';
+  }).join('');
+}
+$('aSearch').oninput = () => content && renderAList();
+$('aList').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; if (dirty() && !confirm('Discard your unsaved changes to this step?')) return; openAct(b.dataset.a); };
+function openAct(id) {
+  sel = id; orig = content.activities.find(a => a.id === id); lang = 'he';
+  work = { he: {}, sources: structuredClone(orig.sources || []), learnMore: structuredClone(orig.learnMore || []), media: structuredClone(orig.media || []), textStatus: orig.textStatus || 'draft' };
+  for (const [f] of FIELDS) work.he[f] = orig[f] || '';
+  for (const [l] of LANGS.slice(1)) { work[l] = {}; for (const [f] of FIELDS) work[l][f] = orig.i18n?.[l]?.[f] || ''; }
+  $('edEmpty').hidden = true; $('edBody').hidden = false;
+  $('edTitle').innerHTML = `<span dir="rtl" lang="he">${esc(orig.title)}</span>`; $('edId').textContent = `id: ${orig.id} · phase: ${orig.phase}`;
+  $('edStatus').value = work.textStatus; $('edReason').value = ''; $('edAuth').value = ''; msg('edMsg');
+  renderAList(); renderLang(); renderLists(); refresh();
+}
+function renderLang() {
+  $('lTabs').innerHTML = LANGS.map(([l, n]) => `<button role="tab" data-l="${l}" aria-selected="${l === lang}">${esc(n)}</button>`).join('');
+  const dir = LANGS.find(x => x[0] === lang)[2];
+  $('lFields').innerHTML = FIELDS.map(([f, label, kind]) => {
+    const ref = lang !== 'he' && work.he[f] ? `<div class="ref" dir="rtl" lang="he">${esc(work.he[f])}</div>` : '';
+    const v = esc(work[lang][f]);
+    const ctl = kind === 'input' ? `<input type="text" data-f="${f}" dir="${dir}" value="${v}">` : `<textarea data-f="${f}" dir="${dir}" class="${kind === 'big' ? 'big' : ''}">${v}</textarea>`;
+    return `<label>${esc(label)}${lang !== 'he' ? ' <span class="hint">(empty means the Hebrew is shown)</span>' : ''}</label>${ref}${ctl}`;
+  }).join('');
+  refresh();
+}
+$('lTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lang = b.dataset.l; renderLang(); } };
+$('lFields').oninput = e => { const f = e.target.dataset.f; if (f) { work[lang][f] = e.target.value; refresh(); } };
+$('edStatus').onchange = () => { work.textStatus = $('edStatus').value; refresh(); };
+
+function srcRow(s, i) {
+  if (s.shared) {
+    const base = content.sharedSources?.[s.shared] || {};
+    return `<div class="lrow src"><div class="shared">Shared source: <span dir="rtl">${esc(base.ref || s.shared)}</span></div><div class="shared"></div><textarea data-list="sources" data-i="${i}" data-k="quote" dir="rtl" placeholder="quote">${esc(s.quote)}</textarea><span></span><button class="btn small danger" data-del="sources" data-i="${i}">Remove</button></div>`;
+  }
+  return `<div class="lrow src"><input type="text" data-list="sources" data-i="${i}" data-k="ref" dir="rtl" placeholder="Reference, e.g. משנה תמיד א, ב" value="${esc(s.ref)}"><input type="url" data-list="sources" data-i="${i}" data-k="url" placeholder="https://www.sefaria.org/…" value="${esc(s.url)}"><textarea data-list="sources" data-i="${i}" data-k="quote" dir="rtl" placeholder="Short exact quote">${esc(s.quote)}</textarea><label class="chk"><input type="checkbox" data-list="sources" data-i="${i}" data-k="verified" ${s.verified ? 'checked' : ''}> Checked against the text</label><button class="btn small danger" data-del="sources" data-i="${i}">Remove</button></div>`;
+}
+const linkRow = (list, x, i, ph) => `<div class="lrow"><input type="text" data-list="${list}" data-i="${i}" data-k="title" dir="auto" placeholder="${ph}" value="${esc(x.title)}"><input type="url" data-list="${list}" data-i="${i}" data-k="url" placeholder="https://…" value="${esc(x.url)}"><input type="text" data-list="${list}" data-i="${i}" data-k="by" dir="auto" placeholder="By, e.g. ויקימקדש (מכון המקדש)" value="${esc(x.by)}"><button class="btn small danger" data-del="${list}" data-i="${i}">Remove</button></div>`;
+function renderLists() {
+  $('edSources').innerHTML = work.sources.map(srcRow).join('') || '<p class="hint">No sources.</p>';
+  $('edLearn').innerHTML = work.learnMore.map((x, i) => linkRow('learnMore', x, i, 'Title')).join('') || '<p class="hint">No explanation links.</p>';
+  $('edMedia').innerHTML = work.media.map((x, i) => linkRow('media', x, i, 'Video title')).join('') || '<p class="hint">No videos.</p>';
+}
+$('editor').addEventListener('input', e => {
+  const el = e.target, list = el.dataset.list; if (!list) return;
+  work[list][+el.dataset.i][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value; refresh();
+});
+$('editor').addEventListener('change', e => { if (e.target.type === 'checkbox' && e.target.dataset.list) { work.sources[+e.target.dataset.i].verified = e.target.checked; refresh(); } });
+$('editor').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]'), a = e.target.closest('[data-add]');
+  if (d) { work[d.dataset.del].splice(+d.dataset.i, 1); renderLists(); refresh(); }
+  if (a) { const l = a.dataset.add; work[l].push(l === 'sources' ? { ref: '', url: '', quote: '', verified: false } : l === 'media' ? { kind: 'video', title: '', url: '', by: '' } : { title: '', url: '', by: '' }); renderLists(); refresh(); }
+});
+
+function changes() {
+  if (!orig) return [];
+  const c = [];
+  for (const [l, n] of LANGS) for (const [f, label] of FIELDS) {
+    const was = l === 'he' ? (orig[f] || '') : (orig.i18n?.[l]?.[f] || '');
+    if (work[l][f].trim() !== was.trim()) c.push(`${n}: ${label}`);
+  }
+  if (work.textStatus !== (orig.textStatus || 'draft')) c.push(`Text status: ${work.textStatus}`);
+  const norm = x => JSON.stringify((x || []).map(o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== undefined).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]))));
+  if (norm(work.sources) !== norm(orig.sources)) c.push('Sources');
+  if (norm(work.learnMore) !== norm(orig.learnMore)) c.push('Explanation links');
+  if (norm(work.media) !== norm(orig.media)) c.push('Videos');
+  return c;
+}
+const dirty = () => changes().length > 0;
+function refresh() {
+  const c = changes();
+  $('edDiff').innerHTML = c.length ? `<ul class="diff">${c.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : 'No changes yet.';
+  $('edSave').disabled = !c.length; $('edReset').disabled = !c.length;
+  document.querySelectorAll('#lTabs button').forEach(b => b.classList.toggle('dirty', c.some(x => x.startsWith(LANGS.find(l => l[0] === b.dataset.l)[1] + ':'))));
+}
+$('edReset').onclick = () => { if (confirm('Discard your changes to this step?')) openAct(sel); };
+$('edSave').onclick = async () => {
+  const reason = $('edReason').value.trim(), authority = $('edAuth').value.trim();
+  if (!reason || !authority) return msg('edMsg', 'err', 'Please fill in what changed and the halachic source before saving.');
+  if (!confirm('Publish this change to the live site? It will appear in about a minute and is recorded in the site history.')) return;
+  $('edSave').disabled = true; msg('edMsg', 'warn', 'Saving…');
+  try {
+    const edit = { textStatus: work.textStatus, sources: work.sources, learnMore: work.learnMore, media: work.media };
+    for (const [l] of LANGS) edit[l] = work[l];
+    const r = await api('/content/activities/' + encodeURIComponent(sel), 'PUT', { edit, reason, authority, baseSha: content.sha, base: orig });
+    if (r.unchanged) { msg('edMsg', 'warn', 'Nothing changed.'); return; }
+    const i = content.activities.findIndex(a => a.id === sel); content.activities[i] = r.activity; content.sha = r.sha || content.sha;
+    openAct(sel);
+    msg('edMsg', 'ok', `Saved. The site will update in about a minute.${r.commit ? ` <a href="${esc(r.commit)}" target="_blank" rel="noopener">See the change on GitHub</a>` : ''}`);
+  } catch (e) { msg('edMsg', 'err', esc(e.message)); refresh(); }
+};
+window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- Start ---------- */
+(async () => {
+  try {
+    const me = await api('/me');
+    $('me').textContent = me.email;
+    const missing = [];
+    if (!me.db) missing.push('the dedications database is not connected yet');
+    if (!me.github) missing.push('the GitHub key for text edits is not set yet');
+    if (missing.length) msg('status', 'warn', 'Setup is not finished: ' + missing.join(', and ') + '.');
+    if (me.db) { loadDeds(); loadInvite(); }
+  } catch (e) { msg('status', 'err', esc(e.message)); }
+})();
+</script>
+</body>
+</html>

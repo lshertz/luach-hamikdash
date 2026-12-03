@@ -1,6 +1,7 @@
 // Public API for לוח המקדש. Static pages are served from public/; this Worker answers /api/* and /day/*.
 // All data and day logic come from public/index.html through src/generated/core.js (scripts/build-core.mjs).
 import C from './generated/core.js';
+import { admin, publicDedications } from './admin.js';
 
 const SITE = 'https://luachhamikdash.org';
 const VERSION = 'v1';
@@ -170,6 +171,7 @@ function index() {
       month: `${b}/month/YYYY-MM`,
       range: `${b}/range?from=YYYY-MM-DD&to=YYYY-MM-DD`,
       activities: `${b}/activities`,
+      dedications: `${b}/dedications?date=YYYY-MM-DD`,
       activity: `${b}/activities/{id}`,
       link: `${SITE}/day/YYYY-MM-DD`,
     },
@@ -216,6 +218,10 @@ function api(path, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // The admin panel and its API (signed-in only; see src/admin.js).
+    if (url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname.startsWith('/api/admin/')) return admin(request, env);
+    // Dedications for one day, shown as the plaque beside the date.
+    if (url.pathname === `/api/${VERSION}/dedications` && (request.method === 'GET' || request.method === 'HEAD')) return publicDedications(url, env);
     if (url.pathname.startsWith('/api/')) {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...CORS, 'Access-Control-Max-Age': '86400' } });
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'Use GET');

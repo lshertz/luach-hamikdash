@@ -79,6 +79,19 @@ input[type=date]{border:1px solid var(--line);background:var(--surface);color:va
 .dayhead{display:flex;gap:14px;align-items:center;margin:22px 0 14px}
 .dayhead>div{flex:0 1 auto;min-width:0}
 .dayhead .nav{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0}
+.dayhead .plaque{flex:1 1 260px;margin-inline-start:auto;max-width:520px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 18px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(135deg,var(--gold-soft),var(--surface));box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px color-mix(in srgb,var(--gold) 45%,transparent);text-align:center}
+.plaque .pl-cap{font-family:var(--title);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--gold)}
+.plaque .pl-row{font-family:var(--display);font-size:clamp(17px,2.4vw,21px);font-weight:700;line-height:1.3;color:var(--ink);text-wrap:balance}
+.plaque .pl-row+.pl-row{border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);margin-top:4px;padding-top:4px}
+.plaque .pl-kind{font-weight:500;color:var(--muted)}
+.plaque .pl-lat{display:block;font-family:var(--title);font-size:13px;font-weight:500;color:var(--muted)}
+.plaque .pl-by{font-size:13px;color:var(--muted)}
+.plaque.invite{border-style:dashed;background:transparent;box-shadow:none;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;text-align:start}
+.plaque.invite span{font-size:14px;color:var(--muted)}
+.plaque.invite a{flex:none;font-family:var(--title);font-weight:700;font-size:14px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;text-decoration:none}
+.plaque.invite a:hover{background:var(--gold-soft)}
+.sheet .s-ded{text-align:center;font-size:14px;border:1px solid #A97E22;border-radius:6px;padding:5px 10px;margin:0 0 12px;color:#333}
+.sheet .s-ded b{font-family:var(--display)}
 .hdate{font-family:var(--title);font-weight:700;font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:0;text-wrap:balance}
 .gdate{color:var(--muted);font-size:15px}
 .settings{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
@@ -204,6 +217,8 @@ body:not(.show-z) .z-only{display:none!important}
 
 @media (max-width:560px){
   .dayhead{gap:10px}
+  .dayhead{flex-wrap:wrap}
+  .dayhead .plaque{flex-basis:100%;order:3;max-width:none}
 
   .sheet{padding:24px 18px}
 }
@@ -7166,6 +7181,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  mgaDesc:'שעות זמניות מעלות השחר עד צאת הכוכבים; צאת הכוכבים במרחק שווה מהשקיעה.',
  alotDesc:'עלות השחר: ארבעה מילין לפני הנץ. 72 דקות: מיל של 18 דקות. 90 או 96 דקות: מיל של 22.5 או 24 דקות. 16.1°: המקבילה האסטרונומית של 72 דקות בירושלים בתקופת השוויון (חישוב מודרני).',nightBefore:' בלילה שלפני',notBefore:'לא לפני {0}',from:'מ־{0}',usual:'בפועל {0}',
  specialChip:'מיוחד ליום זה',wikiChip:'ויקימקדש',wikiBy:'ויקימקדש (מכון המקדש)',videosChip:'▶ {0} סרטונים',
+ plCap:'יום זה מוקדש',plMemory:'לעילוי נשמת',plHonor:'לכבוד',plInvite:'הקדישו יום זה לעילוי נשמת או לכבוד אדם יקר',plInviteBtn:'להקדשה',plAria:'הקדשת היום',
  prevDay:'היום הקודם',nextDay:'היום הבא',prevArrow:'›',nextArrow:'‹',skyAria:'סדר היום במבט אחד',
  legendCount:'{0} עבודות היום, לפי הסדר',legendSpecial:'עבודה מיוחדת ליום זה',legendVerified:'מקור אומת',
  monthExtras:'+{0} עבודות מיוחדות',prevMonth:'› החודש הקודם',nextMonth:'החודש הבא ‹',
@@ -7191,6 +7207,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  mgaDesc:'Seasonal hours from dawn to nightfall; nightfall is the same interval after sunset as dawn is before sunrise.',
  alotDesc:'Dawn: four mil before sunrise. 72 minutes: a mil of 18 minutes. 90 or 96 minutes: a mil of 22.5 or 24 minutes. 16.1°: the astronomical equivalent of 72 minutes in Jerusalem at the equinox (a modern calculation).',nightBefore:' (the night before)',notBefore:'not before {0}',from:'from {0}',usual:'in practice {0}',
  specialChip:'Special today',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (The Temple Institute)',videosChip:'▶ {0} videos',
+ plCap:'This day is dedicated',plMemory:'In memory of',plHonor:'In honor of',plInvite:'Dedicate this day in memory or in honor of a loved one',plInviteBtn:'Dedicate',plAria:'Dedication of the day',
  prevDay:'Previous day',nextDay:'Next day',prevArrow:'‹',nextArrow:'›',skyAria:'The day at a glance',
  legendCount:'{0} services today, in order',legendSpecial:'Special to this day',legendVerified:'Source verified',
  monthExtras:'+{0} special services',prevMonth:'‹ Previous month',nextMonth:'Next month ›',
@@ -7216,6 +7233,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  mgaDesc:'Heures saisonnières de l’aube à la tombée de la nuit ; la nuit suit le coucher du même intervalle que l’aube précède le lever.',
  alotDesc:'Aube : quatre mil avant le lever. 72 minutes : un mil de 18 minutes. 90 ou 96 minutes : un mil de 22,5 ou 24 minutes. 16,1° : équivalent astronomique de 72 minutes à Jérusalem à l’équinoxe (calcul moderne).',nightBefore:' (la nuit précédente)',notBefore:'pas avant {0}',from:'dès {0}',usual:'en pratique {0}',
  specialChip:'Propre à ce jour',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (Institut du Temple)',videosChip:'▶ {0} vidéos',
+ plCap:'Cette journée est dédiée',plMemory:'À la mémoire de',plHonor:'En l’honneur de',plInvite:'Dédiez cette journée à la mémoire ou en l’honneur d’un être cher',plInviteBtn:'Dédier',plAria:'Dédicace du jour',
  prevDay:'Jour précédent',nextDay:'Jour suivant',prevArrow:'‹',nextArrow:'›',skyAria:'La journée d’un coup d’œil',
  legendCount:'{0} services aujourd’hui, dans l’ordre',legendSpecial:'Propre à ce jour',legendVerified:'Source vérifiée',
  monthExtras:'+{0} services particuliers',prevMonth:'‹ Mois précédent',nextMonth:'Mois suivant ›',
@@ -7241,6 +7259,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  mgaDesc:'Horas proporcionales desde el alba hasta el anochecer; el anochecer sigue a la puesta del sol con el mismo intervalo con que el alba precede a la salida.',
  alotDesc:'Alba: cuatro mil antes de la salida del sol. 72 minutos: un mil de 18 minutos. 90 o 96 minutos: un mil de 22,5 o 24 minutos. 16,1°: equivalente astronómico de 72 minutos en Jerusalén en el equinoccio (cálculo moderno).',nightBefore:' (la noche anterior)',notBefore:'no antes de {0}',from:'desde {0}',usual:'en la práctica {0}',
  specialChip:'Propio de este día',wikiChip:'WikiMikdash',wikiBy:'WikiMikdash (Instituto del Templo)',videosChip:'▶ {0} videos',
+ plCap:'Este día está dedicado',plMemory:'En memoria de',plHonor:'En honor de',plInvite:'Dedique este día en memoria o en honor de un ser querido',plInviteBtn:'Dedicar',plAria:'Dedicatoria del día',
  prevDay:'Día anterior',nextDay:'Día siguiente',prevArrow:'‹',nextArrow:'›',skyAria:'El día de un vistazo',
  legendCount:'{0} servicios hoy, en orden',legendSpecial:'Propio de este día',legendVerified:'Fuente verificada',
  monthExtras:'+{0} servicios especiales',prevMonth:'‹ Mes anterior',nextMonth:'Mes siguiente ›',
@@ -7266,6 +7285,7 @@ yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המ�
  mgaDesc:'שעות זמניות פֿון עלות השחר ביז צאת הכוכבים; צאת הכוכבים איז אַזוי ווײַט נאָך דער שקיעה ווי עלות השחר פֿאַרן הנץ.',
  alotDesc:'עלות השחר: פֿיר מיל פֿאַרן הנץ. 72 מינוט: אַ מיל פֿון 18 מינוט. 90 אָדער 96 מינוט: אַ מיל פֿון 22.5 אָדער 24 מינוט. 16.1°: דער אַסטראָנאָמישער גלײַכווערט פֿון 72 מינוט אין ירושלים בײַ דער תקופה (אַ מאָדערנער חשבון).',nightBefore:' (די פֿריִערדיקע נאַכט)',notBefore:'נישט פֿריִער ווי {0}',from:'פֿון {0}',usual:'בפועל {0}',
  specialChip:'מיוחד פֿאַר דעם טאָג',wikiChip:'וויקימקדש',wikiBy:'וויקימקדש (מכון המקדש)',videosChip:'▶ {0} ווידעאָס',
+ plCap:'דער טאָג איז געווידמעט',plMemory:'לעילוי נשמת',plHonor:'לכבוד',plInvite:'ווידמעט דעם טאָג לעילוי נשמת אָדער לכבוד אַ נאָענטן',plInviteBtn:'ווידמען',plAria:'די הקדשה פֿונעם טאָג',
  prevDay:'דער פֿריִערדיקער טאָג',nextDay:'דער קומענדיקער טאָג',prevArrow:'›',nextArrow:'‹',skyAria:'דער טאָג מיט איין בליק',
  legendCount:'{0} עבודות היינט, לויטן סדר',legendSpecial:'מיוחד פֿאַר דעם טאָג',legendVerified:'מקור באַשטעטיקט',
  monthExtras:'+{0} מיוחדע עבודות',prevMonth:'› פֿריִערדיקער חודש',nextMonth:'קומענדיקער חודש ‹',
@@ -7644,6 +7664,7 @@ function renderDay(){
         ${key(cur)!==key(todayD())?`<button class="btn todaychip" data-today="1">${esc(t('backToday'))}</button>`:''}
       </div>
       <button class="nav" data-step="1" aria-label="${esc(t('nextDay'))}">${chev(1)}</button>
+      <aside class="plaque" id="plaque" aria-label="${esc(t('plAria'))}" hidden></aside>
     </div>
     <div class="skywrap"><div class="sky" aria-label="${esc(t('skyAria'))}">
       <div class="phases phbtns">${phases.map(p=>`<button data-jump="ph-${p.id}" style="--n:${stripFor(p).length}">${phaseTitle(p)[0]}</button>`).join('')}</div>
@@ -7672,6 +7693,34 @@ function renderDay(){
       </section>`).join('')}
     ${off.length?`<section class="phase offday" id="ph-off"><h2>${esc(t('notToday'))}</h2><ul class="offlist">${off.map(a=>`<li><button data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b>${restrToday(a,info).length?` <span${restrToday(a,info).every(r=>r.i18n&&r.i18n[LANG])||LANG==='he'?'':' lang="he" dir="rtl"'}>${esc(restrToday(a,info).map(rText).join(' '))}</span>`:''}</button></li>`).join('')}</ul></section>`:''}
     ${notes.length?`<section class="phase notes"><h2>${esc(t('notesTitle'))}</h2>${notes.map(a=>`<button class="notecard" data-open="${a.id}"><b>${heSpan(a.title,a,'title')}</b><span>${heSpan(a.summary,a,'summary')}</span></button>`).join('')}</section>`:''}`;
+}
+
+
+/* ---------- Dedication plaque ----------
+   Dedications are kept by the site's server (/api/v1/dedications) and edited in the admin panel.
+   The plaque stays hidden on days with no dedication, and when the page is opened as a local file. */
+var plaqueCache = new Map(), plaqueNow = {};
+function plaqueData(d){
+  const k = iso(d);
+  if(!/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+  if(!plaqueCache.has(k)) plaqueCache.set(k, fetch('/api/v1/dedications?date='+k).then(r=>r.ok?r.json():null).then(x=>(plaqueNow[k]=x,x)).catch(()=>null));
+  return plaqueCache.get(k);
+}
+function plaqueRows(x){
+  return (x.dedications||[]).map(d=>`<div class="pl-row"><span class="pl-kind">${esc(t(d.kind==='honor'?'plHonor':'plMemory'))}</span> <span lang="he" dir="rtl">${esc(d.name)}</span>${d.nameLatin&&LANG!=='he'&&LANG!=='yi'?`<span class="pl-lat" dir="auto">${esc(d.nameLatin)}</span>`:''}${d.byLine?`<div class="pl-by" dir="auto">${esc(d.byLine)}</div>`:''}</div>`).join('');
+}
+function safeLink(u){ return /^(https:\/\/|mailto:)/i.test(u||'') ? u : ''; }
+function renderPlaque(){
+  const d = cur;
+  plaqueData(d).then(x=>{
+    const el = document.getElementById('plaque');
+    if(!el || key(cur)!==key(d)) return;
+    if(x && x.dedications && x.dedications.length){
+      el.className='plaque'; el.innerHTML=`<span class="pl-cap">${esc(t('plCap'))}</span>${plaqueRows(x)}`; el.hidden=false;
+    } else if(x && x.invite && safeLink(x.invite.url)){
+      el.className='plaque invite'; el.innerHTML=`<span>${esc(t('plInvite'))}</span><a href="${esc(safeLink(x.invite.url))}" target="_blank" rel="noopener">${esc(t('plInviteBtn'))}</a>`; el.hidden=false;
+    } else { el.hidden=true; el.innerHTML=''; }
+  });
 }
 
 /* ---------- Month view ---------- */
@@ -7708,6 +7757,13 @@ function renderMonth(){
 }
 
 /* ---------- Print sheets ---------- */
+/* The day's dedication on the printed sheet, when the plaque has already been loaded for that day. */
+function sheetDedication(){
+  const x = plaqueNow[iso(cur)];
+  if(!x || !x.dedications || !x.dedications.length) return '';
+  return `<div class="s-ded">${esc(t('plCap'))}: ${x.dedications.map(d=>`${esc(t(d.kind==='honor'?'plHonor':'plMemory'))} <b lang="he" dir="rtl">${esc(d.name)}</b>${d.byLine?` · ${esc(d.byLine)}`:''}`).join(' · ')}</div>`;
+}
+
 function daySheet(){
   const info=dayInfo(cur), all=schedule(info), Z=zmanim(cur); curInfo=info;
   const list=all.filter(a=>a.kind!=='note'), pub=list.filter(a=>a.kind!=='yachid'), notes=all.filter(a=>a.kind==='note'), off=blocked(info);
@@ -7718,6 +7774,7 @@ function daySheet(){
       <div class="s-sub">${esc(t('weekdayFmt',t('weekdays')[info.wd]))}${info.labels.map(labelText).filter(x=>x!==t('weekdays')[info.wd]).map(x=>' · '+esc(x)).join('')}${opt.secular?' · '+esc(secular(cur)):''}</div>
       ${opt.zmanim?`<div class="s-sub">${esc(t('sheetZ',methodName(opt.method),tl('alotsShort',opt.alot)))}${ZKEYS.map(k=>`${esc(tl('z',k))} ${hm(Z[k])}`).join(' · ')}</div>`:''}</div>
       <div class="s-brand">${esc(t('appName'))}</div></div>
+    ${sheetDedication()}
     <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>a.kind==='yachid'?`<span class="y">${icon('dove')}<i>${esc(t('yachidShort'))}</i></span>`:`<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${pub.indexOf(a)+1}</i></span>`).join('')}</div></div>`).join('')}</div>
     ${phases.map(p=>`<h3>${p.id==='musaf'&&p.items.every(a=>a.kind==='yachid')?esc(t('yachidTitle')):heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.filter((a,i)=>!(p.id==='musaf'&&a.kind==='yachid')||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>{
       if(p.id==='musaf'&&a.kind==='yachid'){ const ys=p.items.filter(x=>x.kind==='yachid'); return `<li class="y"><span class="s-n">◇</span><span class="s-ic">${icon('dove')}</span><span class="s-tx"><b>${esc(t('yachidTitle'))}</b> <span class="s-t">${esc(t('betweenTamids'))}</span> — ${ys.map(y=>heSpan(y.title,y,'title')).join(' · ')}</span></li>`; }
@@ -7879,7 +7936,7 @@ function render(){
     document.querySelector('#printBtn .bl').textContent=t('print'); $('printBtn').setAttribute('aria-label',t('print'));
     document.getElementById('dayView').hidden=view!=='day';
     document.getElementById('monthView').hidden=view!=='month';
-    view==='day'?renderDay():renderMonth();
+    view==='day'?(renderDay(),renderPlaque()):renderMonth();
     pa.innerHTML = view==='day'?daySheet():monthSheet();
   }
   writeHash();
