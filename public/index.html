@@ -105,7 +105,7 @@ input[type=date]{border:1px solid var(--line);background:var(--surface);color:va
 .df-kind label{display:flex;align-items:center;gap:6px;font-size:16px}
 .df-kind input{accent-color:var(--gold);width:18px;height:18px}
 .df-f{display:flex;flex-direction:column;gap:3px;margin:0 0 10px;font-size:14px;font-weight:600;min-width:0}
-.df-f input,.df-f textarea{font:inherit;font-size:16px;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.df-f input,.df-f textarea{font:inherit;font-size:16px;font-weight:400;padding:8px 10px;padding-inline-end:2.6em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .df-f input:focus,.df-f textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .df-f small{font-weight:400;color:var(--muted);font-size:13px}
 .df-f [aria-invalid="true"]{border-color:#c0392b}
@@ -7772,19 +7772,19 @@ function openDedForm(d,email,from){
       <label><input type="radio" name="kind" value="memory" checked> ${esc(t('plMemory'))}</label>
       <label><input type="radio" name="kind" value="honor"> ${esc(t('plHonor'))}</label>
     </fieldset>
-    <label class="df-f"><span>${esc(t('dfName'))} *</span><input name="name" required maxlength="200" dir="auto" autocomplete="off"><small>${esc(t('dfNameHint'))}</small></label>
+    <label class="df-f"><span>${esc(t('dfName'))} *</span><input name="name" required maxlength="200" dir="auto" autocomplete="off" data-1p-ignore data-lpignore="true"><small>${esc(t('dfNameHint'))}</small></label>
     <div class="df-row">
       <label class="df-f"><span>${esc(t('dfFrom'))} *</span><input type="date" name="start" required value="${v}"><small data-heb="start"></small></label>
       <label class="df-f"><span>${esc(t('dfTo'))}</span><input type="date" name="end" value="${v}"><small data-heb="end"></small></label>
     </div>
-    <label class="df-f"><span>${esc(t('dfBy'))}</span><input name="byLine" maxlength="200" dir="auto" autocomplete="off"><small>${esc(t('dfByHint'))}</small></label>
+    <label class="df-f"><span>${esc(t('dfBy'))}</span><input name="byLine" maxlength="200" dir="auto" autocomplete="off" data-1p-ignore data-lpignore="true"><small>${esc(t('dfByHint'))}</small></label>
     <h3>${esc(t('dfYou'))}</h3>
     <div class="df-row">
       <label class="df-f"><span>${esc(t('dfYourName'))} *</span><input name="requester" required maxlength="120" autocomplete="name" dir="auto"></label>
       <label class="df-f"><span>${esc(t('dfEmail'))} *</span><input type="email" name="email" required maxlength="200" autocomplete="email" dir="ltr"></label>
     </div>
     <label class="df-f"><span>${esc(t('dfPhone'))}</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" dir="ltr"></label>
-    <label class="df-f"><span>${esc(t('dfMsg'))}</span><textarea name="message" rows="3" maxlength="2000" dir="auto"></textarea></label>
+    <label class="df-f"><span>${esc(t('dfMsg'))}</span><textarea name="message" rows="3" maxlength="2000" dir="auto" data-1p-ignore></textarea></label>
     <label class="df-hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
     <div id="dfNote" role="status" aria-live="polite"></div>
     <div class="df-actions"><button class="btn" type="submit" id="dfSend">${esc(t('dfSend'))}</button></div>
