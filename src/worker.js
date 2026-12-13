@@ -128,6 +128,7 @@ function day(d, o, full) {
     window: a.window || null,
     restrictions: restrictions(a, o.lang),
     url: pageUrl(d, a.id),
+    follows: a.seq ? ((C.stand && C.stand(a.seq.after)) || C.byId[a.seq.after] || {}).id || null : null,
     earliest: ruleOut(C.rule(a), a, Z, o.lang),
     usual: time(C.usual(a, Z)),
     latest: latestOut(a, d, o),
