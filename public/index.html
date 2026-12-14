@@ -202,6 +202,8 @@ body:not(.show-z) .z-only{display:none!important}
 .chain{margin:4px 0 10px;padding-inline-start:26px;font-size:14px;line-height:1.7;color:var(--muted)} .chain li.cur{color:var(--ink);font-weight:700} .chain li.cur::marker{color:var(--gold)} .chain small{font-weight:400} .chain-src{margin-bottom:12px}
 .src{border-inline-start:3px solid var(--gold);padding-block:6px;padding-inline:12px 0;margin:0 0 12px}
 .src .ref{font-weight:700}
+.src.head{margin-bottom:4px}
+.comm{margin:-4px 0 12px;padding-inline-start:22px}.comm .src{border-inline-start-color:var(--muted);margin-bottom:8px}.comm .src .ref{font-weight:600;font-size:14px}.comm .src blockquote{font-size:16px}
 .src blockquote{font-family:var(--display);font-size:18px;line-height:1.7;margin:4px 0}
 .draftbox{background:var(--draft-bg);color:var(--draft-ink);border-radius:8px;padding:8px 12px;font-size:14px}
 .wiki{display:grid;gap:8px}
@@ -9089,6 +9091,23 @@ function srcBlock(s,check){
   const r=refText(s.ref), he=r===s.ref&&LANG!=='he';
   return `<div class="src"><div class="ref${he?' he" lang="he" dir="rtl':''}">${esc(r)} ${check}</div>${s.quote?`<blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>`:''}${s.url?`<a href="${esc(srcUrl(s.url))}" target="_blank" rel="noopener">${esc(t('fullSource'))}</a>`:''}</div>`;
 }
+/* Sources shown like a mikraot gedolot / Vilna Shas: each commentary sits under the text it explains. */
+const COMM=[['רש״י ',''],['תוספות יום טוב ','משנה '],['ברטנורא ','משנה '],['פירוש המשנה לרמב״ם ','משנה '],['תוספות ','בבלי '],
+  ['כסף משנה ','רמב״ם '],['לחם משנה ','רמב״ם '],['משנה למלך ','רמב״ם '],['השגות הראב״ד ','רמב״ם ']];
+const commBase = r => { for(const [p,b] of COMM) if(r.startsWith(p)) return b+r.slice(p.length); return null; };
+const LAYER = r => /^משנה /.test(r)?1:/^תוספתא /.test(r)?2:/^(ספרא|ספרי|מכילתא) /.test(r)?3:/^ירושלמי /.test(r)?4:/^בבלי /.test(r)?5:/^רמב״ם /.test(r)?8:/^שולחן ערוך /.test(r)?13:0;
+const refPos = r => { const m=r.match(/^(.*) ([א-ת״׳]+), ([א-ת״׳]+)/); return m?{book:m[1],c:ungem(m[2]),v:ungem(m[3])}:{book:r,c:0,v:0}; };
+function srcTree(srcs){
+  const prim=srcs.filter(s=>!commBase(s.ref)).map(s=>({s,kids:[]}));
+  for(const s of srcs){ const b=commBase(s.ref); if(!b) continue;
+    let g=prim.find(x=>x.s.ref===b);
+    if(!g){ g={s:{ref:b},kids:[],head:true}; const pb=refPos(b);
+      const i=prim.findIndex(x=>{ const L=LAYER(x.s.ref), px=refPos(x.s.ref); return L>LAYER(b) || L===LAYER(b) && px.book===pb.book && (px.c>pb.c || px.c===pb.c && px.v>pb.v); });
+      prim.splice(i<0?prim.length:i,0,g); }
+    g.kids.push(s); }
+  return prim.map(g=>(g.head?`<div class="src head"><div class="ref${refText(g.s.ref)===g.s.ref&&LANG!=='he'?' he" lang="he" dir="rtl':''}">${esc(refText(g.s.ref))}</div></div>`:srcBlock(g.s,''))
+    +(g.kids.length?`<div class="comm">${g.kids.map(k=>srcBlock(k,'')).join('')}</div>`:'')).join('');
+}
 function earliestText(a){
   const r=rule(a), x=earliest(a,zmanim(cur));
   if(x==null) return '';
@@ -9489,7 +9508,7 @@ function openDetail(id,fromHistory){
     ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he" dir="rtl">${esc(w.title)}</span><small>${esc(w.by&&LANG!=='he'&&LANG!=='yi'?t('wikiBy'):w.by||'')} ↗</small></a>`).join('')}</div>`:''}
     <h4 class="z-only">${esc(showsClock(a,rule(a)||{})?t('earliestH',hebLabel(heb(cur))):t('orderH'))}</h4><div class="z-only">${a.seq?seqChain(a):''}${earliestText(a)}</div>
     <h4>${esc(t('sources'))}</h4>
-    ${srcs.length?srcs.map(s=>srcBlock(s,'')).join(''):''}
+    ${srcs.length?srcTree(srcs):''}
     ${(a.media||[]).length?`<h4>${esc(t('video'))}</h4>${a.media.map(m=>`<div class="src"><a href="${esc(m.url)}" target="_blank" rel="noopener">▶ ${esc(m.title)}</a><div class="meta">${esc(m.by||'')}</div></div>`).join('')}`:''}`;
   dr.hidden=false; document.getElementById('scrim').hidden=false;
   document.getElementById('dClose').focus();
