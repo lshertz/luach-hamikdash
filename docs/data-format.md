@@ -19,6 +19,7 @@ The page (`public/index.html`) renders whatever is in its embedded JSON (`<scrip
 | `replaces` | optional list of ids this activity hides on the days it applies (e.g. `yk-tamid-shachar` replaces the regular morning steps on Yom Kippur) |
 | `learnMore` | list of `{title, url, by}` explanation links; primary explanation source is ויקימקדש (wiki.temple.org.il). Shown first in the detail panel |
 | `earliest` | earliest time for this step: `{zman, hours?, ref, url, quote, verified}`. `zman` is one of `alot`, `netz`, `chatzot`, `mincha-gedola`, `shkia`, `tzeit`, `chatzot-layla` (the night before), `night-start` (tzeit of the previous evening), or `hour` with `hours` = seasonal hours after netz (e.g. 6.5, 7.5). The page computes the clock time for Jerusalem each day |
+| `seq` | optional, for the steps of the set order of the service, as the Rambam rules (הלכות תמידין ומוספין ו, כרבנן; it differs from Abaye's order in בבלי יומא לג, א only on the lamps, the blood and the incense): `{after: id, clock?: true}`. `after` is the step that comes just before. The card then shows "אחרי …" instead of a clock time, because the step has no time of its own; `clock: true` also shows the step's own earliest time (used for the slaughter of the Tamid, which may not be done before it is light). The detail panel lists the whole order with this step marked |
 | `earliestOn` | optional per-day overrides: `{"erev-pesach": {...}, "yom-kippur": {...}}` in the same shape |
 | `media` | list of `{kind:"video", title, url, by}` (traditional sources only) |
 

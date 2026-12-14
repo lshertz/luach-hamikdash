@@ -32,6 +32,7 @@ export default {
   t, tl, c, gem, heb, dayInfo, schedule, zmanim, rule, earliest, usual, isExtra,
   // Helpers that newer versions of the page may add; null when the page doesn't define them.
   blocked: typeof blocked === 'function' ? blocked : null,
+  stand: typeof stand === 'function' ? stand : null,
   setLang(l){ LANG = I18N[l] ? l : 'he'; },
   setDay(info){ curInfo = info; },
 };

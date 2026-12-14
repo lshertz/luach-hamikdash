@@ -199,6 +199,7 @@ body:not(.show-z) .z-only{display:none!important}
 .drawer h4{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px;font-weight:700}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}
 .facts dt{color:var(--muted)} .facts dd{margin:0}
+.chain{margin:4px 0 10px;padding-inline-start:26px;font-size:14px;line-height:1.7;color:var(--muted)} .chain li.cur{color:var(--ink);font-weight:700} .chain li.cur::marker{color:var(--gold)} .chain small{font-weight:400} .chain-src{margin-bottom:12px}
 .src{border-inline-start:3px solid var(--gold);padding-block:6px;padding-inline:12px 0;margin:0 0 12px}
 .src .ref{font-weight:700}
 .src blockquote{font-family:var(--display);font-size:18px;line-height:1.7;margin:4px 0}
@@ -483,23 +484,23 @@ body.home .cal-only{display:none!important}
   {
    "id": "shachar",
    "title": "תמיד של שחר",
-   "sub": "סדר העבודה של הבוקר, לפי סדר אביי",
+   "sub": "סדר העבודה של הבוקר, לפי פסק הרמב״ם",
    "i18n": {
     "en": {
      "title": "Morning Tamid",
-     "sub": "The morning service, in Abaye's order"
+     "sub": "The morning service, in the Rambam's order"
     },
     "fr": {
      "title": "Tamid du matin",
-     "sub": "Le service du matin, dans l’ordre d’Abayé"
+     "sub": "Le service du matin, dans l’ordre du Rambam"
     },
     "es": {
      "title": "Tamid de la mañana",
-     "sub": "El servicio de la mañana, en el orden de Abaie"
+     "sub": "El servicio de la mañana, en el orden del Rambam"
     },
     "yi": {
      "title": "תמיד של שחר",
-     "sub": "די עבודה פֿון דער פֿרי, לויטן סדר פֿון אביי"
+     "sub": "די עבודה פֿון דער פֿרי, לויטן סדר פֿונעם רמב״ם"
     }
    }
   },
@@ -941,6 +942,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "maarachah-gedolah",
+   "seq": {
+    "after": "terumat-hadeshen"
+   },
    "title": "המערכה הגדולה",
    "phase": "prep",
    "order": 20,
@@ -1031,6 +1035,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "maarachah-ketoret",
+   "seq": {
+    "after": "maarachah-gedolah"
+   },
    "title": "המערכה השנייה של קטורת",
    "phase": "prep",
    "order": 30,
@@ -1117,6 +1124,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "shnei-gezirim",
+   "seq": {
+    "after": "maarachah-ketoret"
+   },
    "title": "סידור שני גזירי עצים",
    "phase": "prep",
    "order": 40,
@@ -1203,6 +1213,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "dishun-penimi",
+   "seq": {
+    "after": "shnei-gezirim"
+   },
    "title": "דישון המזבח הפנימי",
    "phase": "shachar",
    "order": 50,
@@ -1301,6 +1314,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "hatavat-5",
+   "seq": {
+    "after": "dam-hatamid"
+   },
    "title": "הטבת חמש נרות",
    "phase": "shachar",
    "order": 60,
@@ -1311,12 +1327,14 @@ body.home .cal-only{display:none!important}
    "place": "ההיכל, המנורה",
    "who": "הכהן שזכה בפייס",
    "summary": "ניקוי והכנה של חמישה מנרות המנורה.",
-   "detail": "הטבת הנרות נעשית בשני שלבים, והקרבת דם התמיד מפרידה ביניהם. הסדר כאן לפי אביי, וכך גם ברמב״ם (תמידין ו, ג). במשנה תמיד (ג, ט) ההטבה מתוארת לפני השחיטה.",
+   "detail": "הטבת הנרות נעשית בשני שלבים: חמש נרות, ואחר כך שתי הנרות הנותרות.",
    "textStatus": "draft",
    "sources": [
     {
-     "shared": "yoma33a",
-     "quote": "וַהֲטָבַת חָמֵשׁ נֵרוֹת קוֹדֵם לְדַם הַתָּמִיד"
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
+     "quote": "ואחר שזורקין את הדם מטיב זה שבהיכל חמש נרות",
+     "verified": true
     },
     {
      "ref": "שמות ל, ז",
@@ -1385,28 +1403,28 @@ body.home .cal-only{display:none!important}
     "en": {
      "title": "Trimming five lamps",
      "summary": "Cleaning out five of the Menorah's lamps and putting in fresh wicks and oil.",
-     "detail": "The lamps are trimmed in two stages, with the blood of the Tamid between them. The order here follows Abaye, as does the Rambam (Temidin uMusafin 6:3). Mishnah Tamid 3:9 places the trimming before the slaughter.",
+     "detail": "The lamps are trimmed in two stages: five lamps, and later the remaining two.",
      "place": "The Heichal (Sanctuary), the Menorah",
      "who": "The kohen chosen by lottery"
     },
     "fr": {
      "title": "La préparation de cinq lampes",
      "summary": "On nettoie cinq des lampes de la Menora et on y met de nouvelles mèches et de l’huile.",
-     "detail": "Les lampes sont préparées en deux temps, avec le sang du Tamid entre les deux. L’ordre suit ici Abayé, comme le Rambam (Temidin ouMoussafin 6:3). La Michna (Tamid 3:9) place la préparation des lampes avant l’abattage.",
+     "detail": "Les lampes sont préparées en deux temps : cinq lampes, puis plus tard les deux restantes.",
      "place": "Le Heikhal (sanctuaire), la Menora",
      "who": "Le cohen désigné par le tirage au sort"
     },
     "es": {
      "title": "La preparación de cinco lámparas",
      "summary": "Se limpian cinco de las lámparas de la Menorá y se les ponen mechas y aceite nuevos.",
-     "detail": "Las lámparas se preparan en dos etapas, con la sangre del Tamid entre ambas. El orden sigue aquí a Abaie, como el Rambam (Temidín uMusafín 6:3). La Mishná (Tamid 3:9) sitúa la preparación antes del degüello.",
+     "detail": "Las lámparas se preparan en dos etapas: cinco lámparas y, más tarde, las dos restantes.",
      "place": "El Heijal (Santuario), la Menorá",
      "who": "El kohén elegido por sorteo"
     },
     "yi": {
      "title": "הטבת חמש נרות",
      "summary": "מע רייניקט אויס פֿינף פֿון די נרות פֿון דער מנורה און מע לייגט אַרײַן נײַע פתילות און בוימל.",
-     "detail": "די נרות ווערן מוטב אין צוויי מאָל, און צווישן זיי דאָס בלוט פֿונעם תמיד. דער סדר דאָ איז לויט אביי, און אַזוי פסקנט דער רמב״ם (תמידין ומוספין ו, ג). די משנה (תמיד ג, ט) שטעלט די הטבה פֿאַר דער שחיטה.",
+     "detail": "די נרות ווערן מוטב אין צוויי מאָל: פֿינף נרות, און שפּעטער די איבעריקע צוויי.",
      "place": "דער היכל, די מנורה",
      "who": "דער כהן וואָס האָט געוווּנען דעם פייס"
     }
@@ -1414,9 +1432,13 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "dam-hatamid",
+   "seq": {
+    "after": "dishun-penimi",
+    "clock": true
+   },
    "title": "דם התמיד",
    "phase": "shachar",
-   "order": 70,
+   "order": 55,
    "days": [
     "all"
    ],
@@ -1518,6 +1540,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "hatavat-2",
+   "seq": {
+    "after": "ketoret-shachar"
+   },
    "title": "הטבת שתי נרות",
    "phase": "shachar",
    "order": 80,
@@ -1532,8 +1557,10 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "shared": "yoma33a",
-     "quote": "וַהֲטָבַת שְׁתֵּי נֵרוֹת קוֹדֵם לִקְטוֹרֶת"
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+     "quote": "וּמֵטִיב שְׁתֵּי הַנֵּרוֹת",
+     "verified": true
     }
    ],
    "media": [],
@@ -1604,9 +1631,12 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "ketoret-shachar",
+   "seq": {
+    "after": "hatavat-5"
+   },
    "title": "קטורת של שחר",
    "phase": "shachar",
-   "order": 90,
+   "order": 70,
    "days": [
     "all"
    ],
@@ -1617,6 +1647,12 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+     "quote": "וְזוֹכֶה בַּקְּטֹרֶת מִי שֶׁזָּכָה וְנִכְנַס וּמַקְטִיר",
+     "verified": true
+    },
     {
      "shared": "yoma33a",
      "quote": "וּקְטוֹרֶת קוֹדֵם לְאֵבָרִים"
@@ -1696,6 +1732,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "evarim",
+   "seq": {
+    "after": "hatavat-2"
+   },
    "title": "הקטרת האברים",
    "phase": "shachar",
    "order": 100,
@@ -1777,6 +1816,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "mincha",
+   "seq": {
+    "after": "evarim"
+   },
    "title": "מנחת התמיד",
    "phase": "shachar",
    "order": 110,
@@ -1864,6 +1906,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "chavitin",
+   "seq": {
+    "after": "mincha"
+   },
    "title": "חביתין",
    "phase": "shachar",
    "order": 120,
@@ -1945,6 +1990,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "nesachim",
+   "seq": {
+    "after": "chavitin"
+   },
    "title": "ניסוך היין",
    "phase": "shachar",
    "order": 130,
@@ -2032,6 +2080,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-shabbat",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף שבת",
    "phase": "musaf",
    "order": 400,
@@ -2448,6 +2499,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "bezichin-shabbat",
+   "seq": {
+    "after": "musaf-shabbat"
+   },
    "title": "הקטרת שני בזיכי לבונה",
    "phase": "musaf",
    "order": 410,
@@ -2733,6 +2787,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-roshchodesh",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף ראש חודש",
    "phase": "musaf",
    "order": 400,
@@ -3036,6 +3093,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-pesach",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף פסח",
    "phase": "musaf",
    "order": 400,
@@ -3318,6 +3378,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-shavuot",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף שבועות",
    "phase": "musaf",
    "order": 400,
@@ -3576,6 +3639,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-rosh-hashana",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף ראש השנה ותקיעת שופר",
    "phase": "musaf",
    "order": 400,
@@ -3672,6 +3738,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-sukkot",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף סוכות (פרי החג)",
    "phase": "musaf",
    "order": 400,
@@ -4053,6 +4122,9 @@ body.home .cal-only{display:none!important}
   },
   {
    "id": "musaf-shemini-atzeret",
+   "seq": {
+    "after": "nesachim"
+   },
    "title": "מוסף שמיני עצרת",
    "phase": "musaf",
    "order": 400,
@@ -7221,7 +7293,7 @@ he:{appName:'לוח המקדש',tagline:'סדר העבודה בבית המקדש
  sheetDayFoot:'★ עבודה מיוחדת ליום זה · הסדר לפי בבלי יומא לג, א',sheetMonthSub:'העבודות המיוחדות בכל יום, נוסף על סדר התמיד הקבוע',
  sheetMonthFoot:'בכל יום: תמיד של שחר ותמיד של בין הערביים, קטורת והטבת הנרות',sheetZ:'ירושלים (שעות: {0}; עלות: {1}): ',
  close:'סגירה',heName:'שם בעברית',place:'מקום',who:'מי עושה',when:'מתי',everyDay:'בכל יום',specialToday:'מיוחד ליום זה',
- earliestH:'הזמן המוקדם ביותר, {0}, בירושלים',calcUsed:'חישוב: שעות לפי {0}, עלות השחר {1}',learnMore:'להרחבה בוויקימקדש',explanation:'הסבר',sources:'מקורות',verifiedText:'✓ נבדק מול הטקסט',
+ afterStep:'אחרי {0}',orderH:'מקומו בסדר העבודה',seqNote:'אין לו שעה משלו: עושים אותו אחרי שמסיימים את העבודה שלפניו.',chainSrc:'הסדר כאן לפי פסק הרמב״ם (הלכות תמידין ומוספין ו, א–ה), כרבנן, וכך כתב בפירוש המשנה (תמיד ו, ג): "והלכה כחכמים": דם התמיד, הטבת חמש נרות, קטורת, הטבת שתי נרות. לפי אביי, אליבא דאבא שאול (יומא לג, א; יד, ב): הטבת חמש נרות, דם התמיד, הטבת שתי נרות, קטורת; וכך גם סדר המשנה במסכת תמיד (ג, ט; ד, א; ו, א–ג).',earliestH:'הזמן המוקדם ביותר, {0}, בירושלים',calcUsed:'חישוב: שעות לפי {0}, עלות השחר {1}',learnMore:'להרחבה בוויקימקדש',explanation:'הסבר',sources:'מקורות',verifiedText:'✓ נבדק מול הטקסט',
  fullSource:'למקור המלא (עברית) ↗',video:'וידאו',
  unverifiedStart:'שעת ההתחלה לא נמצאה במקור שנבדק.',usualLine:'בפועל: {0}',
  previewDay:'תצוגת הדפסה של היום (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',previewMonth:'תצוגת הדפסה של החודש (A4). באתר המלא תודפס הגרסה הזו ישירות מהדפדפן.',
@@ -7247,7 +7319,7 @@ en:{appName:'Temple Calendar',tagline:'The service in the Beit HaMikdash, day by
  sheetDayFoot:'★ Special to this day · Order per Bavli Yoma 33a',sheetMonthSub:'Special services each day, in addition to the fixed daily Tamid',
  sheetMonthFoot:'Every day: the morning and afternoon Tamid, the incense and the lamps',sheetZ:'Jerusalem (hours: {0}; dawn: {1}): ',
  close:'Close',heName:'Hebrew',place:'Where',who:'Who',when:'When',everyDay:'every day',specialToday:'special to this day',
- earliestH:'Earliest time, {0}, in Jerusalem',calcUsed:'Calculation: hours per {0}, dawn {1}',learnMore:'Read more on WikiMikdash',explanation:'Explanation',sources:'Sources',verifiedText:'✓ checked against the text',
+ afterStep:'After: {0}',orderH:'Its place in the order of the service',seqNote:'It has no time of its own: it is done after the step before it is finished.',chainSrc:'The order here follows the Rambam\'s ruling (Temidin uMusafin 6:1–5), like the Rabbanan, as he writes in his Commentary on the Mishnah (Tamid 6:3): "והלכה כחכמים" (the halacha follows the Sages): the blood of the Tamid, trimming five lamps, incense, trimming the two lamps. In Abaye\'s order, following Abba Shaul (Yoma 33a, 14b): trimming five lamps, the blood of the Tamid, trimming the two lamps, incense. Mishnah Tamid has the same sequence as Abaye (3:9; 4:1; 6:1–3).',earliestH:'Earliest time, {0}, in Jerusalem',calcUsed:'Calculation: hours per {0}, dawn {1}',learnMore:'Read more on WikiMikdash',explanation:'Explanation',sources:'Sources',verifiedText:'✓ checked against the text',
  fullSource:'Full source in Hebrew and English ↗',video:'Video',
  unverifiedStart:'The starting time was not found in the source checked.',usualLine:'In practice: {0}',
  previewDay:'Print preview of the day (A4). On the full website this version prints directly from the browser.',previewMonth:'Print preview of the month (A4). On the full website this version prints directly from the browser.',
@@ -7273,7 +7345,7 @@ fr:{appName:'Calendrier du Temple',tagline:'Le service au Beit HaMikdash, jour a
  sheetDayFoot:'★ Propre à ce jour · Ordre selon Bavli Yoma 33a',sheetMonthSub:'Services particuliers de chaque jour, en plus du Tamid quotidien',
  sheetMonthFoot:'Chaque jour : Tamid du matin et de l’après-midi, encens et lampes',sheetZ:'Jérusalem (heures : {0} ; aube : {1}) : ',
  close:'Fermer',heName:'Hébreu',place:'Lieu',who:'Qui',when:'Quand',everyDay:'chaque jour',specialToday:'propre à ce jour',
- earliestH:'Horaire le plus tôt, {0}, à Jérusalem',calcUsed:'Calcul : heures selon {0}, aube {1}',learnMore:'En savoir plus sur WikiMikdash',explanation:'Explication',sources:'Sources',verifiedText:'✓ vérifié dans le texte',
+ afterStep:'Après : {0}',orderH:'Sa place dans l’ordre du service',seqNote:'Pas d’heure propre : on l’accomplit une fois l’étape précédente terminée.',chainSrc:'L’ordre suit ici la décision du Rambam (Temidin ouMoussafin 6:1–5), selon les Rabbanan, comme il l’écrit dans son Commentaire de la Michna (Tamid 6:3) : « והלכה כחכמים » (la halakha suit les Sages) : le sang du Tamid, la préparation de cinq lampes, l’encens, la préparation des deux lampes. Dans l’ordre d’Abayé, selon Abba Chaoul (Yoma 33a, 14b) : cinq lampes, le sang du Tamid, les deux lampes, l’encens. La Michna Tamid suit la même séquence qu’Abayé (3:9 ; 4:1 ; 6:1–3).',earliestH:'Horaire le plus tôt, {0}, à Jérusalem',calcUsed:'Calcul : heures selon {0}, aube {1}',learnMore:'En savoir plus sur WikiMikdash',explanation:'Explication',sources:'Sources',verifiedText:'✓ vérifié dans le texte',
  fullSource:'Source complète, en hébreu et en anglais ↗',video:'Vidéo',
  unverifiedStart:'L’heure de début n’a pas été trouvée dans la source consultée.',usualLine:'En pratique : {0}',
  previewDay:'Aperçu avant impression du jour (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',previewMonth:'Aperçu avant impression du mois (A4). Sur le site complet, cette version s’imprime directement depuis le navigateur.',
@@ -7299,7 +7371,7 @@ es:{appName:'Calendario del Templo',tagline:'El servicio en el Beit HaMikdash, d
  sheetDayFoot:'★ Propio de este día · Orden según Bavli Yoma 33a',sheetMonthSub:'Servicios especiales de cada día, además del Tamid diario',
  sheetMonthFoot:'Cada día: Tamid de la mañana y de la tarde, incienso y lámparas',sheetZ:'Jerusalén (horas: {0}; alba: {1}): ',
  close:'Cerrar',heName:'Hebreo',place:'Lugar',who:'Quién',when:'Cuándo',everyDay:'cada día',specialToday:'propio de este día',
- earliestH:'Hora más temprana, {0}, en Jerusalén',calcUsed:'Cálculo: horas según {0}, alba {1}',learnMore:'Más información en WikiMikdash',explanation:'Explicación',sources:'Fuentes',verifiedText:'✓ verificado con el texto',
+ afterStep:'Después de: {0}',orderH:'Su lugar en el orden del servicio',seqNote:'No tiene hora propia: se hace después de terminar el paso anterior.',chainSrc:'El orden aquí sigue la decisión del Rambam (Temidín uMusafín 6:1–5), según los Rabanán, como escribe en su Comentario a la Mishná (Tamid 6:3): «והלכה כחכמים» (la halajá sigue a los Sabios): la sangre del Tamid, la preparación de cinco lámparas, el incienso, la preparación de las dos lámparas. En el orden de Abaie, según Aba Shaúl (Yoma 33a, 14b): cinco lámparas, la sangre del Tamid, las dos lámparas, el incienso. La Mishná Tamid sigue la misma secuencia que Abaie (3:9; 4:1; 6:1–3).',earliestH:'Hora más temprana, {0}, en Jerusalén',calcUsed:'Cálculo: horas según {0}, alba {1}',learnMore:'Más información en WikiMikdash',explanation:'Explicación',sources:'Fuentes',verifiedText:'✓ verificado con el texto',
  fullSource:'Fuente completa, en hebreo e inglés ↗',video:'Video',
  unverifiedStart:'La hora de inicio no se encontró en la fuente consultada.',usualLine:'En la práctica: {0}',
  previewDay:'Vista previa de impresión del día (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',previewMonth:'Vista previa de impresión del mes (A4). En el sitio completo esta versión se imprime directamente desde el navegador.',
@@ -7325,7 +7397,7 @@ yi:{appName:'לוח המקדש',tagline:'די עבודה אינעם בית המ�
  sheetDayFoot:'★ מיוחד פֿאַר דעם טאָג · דער סדר לויט בבלי יומא לג, א',sheetMonthSub:'די מיוחדע עבודות יעדן טאָג, אַחוץ דעם טאָגטעגלעכן תמיד',
  sheetMonthFoot:'יעדן טאָג: תמיד של שחר און בין הערביים, קטורת און די נרות',sheetZ:'ירושלים (שעות: {0}; עלות: {1}): ',
  close:'צומאַכן',heName:'לשון־קודש',place:'וווּ',who:'ווער',when:'ווען',everyDay:'יעדן טאָג',specialToday:'מיוחד פֿאַר דעם טאָג',
- earliestH:'די פֿריִסטע צײַט, {0}, אין ירושלים',calcUsed:'חשבון: שעות לויט {0}, עלות השחר {1}',learnMore:'מער אין וויקימקדש',explanation:'דערקלערונג',sources:'מקורות',verifiedText:'✓ איבערגעקוקט מיטן טעקסט',
+ afterStep:'נאָך: {0}',orderH:'זײַן אָרט אינעם סדר העבודה',seqNote:'עס האָט נישט קיין אייגענע צײַט: מע טוט עס נאָכדעם ווי מע ענדיקט די עבודה פֿאַר אים.',chainSrc:'דער סדר דאָ איז לויטן פּסק פֿונעם רמב״ם (הלכות תמידין ומוספין ו, א–ה), כרבנן, ווי ער שרײַבט אין פּירוש המשנה (תמיד ו, ג): "והלכה כחכמים": דם התמיד, הטבת חמש נרות, קטורת, הטבת שתי נרות. לויט אביי, אליבא דאבא שאול (יומא לג, א; יד, ב): הטבת חמש נרות, דם התמיד, הטבת שתי נרות, קטורת; אַזוי איז אויך דער סדר פֿון דער משנה אין מסכת תמיד (ג, ט; ד, א; ו, א–ג).',earliestH:'די פֿריִסטע צײַט, {0}, אין ירושלים',calcUsed:'חשבון: שעות לויט {0}, עלות השחר {1}',learnMore:'מער אין וויקימקדש',explanation:'דערקלערונג',sources:'מקורות',verifiedText:'✓ איבערגעקוקט מיטן טעקסט',
  fullSource:'צום גאַנצן מקור (לשון־קודש) ↗',video:'ווידעאָ',
  unverifiedStart:'די אָנהייב־צײַט איז נישט געפֿונען געוואָרן אינעם מקור.',usualLine:'בפועל: {0}',
  previewDay:'דרוק־אָנבליק פֿונעם טאָג (A4). אויפֿן פֿולן וועבזײַטל וועט מען עס דרוקן גלײַך פֿונעם בלעטערער.',previewMonth:'דרוק־אָנבליק פֿונעם חודש (A4). אויפֿן פֿולן וועבזײַטל וועט מען עס דרוקן גלײַך פֿונעם בלעטערער.',
@@ -7488,15 +7560,50 @@ function usual(a,Z){
   return Z.start + h*Z.hour;
 }
 const NIGHT=['chatzot-layla','night-third-2-start','night-start'];
+/* Steps of the set order (activity.seq; Rambam, Temidin uMusafin 6, which differs from Abaye in Yoma 33a only on the lamps and incense) are labelled by the step they follow, not by a clock time:
+   they cannot begin before every step ahead of them is done. A clock time is shown only where a time of day
+   itself governs the step (a zman or seasonal hour), or for seq steps marked clock (the slaughter of the Tamid). */
+const seqPrev = a => a.seq ? stand(a.seq.after) : null;
+const betweenTamids = a => { const r=rule(a)||{}; return a.kind==='yachid' && !!a.window && a.window.to==='tamid-erev' && (!r.after || r.after==='nesachim'); };
+/* "After: X" with the step's title; in French and Spanish a leading article is lower-cased after the colon. */
+const afterLabel = pv => { const s=c(pv,'title')||''; return t('afterStep', /^(Le|La|Les|El|Los|Las) /.test(s)||/^L’/.test(s) ? s[0].toLowerCase()+s.slice(1) : s); };
+const showsClock = (a,r) => a.kind!=='yachid' && (a.seq ? !!a.seq.clock : (!r.after || r.notBeforeHour!=null));
 function whenHTML(a){
   const r=rule(a), x=earliest(a,zmanim(cur));
   if(x==null) return '';
+  if(betweenTamids(a)) return `<span class="when z-only">${esc(t('betweenTamids'))}</span>`;
   const night = NIGHT.includes(r.zman) ? esc(t('nightBefore')) : '';
   const T=tt(Z=>earliest(a,Z)), U=usual(a,zmanim(cur))!=null?tt(Z=>usual(a,Z)):'';
-  const disp = heSpan(r.display,r,'display');
-  const lbl = r.after ? `${t('notBefore',T)}${night}` : `${t('from',T)}${night}`;
-  const btw = (a.window && a.window.to==='tamid-erev') ? ` · ${esc(t('betweenTamids'))}` : '';
-  return `<span class="when z-only" title="${esc(c(r,'display')||'')}">${lbl}${btw}${U?` · ${t('usual',U)}`:''}</span>`;
+  const pv=seqPrev(a), parts=[];
+  if(pv) parts.push(esc(afterLabel(pv)));
+  else if(r.after) parts.push(heSpan(r.display,r,'display'));
+  if(showsClock(a,r)) parts.push(r.after&&!a.seq ? t('notBefore',T) : `${t('from',T)}${night}`);
+  if(U) parts.push(t('usual',U));
+  return `<span class="when z-only" title="${esc(c(r,'display')||'')}">${parts.join(' · ')}</span>`;
+}
+/* Plain-text version for the print sheet. */
+function whenPlain(a,Z){
+  const r=rule(a), x=earliest(a,Z), u=usual(a,Z);
+  if(x==null) return '';
+  if(betweenTamids(a)) return t('betweenTamids');
+  const pv=seqPrev(a), parts=[];
+  if(pv) parts.push(afterLabel(pv));
+  else if(r.after) parts.push(c(r,'display'));
+  if(showsClock(a,r)) parts.push(r.after&&!a.seq ? t('notBefore',hm(x)) : t('from',hm(x)));
+  if(u!=null) parts.push(t('usual',hm(u)));
+  return parts.join(' · ');
+}
+/* The set order for the day as a numbered list, with this step highlighted; the first step shows its earliest time. */
+function seqChain(a){
+  if(!curInfo) return '';
+  const today=schedule(curInfo), ids=new Set(today.filter(x=>x.seq).flatMap(x=>[x.id, seqPrev(x)&&seqPrev(x).id]));
+  const te=stand('tamid-erev'); if(today.includes(te)) ids.add(te.id);
+  const list=today.filter(x=>ids.has(x.id));
+  if(!list.includes(a)) return '';
+  const first=list[0], ft=opt.zmanim?tt(Z=>earliest(first,Z)):'';
+  const nums=today.filter(x=>x.kind!=='yachid'&&x.kind!=='note');
+  return `<ol class="chain">${list.map(x=>`<li value="${nums.indexOf(x)+1}"${x===a?' class="cur" aria-current="step"':''}>${heSpan(x.title,x,'title')}${x===first&&ft?` <small>${t('from',ft)}</small>`:''}</li>`).join('')}</ol>
+    <div class="meta chain-src">${esc(t('chainSrc'))}</div>`;
 }
 /* Source references in English (for the English interface), read from the Hebrew reference.
    Book names follow the Koren (Talmud, Tanakh) and Touger (Mishneh Torah) editions on Sefaria. */
@@ -7539,9 +7646,11 @@ function earliestText(a){
   const r=rule(a), x=earliest(a,zmanim(cur));
   if(x==null) return '';
   const T=tt(Z=>earliest(a,Z));
-  const disp = heSpan(r.display,r,'display');
-  const main = r.after ? `${disp}, ${t('notBefore',T)}` : `${T} · ${disp}`;
-  return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}
+  const pv=seqPrev(a), disp = pv ? esc(afterLabel(pv)) : heSpan(r.display,r,'display'), clock=showsClock(a,r);
+  const main = betweenTamids(a) ? esc(t('yachidSub'))
+    : !clock ? `${disp}<div class="meta">${esc(t('seqNote'))}</div>`
+    : r.after ? `${disp}, ${t('notBefore',T)}` : `${T} · ${disp}`;
+  return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}${clock?`<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>`:''}${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}
    ${(r.sources||[]).map(s=>srcBlock(s,s.verified?'<span class="chip ok">✓</span>':'')).join('')}`;
 }
 
@@ -7894,7 +8003,7 @@ function daySheet(){
       if(p.id==='musaf'&&a.kind==='yachid'){ const ys=p.items.filter(x=>x.kind==='yachid'); return `<li class="y"><span class="s-n">◇</span><span class="s-ic">${icon('dove')}</span><span class="s-tx"><b>${esc(t('yachidTitle'))}</b> <span class="s-t">${esc(t('betweenTamids'))}</span> — ${ys.map(y=>heSpan(y.title,y,'title')).join(' · ')}</span></li>`; }
       n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>refText(s.ref)))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
       if(a.kind==='yachid') n--;
-      return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${heName(a)?` <span class="s-he" lang="he" dir="rtl">${esc(heName(a))}</span>`:''}${opt.zmanim&&x!=null?` <span class="s-t">${rule(a).after?esc(t('notBefore',hm(x))):esc(t('from',hm(x)))}${u?' · '+esc(t('usual',hm(u))):''}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?(LAT_REF()||LANG==='he'?`(${esc(refs)})`:`(<span lang="he" dir="rtl">${esc(refs)}</span>)`):''}</span></span></li>`}).join('')}</ol>`).join('')}
+      return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${heName(a)?` <span class="s-he" lang="he" dir="rtl">${esc(heName(a))}</span>`:''}${opt.zmanim&&x!=null?` <span class="s-t">${esc(whenPlain(a,Z))}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?(LAT_REF()||LANG==='he'?`(${esc(refs)})`:`(<span lang="he" dir="rtl">${esc(refs)}</span>)`):''}</span></span></li>`}).join('')}</ol>`).join('')}
     ${off.length?`<p class="s-off"><b>${esc(t('notToday'))}:</b> ${off.map(a=>heSpan(a.title,a,'title')).join(' · ')}</p>`:''}
     ${notes.length?`<p class="s-off"><b>${esc(t('notesTitle'))}:</b> ${notes.map(a=>heSpan(a.summary,a,'summary')).join(' ')}</p>`:''}
     <div class="s-foot">${list.some(a=>a.kind==='yachid')?`◇ ${esc(t('legendYachid'))} · `:''}${esc(t('sheetDayFoot'))} · ${COPYRIGHT}</div>
@@ -7928,7 +8037,7 @@ function openDetail(id,fromHistory){
     <h4>${esc(t('explanation'))}</h4>
     <p class="expl">${heSpan(a.summary,a,'summary')} ${heSpan(a.detail||'',a,'detail')}</p>
     ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he" dir="rtl">${esc(w.title)}</span><small>${esc(w.by&&LANG!=='he'&&LANG!=='yi'?t('wikiBy'):w.by||'')} ↗</small></a>`).join('')}</div>`:''}
-    <h4 class="z-only">${esc(t('earliestH',hebLabel(heb(cur))))}</h4><div class="z-only">${earliestText(a)}</div>
+    <h4 class="z-only">${esc(showsClock(a,rule(a)||{})?t('earliestH',hebLabel(heb(cur))):t('orderH'))}</h4><div class="z-only">${a.seq?seqChain(a):''}${earliestText(a)}</div>
     <h4>${esc(t('sources'))}</h4>
     ${srcs.length?srcs.map(s=>srcBlock(s, s.verified?`<span class="chip ok">${esc(t('verifiedText'))}</span>`:'')).join(''):''}
     ${(a.media||[]).length?`<h4>${esc(t('video'))}</h4>${a.media.map(m=>`<div class="src"><a href="${esc(m.url)}" target="_blank" rel="noopener">▶ ${esc(m.title)}</a><div class="meta">${esc(m.by||'')}</div></div>`).join('')}`:''}`;
@@ -7945,52 +8054,52 @@ function closeDetail(){
 /* ---------- Website text (home page) ---------- */
 const SITE = {
 he:{navHome:'בית',navCal:'הלוח',heroTitle:'בית המקדש, יום אחר יום',
- heroText:'לוח המקדש מציג לכל יום את סדר העבודה בבית המקדש: מתרומת הדשן עם עלות השחר, דרך תמיד של שחר והמוספים, ועד הקטורת והדלקת הנרות בין הערביים. כל עבודה מוצגת בתמצית, עם הסבר, מקורות והזמן המוקדם ביותר בירושלים.',
+ heroText:'לוח המקדש מציג לכל יום את סדר העבודה בבית המקדש: מתרומת הדשן עם עלות השחר, דרך תמיד של שחר והמוספים, ועד הקטורת והדלקת הנרות בין הערביים. כל עבודה מוצגת בתמצית, עם הסבר, מקורות ומתי היא נעשית: השעה המוקדמת ביותר בירושלים, או העבודה שהיא באה אחריה.',
  ctaToday:'לסדר העבודה של היום',ctaMonth:'ללוח החודש',
  whyTitle:'למה לוח המקדש',whyText:'המטרה היא להגביר את המודעות לעבודת הקודש, ולהפוך את בית המקדש לחוויה אישית לכמה שיותר אנשים. כשיודעים מה נעשה במקדש בכל שעה של היום, אפשר ללוות את העבודה וללמוד אותה יום יום.',
  howTitle:'איך משתמשים',how:['בוחרים יום. הלוח נפתח על היום, ואפשר לעבור ליום אחר או לתצוגת חודש.','עוברים על סדר העבודה. העבודות מוצגות לפי סדרן, והעבודות המיוחדות לשבת, לראש חודש ולמועדים מסומנות.','לוחצים על עבודה. נפתחים הסבר, קישור לוויקימקדש, המקורות בציטוט, והזמן המוקדם ביותר בירושלים.','מדפיסים. אפשר להדפיס דף ליום או לוח לחודש.'],
  sourcesTitle:'על המקורות',sourcesText:'הלוח מבוסס על מקורות מסורתיים: תורה, משנה, תלמוד ורמב״ם. ההסברים המורחבים מקשרים לוויקימקדש של מכון המקדש. כל ציטוט המסומן ✓ נבדק מול הטקסט המקורי, ופרטים שטרם נבדקו מסומנים בגלוי. כשיש מחלוקת, היא מצוינת בכרטיס.',
- timesTitle:'על הזמנים',timesText:'הזמנים מחושבים לירושלים לכל תאריך. בהגדרות אפשר לבחור את שיטת החישוב (הגר״א או מגן אברהם, ושיעור עלות השחר) ולהשוות בין השיטות.',
+ timesTitle:'על הזמנים',timesText:'הזמנים מחושבים לירושלים לכל תאריך. בהגדרות אפשר לבחור את שיטת החישוב (הגר״א או מגן אברהם, ושיעור עלות השחר) ולהשוות בין השיטות. עבודה שזמנה נקבע לפי שעות היום מוצגת עם השעה המוקדמת ביותר. שאר עבודות הבוקר והמוספים נעשות זו אחר זו בסדר קבוע (רמב״ם הלכות תמידין ומוספין ו), ולכן מוצג לכל אחת מהן אחרי איזו עבודה היא באה.',
  langsTitle:'בחמש שפות',langsText:'הממשק זמין בעברית, באנגלית, בצרפתית, בספרדית וביידיש. גם שמות העבודות וההסברים מתורגמים לכל השפות. ציטוטים מן המקורות נשארים בלשון הקודש.',
  prayerSrc:'מתוך תפילת שמונה עשרה, ברכת העבודה',
  dedTitle:'הקדשה',dedText:'לוח המקדש מוקדש לעילוי נשמת הורינו',dedPending:'השמות יתווספו בקרוב'},
 en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
- heroText:'The Temple Calendar shows, for every day, the order of the service in the Beit HaMikdash: from removing the ashes at dawn, through the morning Tamid and the additional offerings, to the incense and the lighting of the Menorah in the afternoon. Each service appears in brief, with an explanation, sources and its earliest time in Jerusalem.',
+ heroText:'The Temple Calendar shows, for every day, the order of the service in the Beit HaMikdash: from removing the ashes at dawn, through the morning Tamid and the additional offerings, to the incense and the lighting of the Menorah in the afternoon. Each service appears in brief, with an explanation, sources and when it is done: its earliest time in Jerusalem, or the step it follows.',
  ctaToday:'Today’s service',ctaMonth:'This month',
  whyTitle:'Why a Temple Calendar',whyText:'Its purpose is to raise awareness of the holy service and to make the Beit HaMikdash a personal experience for as many people as possible. When you know what was done in the Mikdash at each hour of the day, you can follow the service and learn it day by day.',
  howTitle:'How to use it',how:['Choose a day. The calendar opens on today, and you can move to another day or to the month view.','Follow the order of the service. Services appear in order, and those special to Shabbat, Rosh Chodesh and the festivals are marked.','Tap a service. You’ll see an explanation, a link to WikiMikdash, the sources with quotes, and the earliest time in Jerusalem.','Print. You can print a page for one day or a calendar for the month.'],
  sourcesTitle:'About the sources',sourcesText:'The calendar is built on traditional sources: Torah, Mishnah, Talmud and Rambam. Detailed explanations link to WikiMikdash, published by the Temple Institute. Every quote marked ✓ was checked against the original text, and anything not yet checked is clearly marked. Where there is a dispute, the card says so. On English pages, verses are quoted from The Koren Jerusalem Bible (Koren Publishers Jerusalem), Temple terms are given in Hebrew with the English in brackets, and the translations draw on the Koren Talmud Bavli (William Davidson edition, Koren Publishers Jerusalem) and Rabbi Eliyahu Touger’s Mishneh Torah (Moznaim Publishing).',
- timesTitle:'About the times',timesText:'Times are calculated for Jerusalem for each date. In Settings you can choose the method (the Gra or the Magen Avraham, and how dawn is reckoned) and compare methods side by side.',
+ timesTitle:'About the times',timesText:'Times are calculated for Jerusalem for each date. In Settings you can choose the method (the Gra or the Magen Avraham, and how dawn is reckoned) and compare methods side by side. A step whose time is set by the time of day shows its earliest time. The other steps of the morning and the Musaf offerings are done one after another in a set order (Rambam, Temidin uMusafin 6), so each shows the step it follows.',
  langsTitle:'In five languages',langsText:'The interface is available in Hebrew, English, French, Spanish and Yiddish. The services and their explanations are translated into every language. In English the translations follow Orthodox translations: the Koren Talmud Bavli, Rabbi Eliyahu Touger’s Mishneh Torah and the Koren Jerusalem Bible. Quotations from the sources stay in the original Hebrew.',
  prayerSrc:'From the Amidah, the blessing of the Avodah',
  dedTitle:'Dedication',dedText:'The Temple Calendar is dedicated in memory of our parents',dedPending:'Names to be added'},
 fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour après jour',
- heroText:'Le Calendrier du Temple présente, pour chaque jour, l’ordre du service au Beit HaMikdash : du prélèvement des cendres à l’aube, en passant par le Tamid du matin et les sacrifices supplémentaires, jusqu’à l’encens et l’allumage de la Ménorah l’après-midi. Chaque service est résumé, avec une explication, ses sources et son horaire le plus tôt à Jérusalem.',
+ heroText:'Le Calendrier du Temple présente, pour chaque jour, l’ordre du service au Beit HaMikdash : du prélèvement des cendres à l’aube, en passant par le Tamid du matin et les sacrifices supplémentaires, jusqu’à l’encens et l’allumage de la Ménorah l’après-midi. Chaque service est résumé, avec une explication, ses sources et son moment : l’horaire le plus tôt à Jérusalem, ou l’étape qu’il suit.',
  ctaToday:'Le service d’aujourd’hui',ctaMonth:'Le mois en cours',
  whyTitle:'Pourquoi un Calendrier du Temple',whyText:'Son but est de faire mieux connaître le service sacré et de faire du Beit HaMikdash une expérience personnelle pour le plus grand nombre. Savoir ce qui se faisait au Mikdash à chaque heure de la journée permet d’accompagner le service et de l’étudier jour après jour.',
  howTitle:'Mode d’emploi',how:['Choisissez un jour. Le calendrier s’ouvre sur aujourd’hui ; vous pouvez passer à un autre jour ou à la vue du mois.','Suivez l’ordre du service. Les services apparaissent dans l’ordre, et ceux propres au Chabbat, à Roch Hodech et aux fêtes sont signalés.','Touchez un service. Vous verrez une explication, un lien vers WikiMikdash, les sources citées et l’horaire le plus tôt à Jérusalem.','Imprimez. Vous pouvez imprimer une page pour un jour ou un calendrier pour le mois.'],
  sourcesTitle:'Les sources',sourcesText:'Le calendrier repose sur des sources traditionnelles : Torah, Michna, Talmud et Rambam. Les explications détaillées renvoient à WikiMikdash, publié par l’Institut du Temple. Chaque citation marquée ✓ a été vérifiée dans le texte original, et ce qui n’a pas encore été vérifié est clairement signalé. Lorsqu’il existe une controverse, la fiche l’indique. Sur les pages en français, les versets sont cités d’après la Bible du Rabbinat (1899), et les termes du Temple sont donnés en hébreu, avec le français entre parenthèses.',
- timesTitle:'Les horaires',timesText:'Les horaires sont calculés pour Jérusalem à chaque date. Dans les réglages, vous pouvez choisir la méthode (le Gaon de Vilna ou le Maguen Avraham, et le calcul de l’aube) et comparer les méthodes.',
+ timesTitle:'Les horaires',timesText:'Les horaires sont calculés pour Jérusalem à chaque date. Dans les réglages, vous pouvez choisir la méthode (le Gaon de Vilna ou le Maguen Avraham, et le calcul de l’aube) et comparer les méthodes. Une étape dont le moment dépend de l’heure du jour indique son horaire le plus tôt. Les autres étapes du matin et les Moussaf se font l’une après l’autre dans un ordre fixe (Rambam, Temidin ouMoussafin 6) ; chacune indique donc l’étape qu’elle suit.',
  langsTitle:'En cinq langues',langsText:'L’interface est disponible en hébreu, anglais, français, espagnol et yiddish. Les noms des services et leurs explications sont traduits dans chaque langue. Les citations des sources restent dans l’hébreu original.',
  prayerSrc:'Extrait de la Amida, bénédiction de la Avoda',
  dedTitle:'Dédicace',dedText:'Le Calendrier du Temple est dédié à la mémoire de nos parents',dedPending:'Les noms seront ajoutés'},
 es:{navHome:'Inicio',navCal:'Calendario',heroTitle:'El Beit HaMikdash, día a día',
- heroText:'El Calendario del Templo muestra, para cada día, el orden del servicio en el Beit HaMikdash: desde la retirada de las cenizas al amanecer, pasando por el Tamid de la mañana y las ofrendas adicionales, hasta el incienso y el encendido de la Menorá por la tarde. Cada servicio aparece resumido, con una explicación, sus fuentes y su hora más temprana en Jerusalén.',
+ heroText:'El Calendario del Templo muestra, para cada día, el orden del servicio en el Beit HaMikdash: desde la retirada de las cenizas al amanecer, pasando por el Tamid de la mañana y las ofrendas adicionales, hasta el incienso y el encendido de la Menorá por la tarde. Cada servicio aparece resumido, con una explicación, sus fuentes y cuándo se hace: su hora más temprana en Jerusalén, o el paso al que sigue.',
  ctaToday:'El servicio de hoy',ctaMonth:'Este mes',
  whyTitle:'Por qué un Calendario del Templo',whyText:'Su propósito es dar a conocer el servicio sagrado y hacer del Beit HaMikdash una experiencia personal para el mayor número posible de personas. Saber lo que se hacía en el Mikdash a cada hora del día permite acompañar el servicio y estudiarlo día a día.',
  howTitle:'Cómo usarlo',how:['Elija un día. El calendario se abre en el día de hoy, y puede pasar a otro día o a la vista del mes.','Siga el orden del servicio. Los servicios aparecen en orden, y los propios de Shabat, Rosh Jodesh y las festividades están marcados.','Toque un servicio. Verá una explicación, un enlace a WikiMikdash, las fuentes con su cita y la hora más temprana en Jerusalén.','Imprima. Puede imprimir una página de un día o un calendario del mes.'],
  sourcesTitle:'Sobre las fuentes',sourcesText:'El calendario se basa en fuentes tradicionales: Torá, Mishná, Talmud y Rambam. Las explicaciones detalladas enlazan a WikiMikdash, publicado por el Instituto del Templo. Cada cita marcada con ✓ se verificó con el texto original, y lo que aún no se ha verificado está claramente señalado. Cuando hay una controversia, la ficha lo indica. En las páginas en español, los versículos se citan en el hebreo original, y los términos del Templo se dan en hebreo, con el español entre paréntesis.',
- timesTitle:'Sobre los horarios',timesText:'Los horarios se calculan para Jerusalén en cada fecha. En Ajustes puede elegir el método (el Gaón de Vilna o el Maguén Avraham, y el cálculo del alba) y comparar los métodos.',
+ timesTitle:'Sobre los horarios',timesText:'Los horarios se calculan para Jerusalén en cada fecha. En Ajustes puede elegir el método (el Gaón de Vilna o el Maguén Avraham, y el cálculo del alba) y comparar los métodos. Un paso cuyo momento depende de la hora del día muestra su hora más temprana. Los demás pasos de la mañana y los Musaf se hacen uno tras otro en un orden fijo (Rambam, Temidín uMusafín 6); por eso cada uno muestra el paso al que sigue.',
  langsTitle:'En cinco idiomas',langsText:'La interfaz está disponible en hebreo, inglés, francés, español e ídish. Los nombres de los servicios y sus explicaciones están traducidos a cada idioma. Las citas de las fuentes se mantienen en el hebreo original.',
  prayerSrc:'De la Amidá, bendición de la Avodá',
  dedTitle:'Dedicatoria',dedText:'El Calendario del Templo está dedicado a la memoria de nuestros padres',dedPending:'Los nombres se añadirán próximamente'},
 yi:{navHome:'היים',navCal:'דער לוח',heroTitle:'דער בית המקדש, טאָג נאָך טאָג',
- heroText:'דער לוח המקדש ווײַזט פֿאַר יעדן טאָג דעם סדר העבודה אינעם בית המקדש: פֿון תרומת הדשן בײַ עלות השחר, דורך דעם תמיד של שחר און די מוספֿים, ביז דער קטורת און דעם אָנצינדן די נרות בין הערביים. יעדע עבודה ווערט געוויזן אין קורצן, מיט אַ דערקלערונג, מקורות און דער פֿריִסטער צײַט אין ירושלים.',
+ heroText:'דער לוח המקדש ווײַזט פֿאַר יעדן טאָג דעם סדר העבודה אינעם בית המקדש: פֿון תרומת הדשן בײַ עלות השחר, דורך דעם תמיד של שחר און די מוספֿים, ביז דער קטורת און דעם אָנצינדן די נרות בין הערביים. יעדע עבודה ווערט געוויזן אין קורצן, מיט אַ דערקלערונג, מקורות און ווען מע טוט זי: די פֿריִסטע צײַט אין ירושלים, אָדער נאָך וועלכער עבודה זי קומט.',
  ctaToday:'דער סדר העבודה פֿון הײַנט',ctaMonth:'דער לוח פֿונעם חודש',
  whyTitle:'פֿאַר וואָס אַ לוח המקדש',whyText:'דער ציל איז צו פֿאַרשטאַרקן דאָס באַוווּסטזײַן פֿון דער עבודת הקודש, און צו מאַכן דעם בית המקדש אַ פּערזענלעכע איבערלעבונג פֿאַר ווי מער מענטשן. ווען מע ווייסט וואָס מע האָט געטאָן אינעם מקדש יעדע שעה פֿונעם טאָג, קען מען באַגלייטן די עבודה און זי לערנען טאָג־טעגלעך.',
  howTitle:'ווי אַזוי צו ניצן',how:['קלײַבט אַ טאָג. דער לוח עפֿנט זיך אויף הײַנט, און מע קען גיין צו אַן אַנדער טאָג אָדער צום חודש.','גייט דורך דעם סדר העבודה. די עבודות ווערן געוויזן לויטן סדר, און די עבודות וואָס זענען מיוחד פֿאַר שבת, ראש חודש און ימים טובֿים זענען אָנגעצייכנט.','דריקט אויף אַן עבודה. עס עפֿנט זיך אַ דערקלערונג, אַ לינק צו וויקימקדש, די מקורות מיט אַ ציטאַט, און די פֿריִסטע צײַט אין ירושלים.','דרוקט. מע קען דרוקן אַ בלאַט פֿאַר איין טאָג אָדער אַ לוח פֿאַרן חודש.'],
  sourcesTitle:'וועגן די מקורות',sourcesText:'דער לוח איז געבויט אויף טראַדיציאָנעלע מקורות: תורה, משנה, תלמוד און רמב״ם. די ברייטערע דערקלערונגען פֿירן צו וויקימקדש פֿון מכון המקדש. יעדער ציטאַט מיט ✓ איז איבערגעקוקט מיטן אָריגינעלן טעקסט, און וואָס איז נאָך נישט איבערגעקוקט איז קלאָר אָנגעצייכנט. ווען עס איז דאָ אַ מחלוקת, שטייט עס אין דער קאַרטל. אויף ייִדיש ווערן די פּסוקים געבראַכט אין לשון־קודש.',
- timesTitle:'וועגן די זמנים',timesText:'די זמנים ווערן אויסגערעכנט פֿאַר ירושלים פֿאַר יעדער דאַטע. אין די איינשטעלונגען קען מען קלײַבן די שיטה (דער גר״א אָדער דער מגן אברהם, און דער שיעור פֿון עלות השחר) און פֿאַרגלײַכן די שיטות.',
+ timesTitle:'וועגן די זמנים',timesText:'די זמנים ווערן אויסגערעכנט פֿאַר ירושלים פֿאַר יעדער דאַטע. אין די איינשטעלונגען קען מען קלײַבן די שיטה (דער גר״א אָדער דער מגן אברהם, און דער שיעור פֿון עלות השחר) און פֿאַרגלײַכן די שיטות. אַן עבודה וואָס איר צײַט הענגט אָפּ פֿון דער שעה אין טאָג ווײַזט די פֿריִסטע צײַט. די אַנדערע עבודות פֿון דער פֿרי און די מוספֿים טוט מען איינע נאָך דער אַנדערער אין אַ באַשטימטן סדר (רמב״ם הלכות תמידין ומוספין ו); דערפֿאַר ווײַזט יעדע נאָך וועלכער עבודה זי קומט.',
  langsTitle:'אין פֿינף שפּראַכן',langsText:'דער אינטערפֿייס איז פֿאַראַן אויף לשון־קודש, ענגליש, פֿראַנצייזיש, שפּאַניש און ייִדיש. די נעמען פֿון די עבודות און זייערע דערקלערונגען זענען איבערגעזעצט אויף יעדער שפּראַך. די ציטאַטן פֿון די מקורות בלײַבן אויף לשון־קודש.',
  prayerSrc:'פֿון דער שמונה־עשרה, ברכת העבודה',
  dedTitle:'הקדשה',dedText:'דער לוח המקדש איז געווידמעט לעילוי נשמת אונדזערע עלטערן',dedPending:'די נעמען וועלן צוגעגעבן ווערן'}

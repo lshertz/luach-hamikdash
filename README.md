@@ -1,6 +1,6 @@
 # לוח המקדש · Luach HaMikdash
 
-A Hebrew calendar of the service in the Beit HaMikdash. For each day (weekday, Shabbat, Rosh Chodesh, the chagim and Yom Kippur) it shows the steps in order, with the earliest time each could be done in Jerusalem on that date. Every step links to its sources and to an explanation.
+A Hebrew calendar of the service in the Beit HaMikdash. For each day (weekday, Shabbat, Rosh Chodesh, the chagim and Yom Kippur) it shows the steps in order. A step governed by a time of day shows the earliest time it could be done in Jerusalem on that date; a step in the set order of the service shows the step it follows (Rambam, Temidin uMusafin 6). Every step links to its sources and to an explanation.
 
 The project is dedicated in memory of:
 

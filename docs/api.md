@@ -123,6 +123,7 @@ The response lists the service of that Hebrew day, including what is done in the
    "who": "הכהן שזכה בפייס",
    "icon": "fire",
    "special": false,
+   "follows": null,
    "earliest": { "utc": "…", "jerusalem": "05:12", "zman": "alot", "hours": null, "after": null, "nightBefore": false, "display": "…", "note": null, "sources": [] },
    "usual": null,
    "sources": [ { "ref": "משנה תמיד א, ב", "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he", "quote": "…", "verified": true } ],
@@ -140,7 +141,7 @@ The response lists the service of that Hebrew day, including what is done in the
 - `url` on each service opens that step on the site.
 - `notes` are things that applied that day without being a step of the service (for example, separating terumot and maasrot).
 - `notToday` lists the offerings and tasks that may not be done on that day (for example, a private offering on Shabbat), with the reason in `restrictions` and its sources.
-- `earliest` is the earliest time the step could be done on that date in Jerusalem. `after` names the step it must follow, and the time is then a lower bound. `usual` is the usual time, where the sources give one. `latest` is the last time it may be done, where the sources give one; `nextDay: true` means it runs into the following night, until that time (for example, burning fats and limbs until dawn).
+- `earliest` is the earliest time the step could be done on that date in Jerusalem. `after` names the step it must follow, and the time is then a lower bound. `follows` is set for the steps of the set order of the service, as the Rambam rules (Temidin uMusafin 6): it names the step that comes just before. These steps have no time of their own, so the site shows them as "after" that step, and their `earliest` is only the time at which the order begins. `usual` is the usual time, where the sources give one. `latest` is the last time it may be done, where the sources give one; `nextDay: true` means it runs into the following night, until that time (for example, burning fats and limbs until dawn).
 - `zmanim` gives `alot`, `netz`, `chatzot`, `mincha-gedola`, `shkia`, `tzeit`, and for the night before, `chatzot-layla` and `night-start`.
 - Times are in two forms: `utc` (ISO 8601) and `jerusalem` (HH:MM, Israel time). Sun times are computed for Jerusalem and are accurate to about a minute.
 - `textStatus` is `draft` until the explanation has been checked against the sources.
