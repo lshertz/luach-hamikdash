@@ -9678,7 +9678,7 @@ function stepBy(n){
 }
 $('vDay').onclick=()=>{view='day';render()};
 $('vMonth').onclick=()=>{view='month';render()};
-$('todayBtn').onclick=()=>{cur=todayD();openId=null;render()};
+$('todayBtn').onclick=()=>{cur=todayD();openId=null;view='day';window.scrollTo({top:0});render()};
 /* Each print sheet must fit one A4 page (210x297mm, 12mm margins: 186x273mm, i.e. 703x1031px at 96dpi).
    Long days are scaled down just enough: measure the sheet at print width, then set --fit for the print zoom. */
 function fitSheets(){
