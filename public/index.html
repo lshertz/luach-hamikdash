@@ -202,6 +202,8 @@ body:not(.show-z) .z-only{display:none!important}
 .chain{margin:4px 0 10px;padding-inline-start:26px;font-size:14px;line-height:1.7;color:var(--muted)} .chain li.cur{color:var(--ink);font-weight:700} .chain li.cur::marker{color:var(--gold)} .chain small{font-weight:400} .chain-src{margin-bottom:12px}
 .src{border-inline-start:3px solid var(--gold);padding-block:6px;padding-inline:12px 0;margin:0 0 12px}
 .src .ref{font-weight:700}
+.src.head{margin-bottom:4px}
+.comm{margin:-4px 0 12px;padding-inline-start:22px}.comm .src{border-inline-start-color:var(--muted);margin-bottom:8px}.comm .src .ref{font-weight:600;font-size:14px}.comm .src blockquote{font-size:16px}
 .src blockquote{font-family:var(--display);font-size:18px;line-height:1.7;margin:4px 0}
 .draftbox{background:var(--draft-bg);color:var(--draft-ink);border-radius:8px;padding:8px 12px;font-size:14px}
 .wiki{display:grid;gap:8px}
@@ -575,6 +577,24 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא ו, ג",
+     "url": "https://www.sefaria.org/Leviticus.6.3?lang=he",
+     "quote": "וְהֵרִים אֶת־הַדֶּשֶׁן אֲשֶׁר תֹּאכַל הָאֵשׁ אֶת־הָעֹלָה עַל־הַמִּזְבֵּחַ וְשָׂמוֹ אֵצֶל הַמִּזְבֵּחַ",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא א, ח",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.1.8?lang=he",
+     "quote": "בְּכָל יוֹם תּוֹרְמִין אֶת הַמִּזְבֵּחַ בִּקְרִיאַת הַגֶּבֶר אוֹ סָמוּךְ לוֹ, בֵּין לְפָנָיו בֵּין לְאַחֲרָיו",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ב, א",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.2.1?lang=he",
+     "quote": "בָּרִאשׁוֹנָה כָּל מִי שֶׁרוֹצֶה לִתְרֹם אֶת הַמִּזְבֵּחַ, תּוֹרֵם",
+     "verified": true
+    },
+    {
      "ref": "משנה תמיד א, ב",
      "url": "https://www.sefaria.org/Mishnah_Tamid.1.2?lang=he",
      "quote": "מִי שֶׁהוּא רוֹצֶה לִתְרֹם אֶת הַמִּזְבֵּחַ, מַשְׁכִּים וְטוֹבֵל עַד שֶׁלֹּא יָבֹא הַמְמֻנֶּה",
@@ -587,9 +607,33 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
+     "ref": "ספרא צו, פרק ב, ד",
+     "url": "https://www.sefaria.org/Sifra%2C_Tzav%2C_Chapter_2.4?lang=he",
+     "quote": "חותה מן המאוכלות הפנימיות ויורד",
+     "verified": true
+    },
+    {
+     "ref": "רש״י ויקרא ו, ג",
+     "url": "https://www.sefaria.org/Rashi_on_Leviticus.6.3.3?lang=he",
+     "quote": "הָיָה חוֹתֶה מְלֹא מַחְתָּה מִן הַמְאֻכָּלוֹת הַפְּנִימִיּוֹת וְנוֹתְנָן בְּמִזְרָחוֹ שֶׁל כֶּבֶשׁ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, י",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.10?lang=he",
+     "quote": "הֲרָמַת הַדֶּשֶׁן מֵעַל הַמִּזְבֵּחַ בְּכָל יוֹם מִצְוַת עֲשֵׂה שֶׁנֶּאֱמַר וְהֵרִים אֶת הַדֶּשֶׁן",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ב, יב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.2.12?lang=he",
      "quote": "וַחֲתִיָּה זוֹ שֶׁחוֹתֶה בַּמַּחְתָּה וּמוֹרִיד לָרִצְפָּה אֵצֶל הַמִּזְבֵּחַ הִיא הַמִּצְוָה שֶׁל כָּל יוֹם",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות תמידין ומוספין ב, יב",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.12.2?lang=he",
+     "quote": "כתב הריטב\"א פ\"ק דיומא שלא היה חותה מהגחלים שנעשו מהעצים שבמערכה אלא דוקא מהגחלים של איברים שנשרפו",
      "verified": true
     }
    ],
@@ -959,8 +1003,56 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא ו, ה",
+     "url": "https://www.sefaria.org/Leviticus.6.5?lang=he",
+     "quote": "וּבִעֵר עָלֶיהָ הַכֹּהֵן עֵצִים בַּבֹּקֶר בַּבֹּקֶר וְעָרַךְ עָלֶיהָ הָעֹלָה",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ב, ד",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.2.4?lang=he",
+     "quote": "סִדֵּר הַמַּעֲרָכָה גְדוֹלָה מִזְרָחָה, וַחֲזִיתָהּ מִזְרָחָה",
+     "verified": true
+    },
+    {
+     "ref": "ספרא צו, פרק ב, ט",
+     "url": "https://www.sefaria.org/Sifra%2C_Tzav%2C_Chapter_2.9?lang=he",
+     "quote": "מנין שיעשה את המערכה גדולה כדי שתקבל את כל העולות? תלמוד לומר \"עליה העֹלה\"",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "מַעֲרָכָה גְּדוֹלָה קוֹדֶמֶת לְמַעֲרָכָה שְׁנִיָּה שֶׁל קְטוֹרֶת"
+    },
+    {
+     "ref": "בבלי יומא מה, א",
+     "url": "https://www.sefaria.org/Yoma.45a.7?lang=he",
+     "quote": "בְּכׇל יוֹם הָיוּ שְׁתַּיִם מַעֲרָכוֹת, וְהַיּוֹם שָׁלֹשׁ. אַחַת מַעֲרָכָה גְּדוֹלָה, וְאַחַת מַעֲרָכָה שְׁנִיָּה שֶׁל קְטוֹרֶת",
+     "verified": true
+    },
+    {
+     "ref": "רש״י ויקרא ו, ה",
+     "url": "https://www.sefaria.org/Rashi_on_Leviticus.6.5.1?lang=he",
+     "quote": "שֶׁנֶּחְלְקוּ רַבּוֹתֵינוּ בְּמִנְיַן הַמַּעֲרָכוֹת שֶׁהָיוּ שָׁם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.2?lang=he",
+     "quote": "בַּבֹּקֶר עוֹרְכִין עֵצִים וְעוֹרְכִין בְּרֹאשׁ הַמִּזְבֵּחַ מַעֲרָכָה גְּדוֹלָה שֶׁל אֵשׁ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.4?lang=he",
+     "quote": "שָׁלֹשׁ מַעֲרָכוֹת שֶׁל אֵשׁ עוֹשִׂין בְּרֹאשׁ הַמִּזְבֵּחַ בְּכָל יוֹם",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות תמידין ומוספין ב, ד",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.4.1?lang=he",
+     "quote": "בפ' טרף בקלפי במשנה (דף מ\"ג:) וברייתא (דף מ\"ה) פלוגתא דתנאי ופסק כר\"י",
+     "verified": true
     }
    ],
    "media": [],
@@ -1052,8 +1144,32 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה תמיד ב, ה",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.2.5?lang=he",
+     "quote": "בֵּרְרוּ מִשָּׁם עֲצֵי תְאֵנָה יָפִין, לְסַדֵּר הַמַּעֲרָכָה שְׁנִיָּה לַקְּטֹרֶת",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "מַעֲרָכָה שְׁנִיָּה שֶׁל קְטוֹרֶת קוֹדֶמֶת לְסִידּוּר שְׁנֵי גְּזִירֵי עֵצִים"
+    },
+    {
+     "ref": "בבלי יומא מה, א",
+     "url": "https://www.sefaria.org/Yoma.45a.7?lang=he",
+     "quote": "וְאַחַת מַעֲרָכָה שְׁנִיָּה שֶׁל קְטוֹרֶת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, ה",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.5?lang=he",
+     "quote": "\"וְאֵשׁ הַמִּזְבֵּחַ תּוּקַד בּוֹ\" זוֹ מַעֲרָכָה שְׁנִיָּה שֶׁל קְטֹרֶת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.8?lang=he",
+     "quote": "וְאַחַר שֶׁמְּסַדֵּר מַעֲרָכָה גְּדוֹלָה חוֹזֵר וּבוֹרֵר עֲצֵי תְּאֵנָה יָפִים וּמְסַדֵּר מַעֲרָכָה שְׁנִיָּה שֶׁל קְטֹרֶת",
+     "verified": true
     }
    ],
    "media": [],
@@ -1141,8 +1257,32 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא ו, ה",
+     "url": "https://www.sefaria.org/Leviticus.6.5?lang=he",
+     "quote": "וּבִעֵר עָלֶיהָ הַכֹּהֵן עֵצִים בַּבֹּקֶר בַּבֹּקֶר",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וְסִידּוּר שְׁנֵי גְּזִירֵי עֵצִים קוֹדֵם לְדִישּׁוּן מִזְבֵּחַ הַפְּנִימִי"
+    },
+    {
+     "ref": "בבלי יומא לג, ב",
+     "url": "https://www.sefaria.org/Yoma.33b.3?lang=he",
+     "quote": "הָהוּא ״בַּבֹּקֶר בַּבֹּקֶר״ דִּשְׁנֵי גְּזִירֵי עֵצִים דְּלָא צְרִיכִי, שְׁדִינְהוּ לְהָכָא",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.2?lang=he",
+     "quote": "וְכֵן מִצְוָה לְהַעֲלוֹת שְׁנֵי גְּזָרִים שֶׁל עֵץ עִם תָּמִיד שֶׁל שַׁחַר יוֹתֵר עַל עֲצֵי הַמַּעֲרָכָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ב, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.2.3?lang=he",
+     "quote": "אֲבָל שֶׁל שַׁחַר בְּכֹהֵן אֶחָד",
+     "verified": true
     }
    ],
    "media": [],
@@ -1230,8 +1370,26 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה תמיד ג, ו",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.6?lang=he",
+     "quote": "מִי שֶׁזָּכָה בְדִשּׁוּן מִזְבֵּחַ הַפְּנִימִי וְהַמְּנוֹרָה הָיוּ מַקְדִּימִין",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי יומא ב, ב",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.2.2?lang=he",
+     "quote": "מְנַיִין לְדִישּׁוּן מִזְבֵּחַ הַפְּנִימִי. וְהִזָּה עָלָיו וְהִקְטִיר. מַה הֲזָיָיה בְגוּפוֹ אַף הַקְטָרָה בְגוּפוֹ",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וְדִישּׁוּן מִזְבֵּחַ הַפְּנִימִי קוֹדֵם לַהֲטָבַת חָמֵשׁ נֵרוֹת"
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.4?lang=he",
+     "quote": "מִי שֶׁזָּכָה בְּדִשּׁוּן הַמִּזְבֵּחַ הַפְּנִימִי נִכְנַס בִּכְלִי קֹדֶשׁ וְטֶנִי הָיָה שְׁמוֹ",
+     "verified": true
     }
    ],
    "media": [],
@@ -1243,45 +1401,28 @@ body.home .cal-only{display:none!important}
     }
    ],
    "earliest": {
-    "zman": "alot",
-    "display": "עם שחיטת התמיד, לפי הסדר",
-    "note": "נעשה בשעת שחיטת התמיד; הזמן המוקדם כזמן השחיטה.",
+    "after": "shnei-gezirim",
+    "display": "בשעת שחיטת התמיד",
     "sources": [
      {
-      "ref": "רמב״ם הלכות תמידין ומוספין א, ב",
-      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.2?lang=he",
-      "quote": "שֶׁל בֹּקֶר שׁוֹחֲטִין אוֹתוֹ קֹדֶם שֶׁתַּעֲלֶה הַחַמָּה מִשֶּׁיֵּאוֹר פְּנֵי כָּל מִזְרָח",
-      "verified": true
-     },
-     {
-      "ref": "משנה תמיד ג, ב",
-      "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-      "quote": "צְאוּ וּרְאוּ אִם הִגִּיעַ זְמַן הַשְּׁחִיטָה",
-      "verified": true
-     },
-     {
-      "ref": "משנה מגילה ב, ד",
-      "url": "https://www.sefaria.org/Mishnah_Megillah.2.4?lang=he",
-      "quote": "וְכֻלָּן שֶׁעָשׂוּ מִשֶּׁעָלָה עַמּוּד הַשַּׁחַר, כָּשֵׁר",
+      "ref": "רמב״ם הלכות תמידין ומוספין ו, ב",
+      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.2?lang=he",
+      "quote": "וְהַמְדַשֵּׁן אֶת הַמִּזְבֵּחַ מְדַשְּׁנוֹ בְּשָׁעָה שֶׁהַשּׁוֹחֵט שׁוֹחֵט אֶת הַתָּמִיד",
       "verified": true
      }
     ],
     "i18n": {
      "en": {
-      "display": "With the slaughter of the Tamid, in order",
-      "note": "Done at the time the Tamid is slaughtered; its earliest time is that of the slaughter."
+      "display": "While the Tamid is slaughtered"
      },
      "fr": {
-      "display": "Avec l’abattage du Tamid, dans l’ordre",
-      "note": "Se fait au moment où l’on abat le Tamid ; son heure la plus tôt est celle de l’abattage."
+      "display": "Pendant l’abattage du Tamid"
      },
      "es": {
-      "display": "Con el degüello del Tamid, en orden",
-      "note": "Se hace en el momento en que se degüella el Tamid; su hora más temprana es la del degüello."
+      "display": "Mientras se degüella el Tamid"
      },
      "yi": {
-      "display": "מיט דער שחיטה פֿונעם תמיד, לויטן סדר",
-      "note": "מע טוט עס אין דער צײַט ווען מע שעכט דעם תמיד; די פֿריִסטע צײַט איז די צײַט פֿון דער שחיטה."
+      "display": "בשעת מע שעכט דעם תמיד"
      }
     }
    },
@@ -1331,15 +1472,75 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "שמות ל, ז",
+     "url": "https://www.sefaria.org/Exodus.30.7?lang=he",
+     "quote": "בַּבֹּקֶר בַּבֹּקֶר בְּהֵיטִיבוֹ אֶת־הַנֵּרֹת יַקְטִירֶנָּה",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ג, ט",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.3.9?lang=he",
+     "quote": "שֶׁעָלֶיהָ הַכֹּהֵן עוֹמֵד וּמֵטִיב אֶת הַנֵּרוֹת",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי יומא ב, ב",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.2.4?lang=he",
+     "quote": "הָכָא אַתְּ אָמַר. מֵיטִב וְאַחַר כָּךְ מַקְטִיר. וְהָכָא אַתְּ אָמַר. מַקְטִיר וְאַחַר כָּךְ מֵיטִב. אָמַר רִבִּי יוֹחָנָן. תָּמִיד דְּרִבִּי שִׁמְעוֹן אִישׁ הַמִּצְפֶּה הִיא",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא יד, ב",
+     "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+     "quote": "לֹא יֵיטִיב אֶת הַנֵּרוֹת וְאַחַר כָּךְ יַקְטִיר",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא לג, ב",
+     "url": "https://www.sefaria.org/Yoma.33b?lang=he",
+     "quote": "לָמָּה מְטִיבִין וְחוֹזְרִים וּמְטִיבִין — כְּדֵי לְהַרְגִּישׁ כׇּל הָעֲזָרָה כּוּלָּהּ … ״בַּבֹּקֶר בַּבֹּקֶר״ — חַלְּקֵהוּ לִשְׁנֵי בְקָרִים",
+     "verified": true
+    },
+    {
+     "ref": "רש״י שמות ל, ז",
+     "url": "https://www.sefaria.org/Rashi_on_Exodus.30.7.1?lang=he",
+     "quote": "לְשׁוֹן נִקּוּי הַבָּזִיכִין שֶׁל הַמְּנוֹרָה מִדֶּשֶן הַפְּתִילוֹת שֶׁנִּשְׂרְפוּ בַלַּיְלָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, טז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.16?lang=he",
+     "quote": "לֹא הָיָה מֵטִיב כָּל הַנֵּרוֹת בְּפַעַם אַחַת אֶלָּא מֵטִיב חֲמִשָּׁה נֵרוֹת וּמַפְסִיק וְעוֹשִׂין עֲבוֹדָה אַחֶרֶת וְאַחַר כָּךְ נִכְנָס וּמֵטִיב הַשְּׁנַיִם. כְּדֵי לְהַרְגִּישׁ אֶת כָּל הָעֲזָרָה",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ו, ג",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
      "quote": "ואחר שזורקין את הדם מטיב זה שבהיכל חמש נרות",
      "verified": true
     },
     {
-     "ref": "שמות ל, ז",
-     "url": "https://www.sefaria.org/Exodus.30.7?lang=he",
-     "quote": "בַּבֹּקֶר בַּבֹּקֶר בְּהֵיטִיבוֹ אֶת־הַנֵּרֹת יַקְטִירֶנָּה",
+     "ref": "פירוש המשנה לרמב״ם תמיד ו, ג",
+     "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.6.3.3?lang=he",
+     "quote": "והיה זורק דם התמיד ומטיב ה' נרות ומקטיר קטרת ואח\"כ מטיב שתי נרות והלכה כחכמים",
+     "verified": true
+    },
+    {
+     "ref": "ברטנורא תמיד ג, ט",
+     "url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid.3.9.7?lang=he",
+     "quote": "זוֹ הֲטָבַת חָמֵשׁ הַנֵּרוֹת, שֶׁנּוֹתֵן פְּתִילָה חֲדָשָׁה וְשֶׁמֶן חָדָשׁ וּמַנִּיחָן כְּבוּיוֹת עַד הָעֶרֶב שֶׁבָּא וּמַדְלִיק",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות תמידין ומוספין ג, יב",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.12.2?lang=he",
+     "quote": "והאחרונים חולקים עליו ואומרים שאין הדלקת הנרות אלא בין הערבים ופירוש בהטיבו אינו הדלקה אלא תיקון הפתילות",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות תמידין ומוספין ג, טז",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.16.2?lang=he",
+     "quote": "ונקט טעמו של ר\"ל מפני שאינו צריך דרשא ואריכות כמו בטעמו של ר' יוחנן",
      "verified": true
     }
    ],
@@ -1357,45 +1558,21 @@ body.home .cal-only{display:none!important}
     }
    ],
    "earliest": {
-    "zman": "alot",
-    "display": "עם שחיטת התמיד, לפי הסדר",
-    "note": "נעשה בשעת שחיטת התמיד; הזמן המוקדם כזמן השחיטה.",
-    "sources": [
-     {
-      "ref": "רמב״ם הלכות תמידין ומוספין א, ב",
-      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.2?lang=he",
-      "quote": "שֶׁל בֹּקֶר שׁוֹחֲטִין אוֹתוֹ קֹדֶם שֶׁתַּעֲלֶה הַחַמָּה מִשֶּׁיֵּאוֹר פְּנֵי כָּל מִזְרָח",
-      "verified": true
-     },
-     {
-      "ref": "משנה תמיד ג, ב",
-      "url": "https://www.sefaria.org/Mishnah_Tamid.3.2?lang=he",
-      "quote": "צְאוּ וּרְאוּ אִם הִגִּיעַ זְמַן הַשְּׁחִיטָה",
-      "verified": true
-     },
-     {
-      "ref": "משנה מגילה ב, ד",
-      "url": "https://www.sefaria.org/Mishnah_Megillah.2.4?lang=he",
-      "quote": "וְכֻלָּן שֶׁעָשׂוּ מִשֶּׁעָלָה עַמּוּד הַשַּׁחַר, כָּשֵׁר",
-      "verified": true
-     }
-    ],
+    "after": "dam-hatamid",
+    "display": "אחרי זריקת דם התמיד",
+    "sources": [],
     "i18n": {
      "en": {
-      "display": "With the slaughter of the Tamid, in order",
-      "note": "Done at the time the Tamid is slaughtered; its earliest time is that of the slaughter."
+      "display": "After the blood of the Tamid is thrown"
      },
      "fr": {
-      "display": "Avec l’abattage du Tamid, dans l’ordre",
-      "note": "Se fait au moment où l’on abat le Tamid ; son heure la plus tôt est celle de l’abattage."
+      "display": "Après l’aspersion du sang du Tamid"
      },
      "es": {
-      "display": "Con el degüello del Tamid, en orden",
-      "note": "Se hace en el momento en que se degüella el Tamid; su hora más temprana es la del degüello."
+      "display": "Después de rociar la sangre del Tamid"
      },
      "yi": {
-      "display": "מיט דער שחיטה פֿונעם תמיד, לויטן סדר",
-      "note": "מע טוט עס אין דער צײַט ווען מע שעכט דעם תמיד; די פֿריִסטע צײַט איז די צײַט פֿון דער שחיטה."
+      "display": "נאָך דער זריקה פֿון דם התמיד"
      }
     }
    },
@@ -1450,13 +1627,43 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "shared": "yoma33a",
-     "quote": "וְדַם הַתָּמִיד קוֹדֵם לַהֲטָבַת שְׁתֵּי נֵרוֹת"
+     "ref": "ויקרא א, ה",
+     "url": "https://www.sefaria.org/Leviticus.1.5?lang=he",
+     "quote": "וְזָרְקוּ אֶת־הַדָּם עַל־הַמִּזְבֵּחַ סָבִיב",
+     "verified": true
     },
     {
      "ref": "במדבר כח, ג–ד",
      "url": "https://www.sefaria.org/Numbers.28.3-4?lang=he",
      "quote": "אֶת־הַכֶּבֶשׂ אֶחָד תַּעֲשֶׂה בַבֹּקֶר",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ד, א",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.4.1?lang=he",
+     "quote": "שָׁחַט הַשּׁוֹחֵט, וְקִבֵּל הַמְקַבֵּל. בָּא לוֹ לְקֶרֶן מִזְרָחִית צְפוֹנִית, וְנוֹתֵן מִזְרָחָה צָפוֹנָה. מַעֲרָבִית דְּרוֹמִית, וְנוֹתֵן מַעֲרָבָה דָרוֹמָה",
+     "verified": true
+    },
+    {
+     "shared": "yoma33a",
+     "quote": "וְדַם הַתָּמִיד קוֹדֵם לַהֲטָבַת שְׁתֵּי נֵרוֹת"
+    },
+    {
+     "ref": "בבלי יומא לג, ב",
+     "url": "https://www.sefaria.org/Yoma.33b.5?lang=he",
+     "quote": "וְחַד שִׁדְיֵיהּ לְדַם הַתָּמִיד — דְּנִקְדְּמֵיהּ לַהֲטָבַת שְׁתֵּי נֵרוֹת. אַף עַל גַּב דְּהָכָא תְּרֵי וְהָכָא תְּרֵי — מְכַפֵּר עָדִיף",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.6.2?lang=he",
+     "quote": "וְאַחַר כָּךְ זוֹרֵק הַדָּם זֶה שֶׁקִּבְּלוֹ",
+     "verified": true
+    },
+    {
+     "ref": "פירוש המשנה לרמב״ם תמיד ו, ג",
+     "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.6.3.3?lang=he",
+     "quote": "והיה זורק דם התמיד ומטיב ה' נרות ומקטיר קטרת ואח\"כ מטיב שתי נרות והלכה כחכמים",
      "verified": true
     }
    ],
@@ -1557,9 +1764,57 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה תמיד ו, א",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.1?lang=he",
+     "quote": "מְדַשֵּׁן אֶת הַמִּזְרָחִי, וּמַנִּיחַ אֶת הַמַּעֲרָבִי דוֹלֵק",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי יומא ב, ב",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.2.4?lang=he",
+     "quote": "טַעֲמוֹן דְּרַבָּנִן. מִחוּץ לַפָּרוֹכֶת הָעֵדוּת בְּאוֹהֵל מוֹעֵד יַעֲרֹךְ אוֹתוֹ אַהֲרֹן וּבָנָיו מֵעֶרֶב וְעַד בֹּקֶר",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא יד, ב",
+     "url": "https://www.sefaria.org/Yoma.14b?lang=he",
+     "quote": "לֹא יֵיטִיב אֶת הַנֵּרוֹת וְאַחַר כָּךְ יַקְטִיר",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא לג, ב",
+     "url": "https://www.sefaria.org/Yoma.33b.10?lang=he",
+     "quote": "וְנֶעְבֵּיד שֵׁית! אָמַר קְרָא: ״בְּהֵיטִיבוֹ אֶת הַנֵּרוֹת יַקְטִירֶנָּה״, וְאֵין נֵרוֹת פְּחוּתוֹת מִשְּׁתַּיִם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, יז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.17?lang=he",
+     "quote": "וְאַחַר כָּךְ נִכְנָס וּמֵטִיב שְׁנֵי הַנֵּרוֹת וְנוֹטֵל הַכּוּז בְּיָדוֹ וּמִשְׁתַּחֲוֶה וְיוֹצֵא",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ו, ד",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
      "quote": "וּמֵטִיב שְׁתֵּי הַנֵּרוֹת",
+     "verified": true
+    },
+    {
+     "ref": "פירוש המשנה לרמב״ם תמיד ו, ג",
+     "url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid.6.3.3?lang=he",
+     "quote": "ומקטיר קטרת ואח\"כ מטיב שתי נרות והלכה כחכמים",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות תמידין ומוספין ג, טז",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.16.2?lang=he",
+     "quote": "דלר\"י צריך להפסיק בין הטבת חמש נרות להטבת שתי נרות בעבודה אחרת",
+     "verified": true
+    },
+    {
+     "ref": "תוספות יום טוב תמיד ו, א",
+     "url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid.6.1.1?lang=he",
+     "quote": "אבל לרבנן לאחר שהקטיר נכנס זה שזכה בדשון המנורה ומטיב שתי הנרות. וכך כתב הרמב\"ם בפ\"ו מהלכות תמידין",
      "verified": true
     }
    ],
@@ -1648,9 +1903,21 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "ref": "רמב״ם הלכות תמידין ומוספין ו, ד",
-     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
-     "quote": "וְזוֹכֶה בַּקְּטֹרֶת מִי שֶׁזָּכָה וְנִכְנַס וּמַקְטִיר",
+     "ref": "שמות ל, ז",
+     "url": "https://www.sefaria.org/Exodus.30.7?lang=he",
+     "quote": "וְהִקְטִיר עָלָיו אַהֲרֹן קְטֹרֶת סַמִּים בַּבֹּקֶר בַּבֹּקֶר",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ב, ד",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.2.4?lang=he",
+     "quote": "הַפַּיִס הַשְּׁלִישִׁי, חֲדָשִׁים לַקְּטֹרֶת בֹּאוּ וְהָפִיסוּ",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ו, ג",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.6.3?lang=he",
+     "quote": "לֹא הָיָה הַמַּקְטִיר מַקְטִיר עַד שֶׁהַמְמֻנֶּה אוֹמֵר לוֹ, הַקְטֵר",
      "verified": true
     },
     {
@@ -1658,9 +1925,33 @@ body.home .cal-only{display:none!important}
      "quote": "וּקְטוֹרֶת קוֹדֵם לְאֵבָרִים"
     },
     {
-     "ref": "שמות ל, ז",
-     "url": "https://www.sefaria.org/Exodus.30.7?lang=he",
-     "quote": "וְהִקְטִיר עָלָיו אַהֲרֹן קְטֹרֶת סַמִּים בַּבֹּקֶר בַּבֹּקֶר",
+     "ref": "בבלי יומא לג, ב",
+     "url": "https://www.sefaria.org/Yoma.33b.12?lang=he",
+     "quote": "יוּקְדַּם דָּבָר שֶׁנֶּאֱמַר בּוֹ ״בַּבֹּקֶר בַּבֹּקֶר״, לְדָבָר שֶׁלֹּא נֶאֱמַר בּוֹ אֶלָּא ״בֹּקֶר״ אֶחָד בִּלְבַד",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.1?lang=he",
+     "quote": "מִצְוַת עֲשֵׂה לְהַקְטִיר הַקְּטֹרֶת עַל מִזְבַּח הַזָּהָב שֶׁבַּהֵיכָל פַּעֲמַיִם בְּכָל יוֹם בַּבֹּקֶר וּבֵין הָעַרְבַּיִם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.2?lang=he",
+     "quote": "מִשְׁקַל מֵאָה דִּינָרִין. חֲמִשִּׁים בַּבֹּקֶר וַחֲמִשִּׁים בֵּין הָעַרְבַּיִם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.3?lang=he",
+     "quote": "בְּעֵת שֶׁמַּקְטִירִין הַקְּטֹרֶת בַּהֵיכָל בְּכָל יוֹם פּוֹרְשִׁין כָּל הָעָם מִן הַהֵיכָל וּמִבֵּין הָאוּלָם וְלַמִּזְבֵּחַ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.4?lang=he",
+     "quote": "וְזוֹכֶה בַּקְּטֹרֶת מִי שֶׁזָּכָה וְנִכְנַס וּמַקְטִיר",
      "verified": true
     }
    ],
@@ -1749,8 +2040,44 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא א, ט",
+     "url": "https://www.sefaria.org/Leviticus.1.9?lang=he",
+     "quote": "וְהִקְטִיר הַכֹּהֵן אֶת־הַכֹּל הַמִּזְבֵּחָה",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ז, ג",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+     "quote": "הוֹשִׁיט לוֹ הָרִאשׁוֹן הָרֹאשׁ וְהָרֶגֶל, וְסָמַךְ עֲלֵיהֶן וּזְרָקָן",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי יומא ב, ב",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.2.9?lang=he",
+     "quote": "טַעֲמָא דְבֶן עַזַּאי. וְהִקְטַרְתָּ אֶת כָּל הָאַיִל הַמִּזְבֵּחָה. כְּדֵי שֶׁיְּהֵא נִרְאֶה כִּמְהַלֵּךְ עַל גַּבֵּי הַמִּזְבֵּחַ",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וְאֵבָרִים לְמִנְחָה"
+    },
+    {
+     "ref": "בבלי יומא לג, ב",
+     "url": "https://www.sefaria.org/Yoma.33b.13?lang=he",
+     "quote": "וְאֵבָרִים לְמִנְחָה, דְּתַנְיָא: מִנַּיִין שֶׁלֹּא יְהֵא דָּבָר קוֹדֵם לְתָמִיד שֶׁל שַׁחַר?",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא לד, א",
+     "url": "https://www.sefaria.org/Yoma.34a.1?lang=he",
+     "quote": "תַּלְמוּד לוֹמַר: ״וְעָרַךְ עָלֶיהָ הָעוֹלָה״, וְאָמַר רָבָא: ״הָעוֹלָה״ — הִיא עוֹלָה רִאשׁוֹנָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ה",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.6.5?lang=he",
+     "quote": "וְאַחַר כָּךְ מַעֲלֶה זֶה שֶׁזָּכָה בָּאֵיבָרִים אֶת הָאֵיבָרִים מִן הַכֶּבֶשׁ לַמִּזְבֵּחַ",
+     "verified": true
     }
    ],
    "media": [],
@@ -1833,13 +2160,31 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "במדבר כח, ה",
+     "url": "https://www.sefaria.org/Numbers.28.5?lang=he",
+     "quote": "וַעֲשִׂירִית הָאֵיפָה סֹלֶת לְמִנְחָה בְּלוּלָה בְּשֶׁמֶן כָּתִית",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ד, ג",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.4.3?lang=he",
+     "quote": "הַשְּׁבִיעִי, בַּסֹּלֶת. הַשְּׁמִינִי, בַּחֲבִתִּין. הַתְּשִׁיעִי, בַּיָּיִן",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי יומא ב, ב",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.2.8?lang=he",
+     "quote": "סֹלֶת קוֹדֶמֶת לַחֲבִיתִּין. אַף עַל פִּי שֶׁזֶּה לָאִישִׁים. וְזֶה לָאִישִׁים. זֶה קָרְבַּן יָחִיד וְזֶה קָרְבַּן צִיבּוּר",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וּמִנְחָה לַחֲבִיתִּין"
     },
     {
-     "ref": "במדבר כח, ה",
-     "url": "https://www.sefaria.org/Numbers.28.5?lang=he",
-     "quote": "וַעֲשִׂירִית הָאֵיפָה סֹלֶת לְמִנְחָה בְּלוּלָה בְּשֶׁמֶן כָּתִית",
+     "ref": "בבלי יומא לד, א",
+     "url": "https://www.sefaria.org/Yoma.34a.2?lang=he",
+     "quote": "וּמִנְחָה לַחֲבִיתִּין, עוֹלָה וּמִנְחָה",
      "verified": true
     }
    ],
@@ -1923,8 +2268,38 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא ו, יג",
+     "url": "https://www.sefaria.org/Leviticus.6.13?lang=he",
+     "quote": "מִנְחָה תָּמִיד מַחֲצִיתָהּ בַּבֹּקֶר וּמַחֲצִיתָהּ בָּעָרֶב",
+     "verified": true
+    },
+    {
+     "ref": "משנה מנחות ד, ה",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.4.5?lang=he",
+     "quote": "מֵבִיא עִשָּׂרוֹן שָׁלֵם, וְחוֹצֵהוּ, וּמַקְרִיב מֶחֱצָה בַבֹּקֶר, וּמֶחֱצָה בֵין הָעַרְבָּיִם",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי יומא ב, ב",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma.2.2.8?lang=he",
+     "quote": "חֲבִיתִּין קוֹדְמִין לַיַיִן. שֶׁזֶּה לָאִשִׁים וְזֶה לַסְּפָלִים",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וַחֲבִיתִּין לִנְסָכִין"
+    },
+    {
+     "ref": "בבלי יומא לד, א",
+     "url": "https://www.sefaria.org/Yoma.34a.3?lang=he",
+     "quote": "וַחֲבִיתִּין לִנְסָכִים, שׁוּם מִנְחָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, יח",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.18?lang=he",
+     "quote": "חֲבִיתֵי כֹּהֵן גָּדוֹל מִצְוַת עֲשֵׂה לְהַקְרִיבָן בְּכָל יוֹם מֶחֱצָה בַּבֹּקֶר עִם תָּמִיד שֶׁל שַׁחַר וּמֶחֱצָה בֵּין הָעַרְבַּיִם עִם תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם",
+     "verified": true
     }
    ],
    "media": [],
@@ -2007,13 +2382,31 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "במדבר כח, ז",
+     "url": "https://www.sefaria.org/Numbers.28.7?lang=he",
+     "quote": "וְנִסְכּוֹ רְבִיעִת הַהִין לַכֶּבֶשׂ הָאֶחָד",
+     "verified": true
+    },
+    {
+     "ref": "משנה תמיד ז, ג",
+     "url": "https://www.sefaria.org/Mishnah_Tamid.7.3?lang=he",
+     "quote": "שָׁחָה לְנַסֵּךְ, וְהֵנִיף הַסְּגָן בַּסּוּדָרִין, וְהִקִּישׁ בֶּן אַרְזָא בַּצֶּלְצָל, וְדִבְּרוּ הַלְוִיִּם בַּשִּׁיר",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וּנְסָכִין לְמוּסָפִין"
     },
     {
-     "ref": "במדבר כח, ז",
-     "url": "https://www.sefaria.org/Numbers.28.7?lang=he",
-     "quote": "וְנִסְכּוֹ רְבִיעִת הַהִין לַכֶּבֶשׂ הָאֶחָד",
+     "ref": "בבלי יומא לד, א",
+     "url": "https://www.sefaria.org/Yoma.34a.4?lang=he",
+     "quote": "וּנְסָכִים לְמוּסָפִין, זֶבַח וּנְסָכִים",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, ז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.6.7?lang=he",
+     "quote": "שָׁחָה הַמְנַסֵּךְ לְנַסֵּךְ. מֵנִיף הַסְּגָן בְּסוּדָרִין. הִקִּישׁ זֶה בַּצִּלְצָל וְתָקְעוּ אֵלּוּ בַּחֲצוֹצְרוֹת וְדִבְּרוּ הַלְוִיִּם בְּשִׁיר",
      "verified": true
     }
    ],
@@ -2103,8 +2496,32 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
+     "ref": "משנה זבחים י, א",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.1?lang=he",
+     "quote": "הַתְּמִידִים קוֹדְמִים לַמּוּסָפִין",
+     "verified": true
+    },
+    {
+     "ref": "ספרי במדבר קמד",
+     "url": "https://www.sefaria.org/Sifrei_Bamidbar.144.2?lang=he",
+     "quote": "עולת שבת בשבתו. מגיד שאם עבר היום בטל קרבנו: על עולת התמיד ונסכו – מגיד שאין מקריבים מוספים אלא בינתים",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "וּמוּסָפִין לְבָזִיכִין"
+    },
+    {
+     "ref": "בבלי יומא לד, א",
+     "url": "https://www.sefaria.org/Yoma.34a.4?lang=he",
+     "quote": "וּנְסָכִים לְמוּסָפִין, זֶבַח וּנְסָכִים",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.2?lang=he",
+     "quote": "מוּסַף שַׁבָּת תְּחִלָּה וְאַחֲרָיו מוּסַף הַחֹדֶשׁ וְאַחֲרָיו מוּסַף יוֹם טוֹב. שֶׁכָּל הַתָּדִיר מֵחֲבֵרוֹ קוֹדֵם אֶת חֲבֵרוֹ",
+     "verified": true
     }
    ],
    "media": [],
@@ -2190,8 +2607,32 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
+     "ref": "משנה פסחים ה, א",
+     "url": "https://www.sefaria.org/Mishnah_Pesachim.5.1?lang=he",
+     "quote": "תָּמִיד נִשְׁחָט בִּשְׁמֹנֶה וּמֶחֱצָה וְקָרֵב בְּתֵשַׁע וּמֶחֱצָה",
+     "verified": true
+    },
+    {
      "shared": "yoma33a",
      "quote": "״עָלֶיהָ״ הַשְׁלֵם כׇּל הַקָּרְבָּנוֹת כּוּלָּן"
+    },
+    {
+     "ref": "רש״י ויקרא ו, ה",
+     "url": "https://www.sefaria.org/Rashi_on_Leviticus.6.5.3?lang=he",
+     "quote": "מִכָּאן שֶׁלֹּא יְהֵא דָּבָר מְאֻחָר לְתָמִיד שֶׁל בֵּין הָעַרְבָּיִם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+     "quote": "וְלֹא הָיוּ שׁוֹחֲטִין אוֹתוֹ בְּכָל יוֹם אֶלָּא בִּשְׁמוֹנֶה שָׁעוֹת וּמֶחֱצָה וְקָרֵב בְּתֵשַׁע וּמֶחֱצָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.6.11?lang=he",
+     "quote": "וְכַסֵּדֶר שֶׁעוֹשִׂין בְּכָל יוֹם בַּבֹּקֶר כָּךְ עוֹשִׂין בֵּין הָעַרְבַּיִם. חוּץ מֵהֲרָמַת הַדֶּשֶׁן מִמִּזְבֵּחַ הַחִיצוֹן וְסִדּוּר הַמַּעֲרָכוֹת וְהַפְּיָסוֹת",
+     "verified": true
     }
    ],
    "media": [],
@@ -2325,15 +2766,21 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "שמות ל, ח",
+     "url": "https://www.sefaria.org/Exodus.30.8?lang=he",
+     "quote": "וּבְהַעֲלֹת אַהֲרֹן אֶת־הַנֵּרֹת בֵּין הָעַרְבַּיִם יַקְטִירֶנָּה",
+     "verified": true
+    },
+    {
      "ref": "משנה יומא ג, ה",
      "url": "https://www.sefaria.org/Mishnah_Yoma.3.5?lang=he",
      "quote": "שֶׁל בֵּין הָעַרְבַּיִם, בֵּין אֵבָרִים לַנְּסָכִים",
      "verified": true
     },
     {
-     "ref": "שמות ל, ח",
-     "url": "https://www.sefaria.org/Exodus.30.8?lang=he",
-     "quote": "וּבְהַעֲלֹת אַהֲרֹן אֶת־הַנֵּרֹת בֵּין הָעַרְבַּיִם יַקְטִירֶנָּה",
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.1?lang=he",
+     "quote": "לֹא הִקְטִירוּ בַּבֹּקֶר יַקְטִירוּ בֵּין הָעַרְבַּיִם אֲפִלּוּ הָיוּ מְזִידִין",
      "verified": true
     }
    ],
@@ -2419,15 +2866,51 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "שמות כז, כא",
+     "url": "https://www.sefaria.org/Exodus.27.21?lang=he",
+     "quote": "יַעֲרֹךְ אֹתוֹ אַהֲרֹן וּבָנָיו מֵעֶרֶב עַד בֹּקֶר לִפְנֵי יְהֹוָה",
+     "verified": true
+    },
+    {
+     "ref": "ויקרא כד, ג",
+     "url": "https://www.sefaria.org/Leviticus.24.3?lang=he",
+     "quote": "יַעֲרֹךְ אֹתוֹ אַהֲרֹן מֵעֶרֶב עַד־בֹּקֶר",
+     "verified": true
+    },
+    {
+     "ref": "ספרא אמור, פרשה יג, יא",
+     "url": "https://www.sefaria.org/Sifra%2C_Emor%2C_Section_13.11?lang=he",
+     "quote": "תן להם מִדָתן שיהיו דולקים מערב עד בקר",
+     "verified": true
+    },
+    {
      "ref": "פסחים נט, א",
      "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
      "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת",
      "verified": true
     },
     {
-     "ref": "שמות כז, כא",
-     "url": "https://www.sefaria.org/Exodus.27.21?lang=he",
-     "quote": "יַעֲרֹךְ אֹתוֹ אַהֲרֹן וּבָנָיו מֵעֶרֶב עַד בֹּקֶר לִפְנֵי יְהֹוָה",
+     "ref": "רש״י שמות כז, כא",
+     "url": "https://www.sefaria.org/Rashi_on_Exodus.27.21.1?lang=he",
+     "quote": "תֵּן לָהּ מִדָּתָהּ שֶׁתְּהֵא דּוֹלֶקֶת מֵעֶרֶב וְעַד בֹּקֶר, וְשִׁעֲרוּ חֲכָמִים חֲצִי לֹג לְלֵילֵי טֵבֵת הָאֲרֻכִּין",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, י",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.10?lang=he",
+     "quote": "דִּשׁוּן הַמְּנוֹרָה וַהֲטָבַת הַנֵּרוֹת בַּבֹּקֶר וּבֵין הָעַרְבַּיִם מִצְוַת עֲשֵׂה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ג, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.11?lang=he",
+     "quote": "וְכַמָּה שֶׁמֶן הוּא נוֹתֵן לְכָל נֵר. חֲצִי לוֹג שֶׁמֶן",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות תמידין ומוספין ג, יב",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.3.12.2?lang=he",
+     "quote": "זהו דעת רבינו שהוא סובר שגם בבקר מדליק הנרות",
      "verified": true
     }
    ],
@@ -2516,15 +2999,27 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "ref": "רמב״ם הלכות תמידין ומוספין ו, יא",
-     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11?lang=he",
-     "quote": "בְּשַׁבָּת מַקְטִירִין אֶת שְׁנֵי בְּזִיכֵי לְבוֹנָה עִם הַמּוּסָפִין",
+     "ref": "ויקרא כד, ז",
+     "url": "https://www.sefaria.org/Leviticus.24.7?lang=he",
+     "quote": "וְנָתַתָּ עַל־הַמַּעֲרֶכֶת לְבֹנָה זַכָּה וְהָיְתָה לַלֶּחֶם לְאַזְכָּרָה",
      "verified": true
     },
     {
      "ref": "משנה תמיד ב, ה",
      "url": "https://www.sefaria.org/Mishnah_Tamid.2.5?lang=he",
-     "quote": "וּבְשַׁבָּת בְּעֹמֶד שְׁמוֹנַת סְאִין גֶּחָלִים",
+     "quote": "וּבְשַׁבָּת בְּעֹמֶד שְׁמוֹנַת סְאִין גֶּחָלִים … וּבְשַׁבָּת בְּעֹמֶד שְׁמוֹנַת סְאִין גֶּחָלִים, שֶׁשָּׁם הָיוּ נוֹתְנִין שְׁנֵי בְזִיכֵי לְבוֹנָה שֶׁל לֶחֶם הַפָּנִים",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא לד, א",
+     "url": "https://www.sefaria.org/Yoma.34a?lang=he",
+     "quote": "וּמוּסָפִין לְבָזִיכִין, וְהָתַנְיָא: בָּזִיכִין קוֹדְמִין לְמוּסָפִין! תַּנָּאֵי הִיא … אָמַר אַבָּיֵי: מִסְתַּבְּרָא כְּמַאן דְּאָמַר מוּסָפִין קוֹדְמִין לְבָזִיכִין",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.11?lang=he",
+     "quote": "בְּשַׁבָּת מַקְטִירִין אֶת שְׁנֵי בְּזִיכֵי לְבוֹנָה עִם הַמּוּסָפִין",
      "verified": true
     }
    ],
@@ -2610,6 +3105,12 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא כד, ה-ט",
+     "url": "https://www.sefaria.org/Leviticus.24.5-9?lang=he",
+     "quote": "",
+     "verified": true
+    },
+    {
      "ref": "משנה מנחות יא, ז",
      "url": "https://www.sefaria.org/Mishnah_Menachot.11.7?lang=he",
      "quote": "אַרְבָּעָה כֹהֲנִים נִכְנָסִין, שְׁנַיִם בְּיָדָם שְׁנֵי סְדָרִים",
@@ -2622,10 +3123,16 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "ויקרא כד, ה-ט",
-     "url": "https://www.sefaria.org/Leviticus.24.5-9?lang=he",
-     "quote": "",
-     "verified": false
+     "ref": "רמב״ם הלכות תמידין ומוספין ה, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.5.1?lang=he",
+     "quote": "מִצְוַת עֲשֵׂה לְסַדֵּר לֶחֶם הַפָּנִים בְּכָל יוֹם שַׁבָּת עַל הַשֻּׁלְחָן לִפְנֵי ה' בַּהֵיכָל",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ה, ה",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.5.5?lang=he",
+     "quote": "יָצְאוּ וְנָתְנוּ אֶת הַלֶּחֶם שֶׁהוֹצִיאוּ עַל שֻׁלְחַן זָהָב אַחַר שֶׁהָיָה בָּאוּלָם וְהִקְטִירוּ הַבְּזִיכִין. וְאַחַר כָּךְ מְחַלְּקִין הַחַלּוֹת",
+     "verified": true
     }
    ],
    "media": [],
@@ -2710,6 +3217,12 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "דברים לב, א",
+     "url": "https://www.sefaria.org/Deuteronomy.32.1?lang=he",
+     "quote": "הַאֲזִינוּ הַשָּׁמַיִם וַאֲדַבֵּרָה",
+     "verified": true
+    },
     {
      "ref": "ראש השנה לא.",
      "url": "https://www.sefaria.org/Rosh_Hashanah.31a?lang=he",
@@ -2804,16 +3317,46 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "במדבר כח, יא-טו",
+     "url": "https://www.sefaria.org/Numbers.28.11-15?lang=he",
+     "quote": "",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, א",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.1?lang=he",
+     "quote": "מוּסְפֵי שַׁבָּת קוֹדְמִין לְמוּסְפֵי רֹאשׁ חֹדֶשׁ",
+     "verified": true
+    },
+    {
+     "ref": "ספרי במדבר קמה",
+     "url": "https://www.sefaria.org/Sifrei_Bamidbar.145.3?lang=he",
+     "quote": "על עולת התמיד יעשה ונסכו – מגיד שאין מוספים קרבים אלא בינתיים",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ו, ג",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.6.3?lang=he",
      "quote": "וְשֶׁל רָאשֵׁי חֳדָשִׁים נוֹתְנִין עַל הַמִּזְבֵּחַ מִלְּמַעְלָה",
      "verified": true
     },
     {
-     "ref": "במדבר כח, יא-טו",
-     "url": "https://www.sefaria.org/Numbers.28.11-15?lang=he",
-     "quote": "",
-     "verified": false
+     "ref": "רמב״ם הלכות תמידין ומוספין ו, י",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.6.10?lang=he",
+     "quote": "רֹאשׁ חֹדֶשׁ שֶׁחָל לִהְיוֹת בְּשַׁבַּת שִׁירָה שֶׁל רֹאשׁ חֹדֶשׁ דּוֹחֶה אֶת שִׁירָה שֶׁל שַׁבָּת כְּדֵי לְפַרְסֵם שֶׁהַיּוֹם רֹאשׁ חֹדֶשׁ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ז, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.7.1?lang=he",
+     "quote": "בְרָאשֵׁי חֳדָשִׁים מַקְרִיבִין מוּסַף רֹאשׁ חֹדֶשׁ אַחַר תָּמִיד שֶׁל שַׁחַר",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.2?lang=he",
+     "quote": "מוּסַף שַׁבָּת תְּחִלָּה וְאַחֲרָיו מוּסַף הַחֹדֶשׁ וְאַחֲרָיו מוּסַף יוֹם טוֹב",
+     "verified": true
     }
    ],
    "media": [],
@@ -2901,6 +3444,12 @@ body.home .cal-only{display:none!important}
      "ref": "משנה פסחים ה, א",
      "url": "https://www.sefaria.org/Mishnah_Pesachim.5.1?lang=he",
      "quote": "בְּעַרְבֵי פְסָחִים נִשְׁחָט בְּשֶׁבַע וּמֶחֱצָה וְקָרֵב בִּשְׁמֹנֶה וּמֶחֱצָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+     "quote": "וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ. שֶׁאִי אֶפְשָׁר שֶׁיַּקְרִיבוּ כָּל יִשְׂרָאֵל פִּסְחֵיהֶן בִּשְׁתֵּי שָׁעוֹת",
      "verified": true
     }
    ],
@@ -2995,9 +3544,15 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "ref": "בבלי פסחים נט, א",
-     "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
-     "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת, וְנֵרוֹת קוֹדְמוֹת לְפֶסַח",
+     "ref": "שמות יב, ו",
+     "url": "https://www.sefaria.org/Exodus.12.6?lang=he",
+     "quote": "וְשָׁחֲטוּ אֹתוֹ כֹּל קְהַל עֲדַת־יִשְׂרָאֵל בֵּין הָעַרְבָּיִם",
+     "verified": true
+    },
+    {
+     "ref": "משנה פסחים ה, א",
+     "url": "https://www.sefaria.org/Mishnah_Pesachim.5.1?lang=he",
+     "quote": "וְהַפֶּסַח אַחֲרָיו",
      "verified": true
     },
     {
@@ -3013,9 +3568,39 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "משנה פסחים ה, א",
-     "url": "https://www.sefaria.org/Mishnah_Pesachim.5.1?lang=he",
-     "quote": "וְהַפֶּסַח אַחֲרָיו",
+     "ref": "תוספתא פסחים ד, יא",
+     "url": "https://www.sefaria.org/Tosefta_Pesachim.4.11?lang=he",
+     "quote": "פעם אחת חל י\"ד להיות בשבת שאלו את הלל הזקן פסח מהו שידחה את השבת",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי פסחים ה, ה",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim.5.5.1?lang=he",
+     "quote": "הַפֶּסַח נִשְׁחָט בְּשָׁלֹשׁ כִּתּוֹת שֶׁנֶּאֱמַר וְשָׁחֲטוּ אֹתוֹ כֹּל קְהַל עֲדַת יִשְׂרָאֵל קָהָל וְעֵדָה וְיִשְׂרָאֵל",
+     "verified": true
+    },
+    {
+     "ref": "בבלי פסחים נט, א",
+     "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
+     "quote": "תָּמִיד קוֹדֶם לִקְטֹרֶת, קְטֹרֶת קוֹדֶמֶת לְנֵרוֹת, וְנֵרוֹת קוֹדְמוֹת לְפֶסַח",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות קרבן פסח א, ט",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Paschal_Offering.1.9?lang=he",
+     "quote": "הַפֶּסַח נִשְׁחָט בְּשָׁלֹשׁ כִּתּוֹת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות קרבן פסח א, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Paschal_Offering.1.11?lang=he",
+     "quote": "וְכָל זְמַן שֶׁהֵן שׁוֹחֲטִין וּמַקְרִיבִין קוֹרְאִים הַלְּוִיִּים אֶת הַהַלֵּל",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+     "quote": "חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
      "verified": true
     }
    ],
@@ -3112,16 +3697,34 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "במדבר כח, טז-כה",
+     "url": "https://www.sefaria.org/Numbers.28.16-25?lang=he",
+     "quote": "",
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, א",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.1?lang=he",
+     "quote": "הַתְּמִידִים קוֹדְמִים לַמּוּסָפִין",
+     "verified": true
+    },
+    {
+     "ref": "ספרי במדבר קמז",
+     "url": "https://www.sefaria.org/Sifrei_Bamidbar.147.2?lang=he",
+     "quote": "על עולת התמיד יעשה ונסכו. מגיד שאין מוספים קרבים אלא בינתים",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ז, ג",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.7.3?lang=he",
      "quote": "בְּפֶסַח מַקְרִיבִין קָרְבַּן מוּסָף בְּכָל יוֹם",
      "verified": true
     },
     {
-     "ref": "במדבר כח, טז-כה",
-     "url": "https://www.sefaria.org/Numbers.28.16-25?lang=he",
-     "quote": "",
-     "verified": false
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.2?lang=he",
+     "quote": "מוּסַף שַׁבָּת תְּחִלָּה וְאַחֲרָיו מוּסַף הַחֹדֶשׁ וְאַחֲרָיו מוּסַף יוֹם טוֹב",
+     "verified": true
     }
    ],
    "media": [],
@@ -3211,6 +3814,30 @@ body.home .cal-only{display:none!important}
      "ref": "משנה מנחות י, ד",
      "url": "https://www.sefaria.org/Mishnah_Menachot.10.4?lang=he",
      "quote": "וְהוֹצִיאוּ מִמֶּנּוּ עִשָּׂרוֹן שֶׁהוּא מְנֻפֶּה מִשְּׁלשׁ עֶשְׂרֵה נָפָה",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא מנחות י, ו",
+     "url": "https://www.sefaria.org/Tosefta_Menachot.10.6?lang=he",
+     "quote": "יום הנף שחל להיות בשבת דוחה את השבת בקצירת העומר",
+     "verified": true
+    },
+    {
+     "ref": "ספרא אמור, פרשה י, ה",
+     "url": "https://www.sefaria.org/Sifra%2C_Emor%2C_Section_10.5?lang=he",
+     "quote": "\"ממחרת השבת\" – מחרת יום טוב",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ז, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.7.6?lang=he",
+     "quote": "מִצְוָתוֹ לְהִקָּצֵר בַּלַּיְלָה בְּלֵיל שִׁשָּׁה עָשָׂר. בֵּין בְּחל בֵּין בְּשַׁבָּת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ז, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.7.11?lang=he",
+     "quote": "עֹמֶר זֶה מִן הַשְּׂעוֹרִים הָיָה בָּא. וְדָבָר זֶה הֲלָכָה מִמּשֶׁה רַבֵּנוּ",
      "verified": true
     }
    ],
@@ -3302,16 +3929,46 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא כג, ט-יד",
+     "url": "https://www.sefaria.org/Leviticus.23.9-14?lang=he",
+     "quote": "",
+     "verified": true
+    },
+    {
+     "ref": "ויקרא כג, יב",
+     "url": "https://www.sefaria.org/Leviticus.23.12?lang=he",
+     "quote": "וַעֲשִׂיתֶם בְּיוֹם הֲנִיפְכֶם אֶת־הָעֹמֶר כֶּבֶשׂ תָּמִים בֶּן־שְׁנָתוֹ לְעֹלָה",
+     "verified": true
+    },
+    {
+     "ref": "משנה מנחות י, ד",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.10.4?lang=he",
+     "quote": "הֵנִיף, וְהִגִּישׁ, וְקָמַץ, וְהִקְטִיר, וְהַשְּׁאָר נֶאֱכָל לַכֹּהֲנִים",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא מנחות ו, ז",
+     "url": "https://www.sefaria.org/Tosefta_Menachot.6.7?lang=he",
+     "quote": "העומר אין מעכב את הכבש והכבש אין מעכב את העומר",
+     "verified": true
+    },
+    {
+     "ref": "ספרא אמור, פרשה י, ה",
+     "url": "https://www.sefaria.org/Sifra%2C_Emor%2C_Section_10.5?lang=he",
+     "quote": "\"יניפנו הכהן\" – בנין אב לכל התנופות שיהיו בכהן",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ז, ג",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.7.3?lang=he",
      "quote": "מַקְרִיבִין יֶתֶר עַל מוּסָף שֶׁל כָּל יוֹם כֶּבֶשׂ לְעוֹלָה עִם עֹמֶר הַתְּנוּפָה",
      "verified": true
     },
     {
-     "ref": "ויקרא כג, ט-יד",
-     "url": "https://www.sefaria.org/Leviticus.23.9-14?lang=he",
-     "quote": "",
-     "verified": false
+     "ref": "רמב״ם הלכות תמידין ומוספין ז, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.7.4?lang=he",
+     "quote": "וּזְמַנּוֹ קָבוּעַ וּלְפִיכָךְ דּוֹחֶה אֶת הַשַּׁבָּת וְאֶת הַטֻּמְאָה",
+     "verified": true
     }
    ],
    "media": [],
@@ -3395,9 +4052,27 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה זבחים י, א",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.1?lang=he",
+     "quote": "הַתְּמִידִים קוֹדְמִים לַמּוּסָפִין",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ח, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.8.1?lang=he",
      "quote": "מַקְרִיבִין מוּסָף כְּמוֹ מוּסַף רֹאשׁ חֹדֶשׁ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ח, יז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.8.17?lang=he",
+     "quote": "שְׁנֵי פָּרִים שֶׁל מוּסַף הַיּוֹם וּפַר הַבָּא בִּגְלַל הַלֶּחֶם אֵינָן מְעַכְּבִין זֶה אֶת זֶה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.2?lang=he",
+     "quote": "מוּסַף שַׁבָּת תְּחִלָּה וְאַחֲרָיו מוּסַף הַחֹדֶשׁ וְאַחֲרָיו מוּסַף יוֹם טוֹב",
      "verified": true
     }
    ],
@@ -3479,16 +4154,52 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא כג, טו-כא",
+     "url": "https://www.sefaria.org/Leviticus.23.15-21?lang=he",
+     "quote": "",
+     "verified": true
+    },
+    {
+     "ref": "משנה מנחות ד, ג",
+     "url": "https://www.sefaria.org/Mishnah_Menachot.4.3?lang=he",
+     "quote": "הַפָּר וְהָאֵילִים וְהַכְּבָשִׂים וְהַשָּׂעִיר אֵינָן מְעַכְּבִין אֶת הַלֶּחֶם, וְלֹא הַלֶּחֶם מְעַכְּבָן",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא מנחות ו, ז",
+     "url": "https://www.sefaria.org/Tosefta_Menachot.6.7?lang=he",
+     "quote": "הלחם מעכב את הכבשים",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות תמידין ומוספין ח, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.8.1?lang=he",
      "quote": "וְעוֹד מְבִיאִין יֶתֶר עַל הַמּוּסָף בַּיּוֹם הַזֶּה מִנְחָה חֲדָשָׁה שְׁתֵּי הַלֶּחֶם",
      "verified": true
     },
     {
-     "ref": "ויקרא כג, טו-כא",
-     "url": "https://www.sefaria.org/Leviticus.23.15-21?lang=he",
-     "quote": "",
-     "verified": false
+     "ref": "רמב״ם הלכות תמידין ומוספין ח, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.8.2?lang=he",
+     "quote": "שְׁתֵּי הַלֶּחֶם אֵינָן בָּאִין אֶלָּא מִן הָאָרֶץ וּמִן הֶחָדָשׁ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ח, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.8.8?lang=he",
+     "quote": "וְאֵין עֲשִׂיָּתָן דּוֹחָה יוֹם טוֹב וְאֵין צָרִיךְ לוֹמַר שַׁבָּת אֶלָּא אוֹפִין אוֹתָן מֵעֶרֶב יוֹם טוֹב",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ח, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.8.11?lang=he",
+     "quote": "כֵּיצַד הֲנָפַת הַלֶּחֶם עִם שְׁנֵי כִּבְשֵׂי הַשְּׁלָמִים. מֵבִיא שְׁנֵי הַכְּבָשִׂים וּמְנִיפָם בְּעוֹדָן חַיִּים",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ח, טו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.8.15?lang=he",
+     "quote": "שְׁתֵּי הַלֶּחֶם מְעַכְּבִים אֶת הַכְּבָשִׂים. וּשְׁנֵי הַכְּבָשִׂים אֵינָן מְעַכְּבִים אֶת הַלֶּחֶם",
+     "verified": true
     }
    ],
    "media": [],
@@ -3569,9 +4280,39 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "דברים כו, ד",
+     "url": "https://www.sefaria.org/Deuteronomy.26.4?lang=he",
+     "quote": "וְלָקַח הַכֹּהֵן הַטֶּנֶא מִיָּדֶךָ וְהִנִּיחוֹ לִפְנֵי מִזְבַּח",
+     "verified": true
+    },
+    {
+     "ref": "משנה ביכורים ג, ב",
+     "url": "https://www.sefaria.org/Mishnah_Bikkurim.3.2?lang=he",
+     "quote": "כֵּיצַד מַעֲלִין אֶת הַבִּכּוּרִים",
+     "verified": true
+    },
+    {
      "ref": "משנה ביכורים ג, ד",
      "url": "https://www.sefaria.org/Mishnah_Bikkurim.3.4?lang=he",
      "quote": "הִגִּיעַ לָעֲזָרָה וְדִבְּרוּ הַלְוִיִּם בַּשִּׁיר",
+     "verified": true
+    },
+    {
+     "ref": "משנה ביכורים ג, ו",
+     "url": "https://www.sefaria.org/Mishnah_Bikkurim.3.6?lang=he",
+     "quote": "עוֹדֵהוּ הַסַּל עַל כְּתֵפוֹ, קוֹרֵא מֵהִגַּדְתִּי הַיּוֹם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות ביכורים ג, יב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary.3.12?lang=he",
+     "quote": "הִגִּיעַ לְהַר הַבַּיִת נוֹטֵל הַסַּל עַל כְּתֵפוֹ הוּא בְּעַצְמוֹ. וַאֲפִלּוּ הָיָה מֶלֶךְ גָּדוֹל שֶׁבְּיִשְׂרָאֵל",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות ביכורים ד, טז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary.4.16?lang=he",
+     "quote": "וְהֶחָלִיל מַכֶּה לִפְנֵיהֶם עַד שֶׁהֵם מַגִּיעִין קָרוֹב לִירוּשָׁלַיִם",
      "verified": true
     }
    ],
@@ -3656,9 +4397,21 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "במדבר כט, א-ו",
+     "url": "https://www.sefaria.org/Numbers.29.1-6?lang=he",
+     "quote": "",
+     "verified": true
+    },
+    {
      "ref": "משנה ראש השנה ד, א",
      "url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah.4.1?lang=he",
      "quote": "בַּמִּקְדָּשׁ הָיוּ תוֹקְעִים, אֲבָל לֹא בַמְּדִינָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב א, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.1.2?lang=he",
+     "quote": "בַּמִּקְדָּשׁ הָיוּ תּוֹקְעִין בְּרֹאשׁ הַשָּׁנָה בְּשׁוֹפָר אֶחָד וּשְׁתֵּי חֲצוֹצְרוֹת מִן הַצְּדָדִין. הַשּׁוֹפָר מַאֲרִיךְ וְהַחֲצוֹצְרוֹת מְקַצְּרוֹת שֶׁמִּצְוַת הַיּוֹם בְּשׁוֹפָר",
      "verified": true
     },
     {
@@ -3668,10 +4421,16 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "במדבר כט, א-ו",
-     "url": "https://www.sefaria.org/Numbers.29.1-6?lang=he",
-     "quote": "",
-     "verified": false
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.1?lang=he",
+     "quote": "וְזֶה מוּסַף הַיּוֹם יֶתֶר עַל מוּסַף רֹאשׁ חֹדֶשׁ הַקָּרֵב בְּכָל רֹאשׁ חֹדֶשׁ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.2?lang=he",
+     "quote": "מוּסַף שַׁבָּת תְּחִלָּה וְאַחֲרָיו מוּסַף הַחֹדֶשׁ וְאַחֲרָיו מוּסַף יוֹם טוֹב",
+     "verified": true
     }
    ],
    "media": [],
@@ -3759,7 +4518,43 @@ body.home .cal-only{display:none!important}
      "ref": "במדבר כט, יב-לד",
      "url": "https://www.sefaria.org/Numbers.29.12-34?lang=he",
      "quote": "",
-     "verified": false
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, א",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.1?lang=he",
+     "quote": "הַתְּמִידִים קוֹדְמִים לַמּוּסָפִין",
+     "verified": true
+    },
+    {
+     "ref": "משנה סוכה ה, ו",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.6?lang=he",
+     "quote": "יוֹם טוֹב הָרִאשׁוֹן שֶׁל חָג הָיוּ שָׁם שְׁלשָׁה עָשָׂר פָּרִים, וְאֵילִים שְׁנַיִם, וְשָׂעִיר אֶחָד",
+     "verified": true
+    },
+    {
+     "ref": "בבלי סוכה נה, ב",
+     "url": "https://www.sefaria.org/Sukkah.55b.9?lang=he",
+     "quote": "הָנֵי שִׁבְעִים פָּרִים כְּנֶגֶד מִי — כְּנֶגֶד שִׁבְעִים אוּמּוֹת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין ט, ז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.9.7?lang=he",
+     "quote": "בְּקָרְבְּנוֹת הֶחָג אֵינוֹ כֵן אֶלָּא קְרֵבִין עַל סֵדֶר הַכָּתוּב",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין י, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.3?lang=he",
+     "quote": "בַּיּוֹם הָרִאשׁוֹן שֶׁל חַג הַסֻּכּוֹת מַקְרִיבִין מוּסַף הַיּוֹם שְׁלֹשָׁה עָשָׂר פָּרִים וּשְׁנֵי אֵילִים וְאַרְבָּעָה עָשָׂר כְּבָשִׂים",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין י, יב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.12?lang=he",
+     "quote": "וּבְחַג הַסֻּכּוֹת הָיָה כָּל מִשְׁמָר מַקְרִיב פַּר אֶחָד אוֹ אַיִל אֶחָד אוֹ שְׂעִיר הַחַטָּאת",
+     "verified": true
     }
    ],
    "media": [],
@@ -3841,15 +4636,45 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה סוכה ד, א",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.1?lang=he",
+     "quote": "סֻכָּה וְנִסּוּךְ הַמַּיִם, שִׁבְעָה",
+     "verified": true
+    },
+    {
      "ref": "משנה סוכה ד, ט",
      "url": "https://www.sefaria.org/Mishnah_Sukkah.4.9?lang=he",
      "quote": "צְלוֹחִית שֶׁל זָהָב מַחֲזֶקֶת שְׁלשֶׁת לֻגִּים הָיָה מְמַלֵּא מִן הַשִּׁלּוֹחַ",
      "verified": true
     },
     {
-     "ref": "משנה סוכה ד, א",
-     "url": "https://www.sefaria.org/Mishnah_Sukkah.4.1?lang=he",
-     "quote": "סֻכָּה וְנִסּוּךְ הַמַּיִם, שִׁבְעָה",
+     "ref": "תוספתא סוכה ג, ו",
+     "url": "https://www.sefaria.org/Tosefta_Sukkah.3.6?lang=he",
+     "quote": "ניסוך המים כל ז'",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא סוכה ג, ז",
+     "url": "https://www.sefaria.org/Tosefta_Sukkah.3.7?lang=he",
+     "quote": "הבא ניסוך המים בחג כדי שיתברכו עליך גשמים",
+     "verified": true
+    },
+    {
+     "ref": "ספרי במדבר קנ",
+     "url": "https://www.sefaria.org/Sifrei_Bamidbar.150.1?lang=he",
+     "quote": "נמצינו למדים לנסוך המים מן התורה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין י, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.6?lang=he",
+     "quote": "כָּל שִׁבְעַת יְמֵי הֶחָג מְנַסְּכִין אֶת הַמַּיִם עַל גַּבֵּי הַמִּזְבֵּחַ. וְדָבָר זֶה הֲלָכָה לְמשֶׁה מִסִּינַי. וְעִם נִסּוּךְ הַיַּיִן שֶׁל תָּמִיד שֶׁל שַׁחַר הָיָה מְנַסֵּךְ הַמַּיִם לְבַדּוֹ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין י, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.8?lang=he",
+     "quote": "זֶה שֶׁמְּנַסֵּךְ הַמַּיִם הָיוּ אוֹמְרִין לוֹ הַגְבֵּהַּ יָדְךָ",
      "verified": true
     }
    ],
@@ -3936,6 +4761,42 @@ body.home .cal-only{display:none!important}
      "url": "https://www.sefaria.org/Mishnah_Sukkah.4.5?lang=he",
      "quote": "בְּכָל יוֹם מַקִּיפִין אֶת הַמִּזְבֵּחַ פַּעַם אַחַת",
      "verified": true
+    },
+    {
+     "ref": "תוספתא סוכה ג, ב",
+     "url": "https://www.sefaria.org/Tosefta_Sukkah.3.2?lang=he",
+     "quote": "ערבה הלכה למשה מסיני אבא שאול אומר מן התורה שנאמר וערבי נחל",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי סוכה ג, ג",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah.3.3.2?lang=he",
+     "quote": "עַרְבֵי נָחַל שְׁתַּיִם. עֲרָבָה לְלוּלָב וַעֲרָבָה לַמִּקְדָּשׁ",
+     "verified": true
+    },
+    {
+     "ref": "בבלי סוכה מג, ב",
+     "url": "https://www.sefaria.org/Sukkah.43b.2?lang=he",
+     "quote": "עֲרָבָה בִּשְׁבִיעִי מַאי טַעְמָא דָּחֲיָא שַׁבָּת? אָמַר רַבִּי יוֹחָנָן: כְּדֵי לְפַרְסְמָהּ שֶׁהִיא מִן הַתּוֹרָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב ז, כ",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.7.20?lang=he",
+     "quote": "הֲלָכָה לְמשֶׁה מִסִּינַי שֶּׁמְּבִיאִין בַּמִּקְדָּשׁ עֲרָבָה אַחֶרֶת חוּץ מֵעֲרָבָה שֶׁבַּלּוּלָב",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב ז, כא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.7.21?lang=he",
+     "quote": "בְּכָל יוֹם וָיוֹם מִשִּׁבְעַת הַיָּמִים הָיוּ מְבִיאִין מֻרְבִּיּוֹת שֶׁל עֲרָבָה וְזוֹקְפִין אוֹתָן עַל צִדְדֵי הַמִּזְבֵּחַ וְרָאשֵׁיהֶן כְּפוּפִין עַל גַּבֵּי הַמִּזְבֵּחַ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב ז, כג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.7.23?lang=he",
+     "quote": "בְּכָל יוֹם וָיוֹם הָיוּ מַקִּיפִין אֶת הַמִּזְבֵּחַ בְּלוּלְבֵיהֶן בִּידֵיהֶן פַּעַם אַחַת",
+     "verified": true
     }
    ],
    "media": [],
@@ -4016,21 +4877,51 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "ref": "משנה סוכה ה, ב",
-     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
-     "quote": "בְּמוֹצָאֵי יוֹם טוֹב הָרִאשׁוֹן שֶׁל חָג, יָרְדוּ לְעֶזְרַת נָשִׁים",
-     "verified": true
-    },
-    {
      "ref": "משנה סוכה ה, א",
      "url": "https://www.sefaria.org/Mishnah_Sukkah.5.1?lang=he",
      "quote": "זֶהוּ הֶחָלִיל שֶׁל בֵּית הַשּׁוֹאֵבָה, שֶׁאֵינָה דּוֹחָה לֹא אֶת הַשַּׁבָּת וְלֹא אֶת יוֹם טוֹב",
      "verified": true
     },
     {
+     "ref": "משנה סוכה ה, ב",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.2?lang=he",
+     "quote": "בְּמוֹצָאֵי יוֹם טוֹב הָרִאשׁוֹן שֶׁל חָג, יָרְדוּ לְעֶזְרַת נָשִׁים",
+     "verified": true
+    },
+    {
      "ref": "משנה סוכה ה, ד",
      "url": "https://www.sefaria.org/Mishnah_Sukkah.5.4?lang=he",
      "quote": "חֲסִידִים וְאַנְשֵׁי מַעֲשֶׂה הָיוּ מְרַקְּדִים לִפְנֵיהֶם בַּאֲבוּקוֹת שֶׁל אוֹר",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא סוכה ד, א",
+     "url": "https://www.sefaria.org/Tosefta_Sukkah.4.1?lang=he",
+     "quote": "גזוזטראות בעזרה כנגד שלש רוחות",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא סוכה ד, ג",
+     "url": "https://www.sefaria.org/Tosefta_Sukkah.4.3?lang=he",
+     "quote": "כל ימי שמחת בית השואבה לא היינו רואים שינה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב ח, יב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.8.12?lang=he",
+     "quote": "בְּחַג הַסֻּכּוֹת הָיְתָה בַּמִּקְדָּשׁ יוֹם שִׂמְחָה יְתֵרָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב ח, יד",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.8.14?lang=he",
+     "quote": "אֶלָּא גְּדוֹלֵי חַכְמֵי יִשְׂרָאֵל וְרָאשֵׁי הַיְשִׁיבוֹת וְהַסַּנְהֶדְרִין וְהַחֲסִידִים וְהַזְּקֵנִים וְאַנְשֵׁי מַעֲשֶׂה הֵם שֶׁהָיוּ מְרַקְּדִין",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות שופר וסוכה ולולב ח, טו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Shofar%2C_Sukkah_and_Lulav.8.15?lang=he",
+     "quote": "הַשִּׂמְחָה שֶׁיִּשְׂמַח אָדָם בַּעֲשִׂיַּת הַמִּצְוָה וּבְאַהֲבַת הָאֵל שֶׁצִּוָּה בָּהֶן. עֲבוֹדָה גְּדוֹלָה הִיא",
      "verified": true
     }
    ],
@@ -4142,7 +5033,37 @@ body.home .cal-only{display:none!important}
      "ref": "במדבר כט, לה-לח",
      "url": "https://www.sefaria.org/Numbers.29.35-38?lang=he",
      "quote": "",
-     "verified": false
+     "verified": true
+    },
+    {
+     "ref": "משנה זבחים י, א",
+     "url": "https://www.sefaria.org/Mishnah_Zevachim.10.1?lang=he",
+     "quote": "הַתְּמִידִים קוֹדְמִים לַמּוּסָפִין",
+     "verified": true
+    },
+    {
+     "ref": "משנה סוכה ה, ו",
+     "url": "https://www.sefaria.org/Mishnah_Sukkah.5.6?lang=he",
+     "quote": "בַּשְּׁמִינִי, חָזְרוּ לַפַּיִס כְּבָרְגָלִים",
+     "verified": true
+    },
+    {
+     "ref": "בבלי סוכה נה, ב",
+     "url": "https://www.sefaria.org/Sukkah.55b.9?lang=he",
+     "quote": "פַּר יְחִידִי לָמָּה — כְּנֶגֶד אוּמָּה יְחִידָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין י, ה",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.5?lang=he",
+     "quote": "בַּיּוֹם הַשְּׁמִינִי עֲצֶרֶת מַקְרִיבִין מוּסַף הַיּוֹם פַּר וְאַיִל וְשִׁבְעָה כְּבָשִׂים כֻּלָּן עוֹלוֹת וּשְׂעִיר חַטָּאת. וְזֶה מוּסָף בִּפְנֵי עַצְמוֹ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין י, יג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.13?lang=he",
+     "quote": "בַּשְּׁמִינִי חוֹזְרִין לְפַיִס כֻּלָּן כְּאֶחָד כִּשְׁאָר הָרְגָלִים",
+     "verified": true
     }
    ],
    "media": [],
@@ -4222,6 +5143,12 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה יומא א, ח",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.1.8?lang=he",
+     "quote": "בְּיוֹם הַכִּפּוּרִים מֵחֲצוֹת",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
@@ -4320,6 +5247,24 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה יומא ג, ד",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.3.4?lang=he",
+     "quote": "קְרָצוֹ, וּמֵרַק אַחֵר שְׁחִיטָה עַל יָדוֹ. קִבֵּל אֶת הַדָּם וּזְרָקוֹ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים א, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.1.1?lang=he",
+     "quote": "בְיוֹם הַצּוֹם מַקְרִיבִין תָּמִיד בַּשַּׁחַר וְתָמִיד בֵּין הָעַרְבַּיִם כְּסֵדֶר כָּל יוֹם וְיוֹם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים א, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.1.2?lang=he",
+     "quote": "עֲבוֹדַת כָּל חֲמֵשׁ עֶשְׂרֵה בְּהֵמוֹת אֵלּוּ הַקְּרֵבִין בְּיוֹם זֶה אֵינָהּ אֶלָּא בְּכֹהֵן גָּדוֹל בִּלְבַד",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
@@ -4433,15 +5378,27 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה יומא ז, ג",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.3?lang=he",
+     "quote": "רַבִּי עֲקִיבָא אוֹמֵר, עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא ע, א",
+     "url": "https://www.sefaria.org/Yoma.70a.23?lang=he",
+     "quote": "רַבִּי עֲקִיבָא אוֹמֵר: פַּר הָעוֹלָה וְשִׁבְעַת כְּבָשִׁים עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין, שֶׁנֶּאֱמַר: ״מִלְּבַד עוֹלַת הַבֹּקֶר אֲשֶׁר לְעוֹלַת הַתָּמִיד״, וְאַחַר כָּךְ עֲבוֹדַת הַיּוֹם",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
      "quote": "וְאַחַר הַתָּמִיד מַקְרִיב הַפָּר וְשִׁבְעַת הַכְּבָשִׂים שֶׁל מוּסַף הַיּוֹם",
      "verified": true
     },
     {
-     "ref": "משנה יומא ז, ג",
-     "url": "https://www.sefaria.org/Mishnah_Yoma.7.3?lang=he",
-     "quote": "רַבִּי עֲקִיבָא אוֹמֵר, עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין",
+     "ref": "כסף משנה הלכות עבודת יום הכיפורים ד, א",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.4.1.3?lang=he",
+     "quote": "פלוגתא דתנאי במשנה פ' בא לו (יומא דף ע') ופסק כר״ע",
      "verified": true
     }
    ],
@@ -4527,6 +5484,42 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא טז, ו",
+     "url": "https://www.sefaria.org/Leviticus.16.6?lang=he",
+     "quote": "וְהִקְרִיב אַהֲרֹן אֶת־פַּר הַחַטָּאת אֲשֶׁר־לוֹ וְכִפֶּר בַּעֲדוֹ וּבְעַד בֵּיתוֹ",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ג, ח",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.3.8?lang=he",
+     "quote": "אָנָּא הַשֵּׁם, עָוִיתִי פָּשַׁעְתִּי חָטָאתִי לְפָנֶיךָ אֲנִי וּבֵיתִי",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא יומא ב, א",
+     "url": "https://www.sefaria.org/Tosefta_Yoma.2.1?lang=he",
+     "quote": "כיצד הוא מתודה",
+     "verified": true
+    },
+    {
+     "ref": "ספרא אחרי מות, פרשה ב, ד",
+     "url": "https://www.sefaria.org/Sifra%2C_Acharei%20Mot%2C_Section_2.4?lang=he",
+     "quote": "כיצד היה מתודה? אנא השם, עויתי פשעתי חטאתי לפניך, אני וביתי",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ב, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.2.6?lang=he",
+     "quote": "מִפִּי הַשְּׁמוּעָה לָמְדוּ שֶׁזֶּה וִדּוּי דְּבָרִים",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ב, ז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.2.7?lang=he",
+     "quote": "כָּל הַכֹּהֲנִים וְהָעָם הָעוֹמְדִים בָּעֲזָרָה כְּשֶׁהֵם שׁוֹמְעִים אֶת הַשֵּׁם הַמְפֹרָשׁ יוֹצֵא מִפִּי כֹּהֵן גָּדוֹל בִּקְדֻשָּׁה וּבְטָהֳרָה. הָיוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וְנוֹפְלִים עַל פְּנֵיהֶם",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
      "quote": "אָנָּא הַשֵּׁם חָטָאתִי עָוִיתִי פָּשַׁעְתִּי לְפָנֶיךָ אֲנִי וּבֵיתִי",
@@ -4610,6 +5603,48 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "ויקרא טז, ח",
+     "url": "https://www.sefaria.org/Leviticus.16.8?lang=he",
+     "quote": "וְנָתַן אַהֲרֹן עַל־שְׁנֵי הַשְּׂעִירִם גֹּרָלוֹת",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ד, א",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.4.1?lang=he",
+     "quote": "טָרַף בַּקַּלְפִּי וְהֶעֱלָה שְׁנֵי גוֹרָלוֹת",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא יומא ב, ט",
+     "url": "https://www.sefaria.org/Tosefta_Yoma.2.9?lang=he",
+     "quote": "טרף בקלפי והעלה שני גורלות אחד בימינו ואחד בשמאלו",
+     "verified": true
+    },
+    {
+     "ref": "ספרא אחרי מות, פרק ב, ג",
+     "url": "https://www.sefaria.org/Sifra%2C_Acharei%20Mot%2C_Chapter_2.3?lang=he",
+     "quote": "שיהיו שוים, שלא יעשה גורל אחד גדול וגורל אחד קטן",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא לט, א",
+     "url": "https://www.sefaria.org/Yoma.39a.15?lang=he",
+     "quote": "אַרְבָּעִים שָׁנָה שֶׁשִּׁמֵּשׁ שִׁמְעוֹן הַצַּדִּיק, הָיָה גּוֹרָל עוֹלֶה בְּיָמִין",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.1?lang=he",
+     "quote": "שְׁנֵּי הַגּוֹרָלוֹת אֶחָד כָּתוּב עָלָיו לַהַשֵּׁם וְאֶחָד כָּתוּב עָלָיו לַעֲזָאזֵל",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.3?lang=he",
+     "quote": "טָרַף בַּקַּלְפִּי וְהֶעֱלָה שְׁנֵי הַגּוֹרָלוֹת בִּשְׁתֵּי יָדָיו לְשֵׁם שְׁנֵי הַשְּׂעִירִים וּפוֹתֵחַ יָדָיו",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
@@ -4695,15 +5730,21 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
-     "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
-     "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
-     "quote": "וּבְנֵי אַהֲרֹן עַם קְדוֹשֶׁיךָ",
-     "verified": true
-    },
-    {
      "ref": "בבלי יומא מג, ב",
      "url": "https://www.sefaria.org/Yoma.43b?lang=he",
      "quote": "מַאי שְׁנָא בְּוִידּוּי רִאשׁוֹן דְּלָא אָמַר: ״וּבְנֵי אַהֲרֹן עַם קְדוֹשֶׁךָ״, וּמַאי שְׁנָא בְּוִידּוּי שֵׁנִי דְּאָמַר: ״וּבְנֵי אַהֲרֹן עַם קְדוֹשֶׁךָ״",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ב, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.2.6?lang=he",
+     "quote": "נִמְצֵאתָ לָמֵד שֶׁהוּא מִתְוַדֶּה בְּיוֹם זֶה שְׁלֹשָׁה וִדּוּיִים. אֶחָד עַל יְדֵי עַצְמוֹ תְּחִלָּה. וִדּוּי שֵׁנִי עַל יְדֵי עַצְמוֹ עִם שְׁאָר הַכֹּהֲנִים. וּשְׁנֵיהֶם עַל פַּר הַחַטָּאת אֲשֶׁר לוֹ",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
+     "quote": "וּבְנֵי אַהֲרֹן עַם קְדוֹשֶׁיךָ",
      "verified": true
     }
    ],
@@ -4785,9 +5826,39 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא טז, יב",
+     "url": "https://www.sefaria.org/Leviticus.16.12?lang=he",
+     "quote": "וְלָקַח מְלֹא־הַמַּחְתָּה גַּחֲלֵי־אֵשׁ מֵעַל הַמִּזְבֵּחַ",
+     "verified": true
+    },
+    {
+     "ref": "ויקרא טז, יג",
+     "url": "https://www.sefaria.org/Leviticus.16.13?lang=he",
+     "quote": "וְנָתַן אֶת־הַקְּטֹרֶת עַל־הָאֵשׁ",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ה, א",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+     "quote": "צָבַר אֶת הַקְּטֹרֶת עַל גַּבֵּי גֶּחָלִים",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא נב, ב",
+     "url": "https://www.sefaria.org/Yoma.52b.9?lang=he",
+     "quote": "צָבַר אֶת הַקְּטֹרֶת עַל גַּבֵּי גֶּחָלִים, וְנִתְמַלֵּא כָּל הַבַּיִת כּוּלּוֹ עָשָׁן",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
      "quote": "וְזוֹ הִיא עֲבוֹדָה קָשָׁה שֶׁבַּמִּקְדָּשׁ",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות עבודת יום הכיפורים ד, א",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.4.1.14?lang=he",
+     "quote": "וצוברה כדי שיהא עשנה שוהה לבא וי\"א מפזרה כדי שיהא עשנה ממהרת לבא ופסק כת\"ק",
      "verified": true
     }
    ],
@@ -4868,6 +5939,24 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה יומא ה, א",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.1?lang=he",
+     "quote": "וּמִתְפַּלֵּל תְּפִלָּה קְצָרָה בַּבַּיִת הַחִיצוֹן",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא יומא ב, יא",
+     "url": "https://www.sefaria.org/Tosefta_Yoma.2.11?lang=he",
+     "quote": "ומתפלל תפלה קצרה בבית החיצון ולא היה מאריך שלא להבעית את ישראל",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא נג, ב",
+     "url": "https://www.sefaria.org/Yoma.53b.6?lang=he",
+     "quote": "וּמִתְפַּלֵּל תְּפִלָּה קְצָרָה בַּבַּיִת הַחִיצוֹן. מַאי מְצַלֵּי?",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, א",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.1?lang=he",
@@ -4953,6 +6042,36 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא טז, יד",
+     "url": "https://www.sefaria.org/Leviticus.16.14?lang=he",
+     "quote": "וְלָקַח מִדַּם הַפָּר וְהִזָּה בְאֶצְבָּעוֹ עַל־פְּנֵי הַכַּפֹּרֶת קֵדְמָה וְלִפְנֵי הַכַּפֹּרֶת יַזֶּה שֶׁבַע־פְּעָמִים מִן־הַדָּם בְּאֶצְבָּעוֹ",
+     "verified": true
+    },
+    {
+     "ref": "ויקרא טז, טו",
+     "url": "https://www.sefaria.org/Leviticus.16.15?lang=he",
+     "quote": "וְעָשָׂה אֶת־דָּמוֹ כַּאֲשֶׁר עָשָׂה לְדַם הַפָּר",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ה, ג",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.3?lang=he",
+     "quote": "וְהִזָּה מִמֶּנּוּ אַחַת לְמַעְלָה וְשֶׁבַע לְמַטָּה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, ה",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.5?lang=he",
+     "quote": "וּמַזֶּה מִדַּם שְׁנֵיהֶן בַּיּוֹם הַזֶּה אַרְבָּעִים וְשָׁלֹשׁ הַזָּיוֹת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.6?lang=he",
+     "quote": "וְכָל אֵלּוּ הָאַרְבָּעִים וְשָׁלֹשׁ הַזָּיוֹת טוֹבֵל אֶצְבָּעוֹ בְּדַם טְבִילָה עַל כָּל הַזָּיָה",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
      "quote": "וּמַזֶּה מִמֶּנּוּ שָׁם שְׁמוֹנֶה הַזָּיוֹת בֵּין בַּדֵּי הָאָרוֹן",
@@ -5037,9 +6156,27 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא טז, יח",
+     "url": "https://www.sefaria.org/Leviticus.16.18?lang=he",
+     "quote": "וְיָצָא אֶל־הַמִּזְבֵּחַ אֲשֶׁר לִפְנֵי",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ה, ה",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.5.5?lang=he",
+     "quote": "הִתְחִיל מְחַטֵּא וְיוֹרֵד",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
      "quote": "וּמַתְחִיל לְהַזּוֹת מִדַּם הַתַּעֲרֹבֶת עַל קַרְנוֹת מִזְבַּח הַזָּהָב",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות עבודת יום הכיפורים ד, ב",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.4.2.8?lang=he",
+     "quote": "ופסק כר' יוסי דאמר בצד דרומי היה נותן",
      "verified": true
     }
    ],
@@ -5120,6 +6257,36 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "ויקרא טז, כא",
+     "url": "https://www.sefaria.org/Leviticus.16.21?lang=he",
+     "quote": "וְסָמַךְ אַהֲרֹן אֶת־שְׁתֵּי יָדָו עַל רֹאשׁ הַשָּׂעִיר הַחַי וְהִתְוַדָּה עָלָיו אֶת־כׇּל־עֲוֺנֹת בְּנֵי יִשְׂרָאֵל",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ו, ב",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.6.2?lang=he",
+     "quote": "בָּא לוֹ אֵצֶל שָׂעִיר הַמִּשְׁתַּלֵּחַ וְסוֹמֵךְ שְׁתֵּי יָדָיו עָלָיו וּמִתְוַדֶּה",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ו, ג",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.6.3?lang=he",
+     "quote": "מְסָרוֹ לְמִי שֶׁהָיָה מוֹלִיכוֹ",
+     "verified": true
+    },
+    {
+     "ref": "תוספתא יומא ג, ז",
+     "url": "https://www.sefaria.org/Tosefta_Yoma.3.7?lang=he",
+     "quote": "מת שעיר המשתלח עד שלא זרק",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, ז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.7?lang=he",
+     "quote": "וְאַחַר כָּךְ מְשַׁלֵּחַ אֶת הַשָּׂעִיר הַחַי בְּיַד אִישׁ הַמּוּכָן לְהוֹלִיכוֹ לַמִּדְבָּר",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
@@ -5205,6 +6372,36 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "משנה יומא ז, א",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.1?lang=he",
+     "quote": "בָּא לוֹ כֹהֵן גָּדוֹל לִקְרוֹת",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא סח, ב",
+     "url": "https://www.sefaria.org/Yoma.68b.15?lang=he",
+     "quote": "הָרוֹאֶה כֹּהֵן גָּדוֹל כְּשֶׁהוּא קוֹרֵא — אֵינוֹ רוֹאֶה פַּר וְשָׂעִיר הַנִּשְׂרָפִין",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.8?lang=he",
+     "quote": "כֵּיוָן שֶׁהִגִּיעַ שָׂעִיר לַמִּדְבָּר יָצָא כֹּהֵן גָּדוֹל לְעֶזְרַת הַנָּשִׁים לִקְרוֹת בַּתּוֹרָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, ט",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.9?lang=he",
+     "quote": "קְרִיאָה זוֹ אֵינָהּ עֲבוֹדָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים ג, יא",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.3.11?lang=he",
+     "quote": "בְּעֵת שֶׁקּוֹרֵא מְבָרֵךְ לְפָנֶיהָ וּלְאַחֲרֶיהָ כְּדֶרֶךְ שֶׁמְּבָרְכִין בְּבֵית הַכְּנֶסֶת. וּמוֹסִיף לְאַחֲרֶיהָ שֶׁבַע בְּרָכוֹת",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
      "quote": "וְיוֹצֵא לְעֶזְרַת הַנָּשִׁים וְקוֹרֵא שָׁם",
@@ -5289,9 +6486,33 @@ body.home .cal-only{display:none!important}
    "textStatus": "draft",
    "sources": [
     {
+     "ref": "ויקרא טז, כד",
+     "url": "https://www.sefaria.org/Leviticus.16.24?lang=he",
+     "quote": "וְיָצָא וְעָשָׂה אֶת־עֹלָתוֹ וְאֶת־עֹלַת הָעָם",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ז, ג",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.3?lang=he",
+     "quote": "וְיָצָא וְעָשָׂה אֶת אֵילוֹ וְאֶת אֵיל הָעָם",
+     "verified": true
+    },
+    {
+     "ref": "בבלי יומא ע, א",
+     "url": "https://www.sefaria.org/Yoma.70a.12?lang=he",
+     "quote": "וְיָצָא וְעָשָׂה אֶת אֵילוֹ וְאֶת אֵיל הָעָם וְאֶת שִׁבְעַת כְּבָשִׂים תְּמִימִים בְּנֵי שָׁנָה, דִּבְרֵי רַבִּי אֱלִיעֶזֶר. רַבִּי עֲקִיבָא אוֹמֵר: עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין",
+     "verified": true
+    },
+    {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
      "quote": "וּמַקְרִיב אֵילוֹ וְאֵיל הָעָם",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות עבודת יום הכיפורים ד, ב",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.4.2.11?lang=he",
+     "quote": "משנה וברייתא בפרק בא לו (יומא דף ע') ופסק כר״ע",
      "verified": true
     }
    ],
@@ -5372,6 +6593,18 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "ויקרא טז, כג",
+     "url": "https://www.sefaria.org/Leviticus.16.23?lang=he",
+     "quote": "וּבָא אַהֲרֹן אֶל־אֹהֶל מוֹעֵד וּפָשַׁט אֶת־בִּגְדֵי הַבָּד",
+     "verified": true
+    },
+    {
+     "ref": "משנה יומא ז, ד",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.4?lang=he",
+     "quote": "נִכְנַס לְהוֹצִיא אֶת הַכַּף וְאֶת הַמַּחְתָּה",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
@@ -5456,6 +6689,18 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה יומא ז, ד",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.4?lang=he",
+     "quote": "וְנִכְנַס לְהַקְטִיר קְטֹרֶת שֶׁל בֵּין הָעַרְבַּיִם וּלְהֵטִיב אֶת הַנֵּרוֹת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות עבודת יום הכיפורים א, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Service_on_the_Day_of_Atonement.1.1?lang=he",
+     "quote": "בְיוֹם הַצּוֹם מַקְרִיבִין תָּמִיד בַּשַּׁחַר וְתָמִיד בֵּין הָעַרְבַּיִם כְּסֵדֶר כָּל יוֹם וְיוֹם",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
@@ -5544,6 +6789,12 @@ body.home .cal-only{display:none!important}
    "detail": "",
    "textStatus": "draft",
    "sources": [
+    {
+     "ref": "משנה יומא ז, ד",
+     "url": "https://www.sefaria.org/Mishnah_Yoma.7.4?lang=he",
+     "quote": "וְיוֹם טוֹב הָיָה עוֹשֶׂה לְאוֹהֲבָיו",
+     "verified": true
+    },
     {
      "ref": "רמב״ם הלכות עבודת יום הכיפורים ד, ב",
      "url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement.4.2?lang=he",
@@ -5671,9 +6922,9 @@ body.home .cal-only{display:none!important}
    ],
    "sources": [
     {
-     "ref": "משנה כריתות ב, א",
-     "url": "https://www.sefaria.org/Mishnah_Keritot.2.1?lang=he",
-     "quote": "אֵלּוּ הֵן מְחֻסְּרֵי כִפּוּרִים. הַזָּב, וְהַזָּבָה, וְהַיּוֹלֶדֶת, וְהַמְצֹרָע",
+     "ref": "ויקרא יב, ו",
+     "url": "https://www.sefaria.org/Leviticus.12.6?lang=he",
+     "quote": "וּבִמְלֹאת יְמֵי טׇהֳרָהּ לְבֵן אוֹ לְבַת תָּבִיא כֶּבֶשׂ בֶּן שְׁנָתוֹ לְעֹלָה",
      "verified": true
     },
     {
@@ -5683,15 +6934,15 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "ויקרא יב, ו",
-     "url": "https://www.sefaria.org/Leviticus.12.6?lang=he",
-     "quote": "וּבִמְלֹאת יְמֵי טׇהֳרָהּ לְבֵן אוֹ לְבַת תָּבִיא כֶּבֶשׂ בֶּן שְׁנָתוֹ לְעֹלָה",
+     "ref": "משנה כריתות ב, א",
+     "url": "https://www.sefaria.org/Mishnah_Keritot.2.1?lang=he",
+     "quote": "אֵלּוּ הֵן מְחֻסְּרֵי כִפּוּרִים. הַזָּב, וְהַזָּבָה, וְהַיּוֹלֶדֶת, וְהַמְצֹרָע",
      "verified": true
     },
     {
-     "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
-     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
-     "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
      "verified": true
     },
     {
@@ -5701,10 +6952,22 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "שבת קיד, א",
-     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
-     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
-     "verified": false
+     "ref": "רמב״ם הלכות מחוסרי כפרה א, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Offerings_for_Those_with_Incomplete_Atonement.1.1?lang=he",
+     "quote": "אַרְבָעָה הֵן הַנִּקְרָאִין מְחֻסְּרֵי כַּפָּרָה. הַזָּבָה. וְהַיּוֹלֶדֶת. וְהַזָּב. וְהַמְצֹרָע",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מחוסרי כפרה א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Offerings_for_Those_with_Incomplete_Atonement.1.3?lang=he",
+     "quote": "הַזָּב וְהַזָּבָה קָרְבָּן כָּל אַחַת מֵהֶן שְׁתֵּי תּוֹרִים אוֹ שְׁנֵי בְּנֵי יוֹנָה אֶחָד עוֹלָה וְאֶחָד חַטָּאת",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings.1.3?lang=he",
+     "quote": "לְפִי שֶׁאָסוּר לְהַקְרִיב קָרְבָּן כְּלָל קֹדֶם תָּמִיד שֶׁל שַׁחַר. וְלֹא שׁוֹחֲטִין קָרְבָּן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם חוּץ מִקָּרְבַּן פֶּסַח לְבַדּוֹ",
+     "verified": true
     }
    ],
    "learnMore": [
@@ -5845,9 +7108,9 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "משנה נגעים יד, ח",
-     "url": "https://www.sefaria.org/Mishnah_Negaim.14.8?lang=he",
-     "quote": "וְהַמְּצֹרָע טָבַל בְּלִשְׁכַּת הַמְּצֹרָעִים. בָּא וְעָמַד בְּשַׁעַר נִקָּנוֹר",
+     "ref": "ויקרא יד, יא",
+     "url": "https://www.sefaria.org/Leviticus.14.11?lang=he",
+     "quote": "וְהֶעֱמִיד הַכֹּהֵן הַמְטַהֵר אֵת הָאִישׁ הַמִּטַּהֵר",
      "verified": true
     },
     {
@@ -5863,16 +7126,28 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "תמורה יד, א",
-     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
-     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "ref": "משנה נגעים יד, ח",
+     "url": "https://www.sefaria.org/Mishnah_Negaim.14.8?lang=he",
+     "quote": "וְהַמְּצֹרָע טָבַל בְּלִשְׁכַּת הַמְּצֹרָעִים. בָּא וְעָמַד בְּשַׁעַר נִקָּנוֹר",
      "verified": true
     },
     {
      "ref": "שבת קיד, א",
      "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
      "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
-     "verified": false
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מחוסרי כפרה א, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Offerings_for_Those_with_Incomplete_Atonement.1.1?lang=he",
+     "quote": "אַרְבָעָה הֵן הַנִּקְרָאִין מְחֻסְּרֵי כַּפָּרָה. הַזָּבָה. וְהַיּוֹלֶדֶת. וְהַזָּב. וְהַמְצֹרָע",
+     "verified": true
     }
    ],
    "learnMore": [
@@ -6023,15 +7298,9 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "משנה מידות ב, ה",
-     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
-     "quote": "לִשְׁכַּת הַנְּזִירִים, שֶׁשָּׁם הַנְּזִירִים מְבַשְּׁלִין אֶת שַׁלְמֵיהֶן, וּמְגַלְּחִין אֶת שְׂעָרָן, וּמְשַׁלְּחִים תַּחַת הַדּוּד",
-     "verified": true
-    },
-    {
-     "ref": "משנה נזיר ו, ח",
-     "url": "https://www.sefaria.org/Mishnah_Nazir.6.8?lang=he",
-     "quote": "הָיָה נוֹטֵל שְׂעַר רֹאשׁ נִזְרוֹ וּמְשַׁלֵּחַ תַּחַת הַדּוּד",
+     "ref": "במדבר ו, יח",
+     "url": "https://www.sefaria.org/Numbers.6.18?lang=he",
+     "quote": "וְגִלַּח הַנָּזִיר פֶּתַח אֹהֶל מוֹעֵד אֶת־רֹאשׁ נִזְרוֹ וְלָקַח אֶת־שְׂעַר רֹאשׁ נִזְרוֹ וְנָתַן עַל־הָאֵשׁ אֲשֶׁר־תַּחַת זֶבַח הַשְּׁלָמִים",
      "verified": true
     },
     {
@@ -6047,16 +7316,34 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "תמורה יד, א",
-     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
-     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "ref": "משנה מידות ב, ה",
+     "url": "https://www.sefaria.org/Mishnah_Middot.2.5?lang=he",
+     "quote": "לִשְׁכַּת הַנְּזִירִים, שֶׁשָּׁם הַנְּזִירִים מְבַשְּׁלִין אֶת שַׁלְמֵיהֶן, וּמְגַלְּחִין אֶת שְׂעָרָן, וּמְשַׁלְּחִים תַּחַת הַדּוּד",
+     "verified": true
+    },
+    {
+     "ref": "משנה נזיר ו, ח",
+     "url": "https://www.sefaria.org/Mishnah_Nazir.6.8?lang=he",
+     "quote": "הָיָה נוֹטֵל שְׂעַר רֹאשׁ נִזְרוֹ וּמְשַׁלֵּחַ תַּחַת הַדּוּד",
      "verified": true
     },
     {
      "ref": "שבת קיד, א",
      "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
      "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
-     "verified": false
+     "verified": true
+    },
+    {
+     "ref": "תמורה יד, א",
+     "url": "https://www.sefaria.org/Temurah.14a?lang=he",
+     "quote": "וְקׇרְבְּנוֹת יָחִיד אֵינָן דּוֹחוֹת לֹא אֶת הַשַּׁבָּת וְלֹא אֶת הַטּוּמְאָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות נזירות א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Nazariteship.1.3?lang=he",
+     "quote": "וְהַשְּׁלִישִׁית תִּגְלַחְתּוֹ עִם הֲבָאַת קָרְבְּנוֹתָיו",
+     "verified": true
     }
    ],
    "learnMore": [
@@ -6196,6 +7483,12 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
+     "ref": "ויקרא ז, טו",
+     "url": "https://www.sefaria.org/Leviticus.7.15?lang=he",
+     "quote": "וּבְשַׂר זֶבַח תּוֹדַת שְׁלָמָיו בְּיוֹם קׇרְבָּנוֹ יֵאָכֵל לֹא־יַנִּיחַ מִמֶּנּוּ עַד־בֹּקֶר",
+     "verified": true
+    },
+    {
      "ref": "משנה זבחים ה, ו",
      "url": "https://www.sefaria.org/Mishnah_Zevachim.5.6?lang=he",
      "quote": "הַתּוֹדָה וְאֵיל נָזִיר ... לְיוֹם וָלַיְלָה עַד חֲצוֹת",
@@ -6205,6 +7498,18 @@ body.home .cal-only{display:none!important}
      "ref": "משנה זבחים י, ב",
      "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
      "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "ביצה כ, ב",
+     "url": "https://www.sefaria.org/Beitzah.20b?lang=he",
+     "quote": "מָר סָבַר: נְדָרִים וּנְדָבוֹת קְרֵבִין בְּיוֹם טוֹב, וּמַר סָבַר: אֵין קְרֵבִין",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
      "verified": true
     },
     {
@@ -6220,15 +7525,9 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "ביצה כ, ב",
-     "url": "https://www.sefaria.org/Beitzah.20b?lang=he",
-     "quote": "מָר סָבַר: נְדָרִים וּנְדָבוֹת קְרֵבִין בְּיוֹם טוֹב, וּמַר סָבַר: אֵין קְרֵבִין",
-     "verified": true
-    },
-    {
-     "ref": "שבת קיד, א",
-     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
-     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "ref": "רמב״ם הלכות מעשה הקרבנות ט, יז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.9.17?lang=he",
+     "quote": "כֵּיצַד הוּא הַלֶּחֶם שֶׁמֵּבִיא עִם הַתּוֹדָה. לוֹקֵחַ עֶשְׂרִים עִשָּׂרוֹן סלֶת וְעוֹשֶׂה מֵהֶם עֲשָׂרָה עֶשְׂרוֹנִים חָמֵץ וַעֲשָׂרָה מַצָּה",
      "verified": true
     }
    ],
@@ -6368,6 +7667,12 @@ body.home .cal-only{display:none!important}
    ],
    "sources": [
     {
+     "ref": "ויקרא ז, טז",
+     "url": "https://www.sefaria.org/Leviticus.7.16?lang=he",
+     "quote": "זֶבַח קׇרְבָּנוֹ בְּיוֹם הַקְרִיבוֹ אֶת־זִבְחוֹ יֵאָכֵל וּמִמׇּחֳרָת",
+     "verified": true
+    },
+    {
      "ref": "משנה זבחים ה, ז",
      "url": "https://www.sefaria.org/Mishnah_Zevachim.5.7?lang=he",
      "quote": "שְׁלָמִים ... לִשְׁנֵי יָמִים וְלַיְלָה אֶחָד",
@@ -6377,6 +7682,18 @@ body.home .cal-only{display:none!important}
      "ref": "משנה זבחים י, ב",
      "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
      "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "ביצה כ, ב",
+     "url": "https://www.sefaria.org/Beitzah.20b?lang=he",
+     "quote": "מָר סָבַר: נְדָרִים וּנְדָבוֹת קְרֵבִין בְּיוֹם טוֹב, וּמַר סָבַר: אֵין קְרֵבִין",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
      "verified": true
     },
     {
@@ -6392,15 +7709,9 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "ביצה כ, ב",
-     "url": "https://www.sefaria.org/Beitzah.20b?lang=he",
-     "quote": "מָר סָבַר: נְדָרִים וּנְדָבוֹת קְרֵבִין בְּיוֹם טוֹב, וּמַר סָבַר: אֵין קְרֵבִין",
-     "verified": true
-    },
-    {
-     "ref": "שבת קיד, א",
-     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
-     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
+     "ref": "רמב״ם הלכות מעשה הקרבנות י, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.10.6?lang=he",
+     "quote": "נִמְצֵאתָ לָמֵד שֶׁהֵן נֶאֱכָלִין לִשְׁנֵי יָמִים וְלַיְלָה אֶחָד בֵּין חֵלֶק הַכֹּהֲנִים בֵּין חֵלֶק הַבְּעָלִים",
      "verified": true
     }
    ],
@@ -6522,15 +7833,33 @@ body.home .cal-only{display:none!important}
    ],
    "sources": [
     {
-     "ref": "רמב״ם הלכות חגיגה א, ח",
-     "url": "https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.8?lang=he",
-     "quote": "עוֹלַת רְאִיָּה וְשַׁלְמֵי חֲגִיגָה אֵינָן דּוֹחִין לֹא אֶת הַשַּׁבָּת ... אֲבָל דּוֹחִין אֶת יוֹם טוֹב",
+     "ref": "דברים טז, יד",
+     "url": "https://www.sefaria.org/Deuteronomy.16.14?lang=he",
+     "quote": "וְשָׂמַחְתָּ בְּחַגֶּךָ",
      "verified": true
     },
     {
      "ref": "משנה ביצה ב, ד",
      "url": "https://www.sefaria.org/Mishnah_Beitzah.2.4?lang=he",
      "quote": "וּבֵית הִלֵּל אוֹמְרִים, מְבִיאִין שְׁלָמִים וְעוֹלוֹת וְסוֹמְכִין עֲלֵיהֶם",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות חגיגה א, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Festival_Offering.1.2?lang=he",
+     "quote": "שֶׁלֹּא יְהֵא קָרְבַּן עוֹלַת רְאִיָּה פָּחוֹת מִשְּׁוֵה מָעָה כֶּסֶף וְלֹא שַׁלְמֵי חֲגִיגָה פָּחוֹת מִשְּׁוֵה שְׁתֵּי כֶּסֶף",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות חגיגה א, ג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Festival_Offering.1.3?lang=he",
+     "quote": "שַׁלְמֵי שִׂמְחָה לֹא נָתְנוּ בָּהֶן חֲכָמִים שִׁעוּר",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות חגיגה א, ח",
+     "url": "https://www.sefaria.org/Mishneh_Torah,_Festival_Offering.1.8?lang=he",
+     "quote": "עוֹלַת רְאִיָּה וְשַׁלְמֵי חֲגִיגָה אֵינָן דּוֹחִין לֹא אֶת הַשַּׁבָּת ... אֲבָל דּוֹחִין אֶת יוֹם טוֹב",
      "verified": true
     }
    ],
@@ -6671,9 +8000,21 @@ body.home .cal-only{display:none!important}
    ],
    "sources": [
     {
+     "ref": "במדבר יח, יז",
+     "url": "https://www.sefaria.org/Numbers.18.17?lang=he",
+     "quote": "אַךְ בְּכוֹר־שׁוֹר אוֹ־בְכוֹר כֶּשֶׂב אוֹ־בְכוֹר עֵז לֹא תִפְדֶּה קֹדֶשׁ הֵם אֶת־דָּמָם תִּזְרֹק עַל־הַמִּזְבֵּחַ",
+     "verified": true
+    },
+    {
      "ref": "משנה זבחים י, ב",
      "url": "https://www.sefaria.org/Mishnah_Zevachim.10.2?lang=he",
      "quote": "חַטָּאת קוֹדֶמֶת לְאָשָׁם ... אָשָׁם קוֹדֵם לְתוֹדָה וּלְאֵיל נָזִיר ... הַתּוֹדָה וְאֵיל נָזִיר קוֹדְמִין לִשְׁלָמִים ... שְׁלָמִים קוֹדְמִין לִבְכוֹר",
+     "verified": true
+    },
+    {
+     "ref": "שבת קיד, א",
+     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
+     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
      "verified": true
     },
     {
@@ -6683,10 +8024,10 @@ body.home .cal-only{display:none!important}
      "verified": true
     },
     {
-     "ref": "שבת קיד, א",
-     "url": "https://www.sefaria.org/Shabbat.114a.12?lang=he",
-     "quote": "כְּשֶׁתִּמְצָא לוֹמַר, לְדִבְרֵי רַבִּי יִשְׁמָעֵאל נְדָרִים וּנְדָבוֹת קְרֵיבִין בְּיוֹם טוֹב, וְכִי אִיצְטְרִיךְ קְרָא — לְיוֹם הַכִּיפּוּרִים",
-     "verified": false
+     "ref": "רמב״ם הלכות מעשה הקרבנות י, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.10.6?lang=he",
+     "quote": "וְהוּא הַדִּין לִבְכוֹר וּמַעֲשֵׂר שֶׁהֲרֵי הֵן קָדָשִׁים קַלִּים כִּשְׁלָמִים",
+     "verified": true
     }
    ],
    "learnMore": [
@@ -6780,6 +8121,12 @@ body.home .cal-only{display:none!important}
      "ref": "פסחים נט, א",
      "url": "https://www.sefaria.org/Pesachim.59a?lang=he",
      "quote": "וְאֵין לְךָ דָּבָר שֶׁמִּתְעַכֵּב אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבָּיִם אֶלָּא קְטֹרֶת, וְנֵרוֹת, וּפֶסַח, וּמְחוּסַּר כִּפּוּרִים בְּעֶרֶב הַפֶּסַח",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות תמידין ומוספין א, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.1.4?lang=he",
+     "quote": "וְכֵן מְחֻסְּרֵי כִּפּוּרִים מַקְרִיבִין כַּפָּרָתָן אַחַר תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם בְּיוֹם אַרְבָּעָה עָשָׂר כְּדֵי שֶׁיִּהְיוּ טְהוֹרִין לֶאֱכל פִּסְחֵיהֶן לָעֶרֶב",
      "verified": true
     }
    ],
@@ -6884,6 +8231,18 @@ body.home .cal-only{display:none!important}
      "url": "https://www.sefaria.org/Mishnah_Pesachim.6.3?lang=he",
      "quote": "אֵימָתַי מֵבִיא חֲגִיגָה עִמּוֹ, בִּזְמַן שֶׁהוּא בָא בְּחֹל, בְּטָהֳרָה וּבְמֻעָט",
      "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות קרבן פסח י, יב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Paschal_Offering.10.12?lang=he",
+     "quote": "וְזוֹ הִיא הַנִּקְרֵאת חֲגִיגַת אַרְבָּעָה עָשָׂר",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות קרבן פסח י, יג",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Paschal_Offering.10.13?lang=he",
+     "quote": "חֲגִיגַת אַרְבָּעָה עָשָׂר רְשׁוּת וְאֵינָהּ חוֹבָה. וְנֶאֱכֶלֶת לִשְׁנֵי יָמִים וְלַיְלָה אֶחָד כְּכָל זִבְחֵי שְׁלָמִים",
+     "verified": true
     }
    ],
    "learnMore": [
@@ -6906,7 +8265,7 @@ body.home .cal-only{display:none!important}
       "ref": "משנה פסחים ו, ג",
       "url": "https://www.sefaria.org/Mishnah_Pesachim.6.3?lang=he",
       "quote": "אֵימָתַי מֵבִיא חֲגִיגָה עִמּוֹ",
-      "verified": false
+      "verified": true
      }
     ],
     "note": "באה עם הפסח",
@@ -6983,15 +8342,45 @@ body.home .cal-only{display:none!important}
    },
    "sources": [
     {
-     "ref": "משנה מעשר שני ה, י",
-     "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.10?lang=he",
-     "quote": "בַּמִּנְחָה בְיוֹם טוֹב הָאַחֲרוֹן הָיוּ מִתְוַדִּין",
+     "ref": "דברים כו, יג",
+     "url": "https://www.sefaria.org/Deuteronomy.26.13?lang=he",
+     "quote": "בִּעַרְתִּי הַקֹּדֶשׁ מִן־הַבַּיִת וְגַם נְתַתִּיו לַלֵּוִי וְלַגֵּר לַיָּתוֹם וְלָאַלְמָנָה",
      "verified": true
     },
     {
      "ref": "משנה מגילה ב, ה",
      "url": "https://www.sefaria.org/Mishnah_Megillah.2.5?lang=he",
      "quote": "כָּל הַיּוֹם כָּשֵׁר ... וּלְוִדּוּי הַמַּעֲשֵׂר",
+     "verified": true
+    },
+    {
+     "ref": "משנה מעשר שני ה, י",
+     "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.10?lang=he",
+     "quote": "בַּמִּנְחָה בְּיוֹם טוֹב הָאַחֲרוֹן הָיוּ מִתְוַדִּין",
+     "verified": true
+    },
+    {
+     "ref": "ספרי דברים שג",
+     "url": "https://www.sefaria.org/Sifrei_Devarim.303.6?lang=he",
+     "quote": "בִּעַרְתִּי הַקֹּדֶשׁ מִן הַבַּיִת, זֶה מַעֲשֵׂר שֵׁנִי וְנֶטַע רְבָעִי",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מעשר שני ונטע רבעי יא, א",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Second_Tithes_and_Fourth_Year%27s_Fruit.11.1?lang=he",
+     "quote": "מִצְוַת עֲשֵׂה לְהִתְוַדּוֹת לִפְני ה' אַחַר שֶׁמּוֹצִיאִין כָּל הַמַּתָּנוֹת שֶׁבְּזֶרַע הָאָרֶץ וְזֶהוּ הַנִּקְרָא וִדּוּי מַעֲשֵׂר",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מעשר שני ונטע רבעי יא, ד",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Second_Tithes_and_Fourth_Year%27s_Fruit.11.4?lang=he",
+     "quote": "אֵין מִתְוַדִּין אֶלָּא בַּיּוֹם. וְכָל הַיּוֹם כָּשֵׁר לְוִדּוּי הַמַּעֲשֵׂר",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מעשר שני ונטע רבעי יא, ז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Second_Tithes_and_Fourth_Year%27s_Fruit.11.7?lang=he",
+     "quote": "וְעֶרֶב יוֹם טוֹב הָאַחֲרוֹן הָיָה הַבִּעוּר וּלְמָחָר מִתְוַדִּין",
      "verified": true
     }
    ],
@@ -7014,8 +8403,8 @@ body.home .cal-only{display:none!important}
      {
       "ref": "משנה מעשר שני ה, י",
       "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.10?lang=he",
-      "quote": "בַּמִּנְחָה בְיוֹם טוֹב הָאַחֲרוֹן הָיוּ מִתְוַדִּין",
-      "verified": false
+      "quote": "בַּמִּנְחָה בְּיוֹם טוֹב הָאַחֲרוֹן הָיוּ מִתְוַדִּין",
+      "verified": true
      }
     ],
     "note": "׳במנחה׳",
@@ -7072,13 +8461,13 @@ body.home .cal-only{display:none!important}
    "phase": "prep",
    "order": 60,
    "days": [
-    "erev-pesach"
+    "erev-shvii-pesach"
    ],
    "icon": "scroll",
    "place": "",
    "who": "כל ישראל",
-   "summary": "בערב יום טוב הראשון של פסח בשנה הרביעית והשביעית לשמיטה היה ביעור: נותנים תרומה ותרומת מעשר לבעליהם, ומבערים את המעשרות שעדיין בבית.",
-   "detail": "",
+   "summary": "בערב יום טוב האחרון של פסח בשנה הרביעית והשביעית לשמיטה היה ביעור: נותנים תרומה ותרומת מעשר לבעליהם, ומבערים את המעשרות שעדיין בבית. למחר, ביום טוב האחרון, מתוודים.",
+   "detail": "כך פסק הרמב״ם (הלכות מעשר שני ונטע רבעי יא, ז). במשניות שלפנינו כתוב ׳ערב יום טוב הראשון של פסח׳ (מעשר שני ה, ו); הכסף משנה כתב שגירסת הרמב״ם ׳אחרון׳ במקום ׳ראשון׳, והוכיח כן מהירושלמי, ששואל למה אין מתוודים ביום טוב הראשון ׳כדי שיהא לו מה לוכל ברגל׳: אילו היה הביעור בערב יום טוב הראשון, לא היה לו מה לאכול ברגל.",
    "textStatus": "draft",
    "media": [],
    "researched": true,
@@ -7091,9 +8480,33 @@ body.home .cal-only{display:none!important}
    },
    "sources": [
     {
+     "ref": "דברים יד, כח",
+     "url": "https://www.sefaria.org/Deuteronomy.14.28?lang=he",
+     "quote": "שָׁלֹשׁ שָׁנִים תּוֹצִיא אֶת־כׇּל־מַעְשַׂר תְּבוּאָתְךָ",
+     "verified": true
+    },
+    {
      "ref": "משנה מעשר שני ה, ו",
      "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.6?lang=he",
      "quote": "עֶרֶב יוֹם טוֹב הָרִאשׁוֹן שֶׁל פֶּסַח שֶׁל רְבִיעִית וְשֶׁל שְׁבִיעִית, הָיָה בִעוּר",
+     "verified": true
+    },
+    {
+     "ref": "ירושלמי מעשר שני ה, ה",
+     "url": "https://www.sefaria.org/Jerusalem_Talmud_Maaser_Sheni.5.5.2?lang=he",
+     "quote": "ויתודה ביום טוב הראשון שלפסח. כדי שיהא לו מה לוכל ברגל.",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מעשר שני ונטע רבעי יא, ז",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Second_Tithes_and_Fourth_Year%27s_Fruit.11.7?lang=he",
+     "quote": "וְעֶרֶב יוֹם טוֹב הָאַחֲרוֹן הָיָה הַבִּעוּר וּלְמָחָר מִתְוַדִּין",
+     "verified": true
+    },
+    {
+     "ref": "כסף משנה הלכות מעשר שני ונטע רבעי יא, ז",
+     "url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah%2C_Second_Tithes_and_Fourth_Year%27s_Fruit.11.7.2?lang=he",
+     "quote": "ובספרינו כתוב ערב י\"ט הראשון של פסח של רביעית ושל שביעית היה הביעור וגירסת רבינו אחרון במקום ראשון ויש להוכיח כן מדאמרינן בירושלמי (הלכה ה') ויתודה בי\"ט הראשון של פסח כדי שיהא לו מה לאכול ברגל ויתודה בשחרית עד כאן מצוה הוא לאכול. ואם איתא שהביעור היה מעי\"ט הראשון הרי לא היה לו מה לאכול ברגל",
      "verified": true
     }
    ],
@@ -7106,56 +8519,60 @@ body.home .cal-only{display:none!important}
    ],
    "earliest": {
     "zman": "alot",
-    "display": "בערב יום טוב",
+    "display": "בערב יום טוב האחרון",
     "sources": [
      {
-      "ref": "משנה מעשר שני ה, ו",
-      "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.5.6?lang=he",
-      "quote": "עֶרֶב יוֹם טוֹב הָרִאשׁוֹן שֶׁל פֶּסַח",
-      "verified": false
+      "ref": "רמב״ם הלכות מעשר שני ונטע רבעי יא, ז",
+      "url": "https://www.sefaria.org/Mishneh_Torah%2C_Second_Tithes_and_Fourth_Year%27s_Fruit.11.7?lang=he",
+      "quote": "וְעֶרֶב יוֹם טוֹב הָאַחֲרוֹן הָיָה הַבִּעוּר וּלְמָחָר מִתְוַדִּין",
+      "verified": true
      }
     ],
-    "note": "המשנה אומרת ׳ערב יום טוב׳ בלי שעה",
+    "note": "הרמב״ם אומר ׳ערב יום טוב האחרון׳ בלי שעה",
     "unverified": true,
     "i18n": {
      "en": {
-      "display": "On Erev Yom Tov",
-      "note": "The Mishnah says \"Erev Yom Tov\" without an hour"
+      "display": "On the eve of the last day of Yom Tov",
+      "note": "The Rambam says \"the eve of the last Yom Tov\" without an hour"
      },
      "fr": {
-      "display": "La veille de Yom Tov",
-      "note": "La Michna dit « la veille de Yom Tov », sans préciser l’heure"
+      "display": "La veille du dernier jour de Yom Tov",
+      "note": "Le Rambam dit « la veille du dernier Yom Tov », sans préciser l’heure"
      },
      "es": {
-      "display": "En la víspera de Yom Tov",
-      "note": "La Mishná dice «víspera de Yom Tov» sin indicar la hora"
+      "display": "En la víspera del último día de Yom Tov",
+      "note": "El Rambam dice «víspera del último Yom Tov» sin indicar la hora"
      },
      "yi": {
-      "display": "ערב יום טוב",
-      "note": "די משנה זאָגט „ערב יום טוב“ אָן אַ שעה"
+      "display": "ערב דעם לעצטן טאָג יום טוב",
+      "note": "דער רמב״ם זאָגט „ערב יום טוב האחרון“ אָן אַ שעה"
      }
     }
    },
    "i18n": {
     "en": {
      "title": "Biur ma'aser (removal of the tithes)",
-     "summary": "In the fourth and seventh years of the Shemittah cycle, by Erev Pesach, the tithes are cleared out: terumah (the priestly gift) and terumat ma'aser (the tithe of the tithe) are given to those entitled to them, and the ma'aserot (tithes) still in the house are removed.",
-     "who": "All Israel"
+     "summary": "In the fourth and seventh years of the Shemittah cycle, on the eve of the last day of Yom Tov of Pesach, the tithes are cleared out: terumah (the priestly gift) and terumat ma'aser (the tithe of the tithe) are given to those entitled to them, and the ma'aserot (tithes) still in the house are removed. The next day, on the last day of Yom Tov, viduy ma'aser (confession of the tithes) is recited.",
+     "who": "All Israel",
+     "detail": "This is the Rambam's ruling (Hilchot Ma'aser Sheni 11:7). Our printed Mishnah reads \"the eve of the first Yom Tov of Pesach\" (Ma'aser Sheni 5:6). The Kesef Mishneh writes that the Rambam's text reads \"last\" instead of \"first\", and proves it from the Jerusalem Talmud, which asks why viduy is not recited on the first day of Yom Tov and answers \"so that he will have something to eat on the festival\": had the removal been on the eve of the first day, he would have had nothing to eat on the festival."
     },
     "fr": {
      "title": "Biour maasser (l’élimination des dîmes)",
-     "summary": "La quatrième et la septième année du cycle de la Chemita, au plus tard la veille de Pessah, on élimine les dîmes : la terouma (prélèvement pour le cohen) et la teroumat maasser (dîme de la dîme) sont remises à leurs ayants droit, et les maasserot (dîmes) encore à la maison sont éliminées.",
-     "who": "Tout Israël"
+     "summary": "La quatrième et la septième année du cycle de la Chemita, la veille du dernier jour de Yom Tov de Pessah, on élimine les dîmes : la terouma (prélèvement pour le cohen) et la teroumat maasser (dîme de la dîme) sont remises à leurs ayants droit, et les maasserot (dîmes) encore à la maison sont éliminées. Le lendemain, dernier jour de Yom Tov, on récite le viddouï maasser (la confession des dîmes).",
+     "who": "Tout Israël",
+     "detail": "C’est la décision du Rambam (Hilkhot Maasser Chéni 11:7). Le texte imprimé de la Michna porte « la veille du premier Yom Tov de Pessah » (Maasser Chéni 5:6). Le Kessef Michné écrit que la version du Rambam porte « dernier » au lieu de « premier », et le prouve par le Talmud de Jérusalem, qui demande pourquoi on ne récite pas le viddouï le premier jour de Yom Tov et répond « afin qu’il ait de quoi manger pendant la fête » : si l’élimination avait lieu la veille du premier jour, il n’aurait rien à manger pendant la fête."
     },
     "es": {
      "title": "Biur maaser (la eliminación de los diezmos)",
-     "summary": "En el cuarto y el séptimo año del ciclo de la Shemitá, a más tardar en la víspera de Pésaj, se eliminan los diezmos: la terumá (la porción del kohén) y la terumat maaser (el diezmo del diezmo) se entregan a quienes les corresponden, y los maaserot (diezmos) que aún quedan en la casa se eliminan.",
-     "who": "Todo Israel"
+     "summary": "En el cuarto y el séptimo año del ciclo de la Shemitá, en la víspera del último día de Yom Tov de Pésaj, se eliminan los diezmos: la terumá (la porción del kohén) y la terumat maaser (el diezmo del diezmo) se entregan a quienes les corresponden, y los maaserot (diezmos) que aún quedan en la casa se eliminan. Al día siguiente, el último día de Yom Tov, se recita el vidui maaser (la confesión de los diezmos).",
+     "who": "Todo Israel",
+     "detail": "Así lo establece el Rambam (Hiljot Maaser Sheni 11:7). El texto impreso de la Mishná dice «la víspera del primer Yom Tov de Pésaj» (Maaser Sheni 5:6). El Kesef Mishné escribe que la versión del Rambam dice «último» en lugar de «primero», y lo prueba con el Talmud de Jerusalén, que pregunta por qué no se recita el vidui el primer día de Yom Tov y responde «para que tenga qué comer en la fiesta»: si la eliminación fuera en la víspera del primer día, no tendría qué comer en la fiesta."
     },
     "yi": {
      "title": "ביעור מעשרות",
-     "summary": "אין דעם פֿערטן און אין דעם זיבעטן יאָר פֿונעם שמיטה־מחזור, ביז ערב פסח, איז מען מבער די מעשרות: מע גיט תרומה און תרומת מעשר צו די וואָס עס קומט זיי, און מע איז מבער די מעשרות וואָס זענען נאָך אין שטוב.",
-     "who": "גאַנץ ישראל"
+     "summary": "אין דעם פֿערטן און אין דעם זיבעטן יאָר פֿונעם שמיטה־מחזור, ערב דעם לעצטן טאָג יום טוב פֿון פסח, איז מען מבער די מעשרות: מע גיט תרומה און תרומת מעשר צו די וואָס עס קומט זיי, און מע איז מבער די מעשרות וואָס זענען נאָך אין שטוב. מאָרגן, אום דעם לעצטן טאָג יום טוב, זאָגט מען וידוי מעשר.",
+     "who": "גאַנץ ישראל",
+     "detail": "אַזוי פּסקנט דער רמב״ם (הלכות מעשר שני ונטע רבעי יא, ז). אין די געדרוקטע משניות שטייט „ערב יום טוב הראשון של פסח“ (מעשר שני ה, ו); דער כסף משנה שרײַבט אַז דער רמב״ם האָט גורס געווען „אחרון“ אָנשטאָט „ראשון“, און ער ברענגט אַ ראיה פֿונעם ירושלמי, וואָס פֿרעגט פֿאַר וואָס מע איז זיך נישט מתוודה אום דעם ערשטן טאָג יום טוב און ענטפֿערט „כדי שיהא לו מה לוכל ברגל“: ווען דער ביעור וואָלט געווען ערב דעם ערשטן טאָג, וואָלט ער נישט געהאַט וואָס צו עסן אויפֿן יום טוב."
     }
    }
   },
@@ -7204,6 +8621,12 @@ body.home .cal-only{display:none!important}
    "researched": true,
    "sources": [
     {
+     "ref": "ויקרא ו, ב",
+     "url": "https://www.sefaria.org/Leviticus.6.2?lang=he",
+     "quote": "עַל־הַמִּזְבֵּחַ כׇּל־הַלַּיְלָה עַד־הַבֹּקֶר",
+     "verified": true
+    },
+    {
      "ref": "משנה ברכות א, א",
      "url": "https://www.sefaria.org/Mishnah_Berakhot.1.1?lang=he",
      "quote": "הֶקְטֵר חֲלָבִים וְאֵבָרִים, מִצְוָתָן עַד שֶׁיַּעֲלֶה עַמּוּד הַשָּׁחַר",
@@ -7213,6 +8636,18 @@ body.home .cal-only{display:none!important}
      "ref": "משנה מגילה ב, ו",
      "url": "https://www.sefaria.org/Mishnah_Megillah.2.6?lang=he",
      "quote": "כָּל הַלַּיְלָה כָּשֵׁר לִקְצִירַת הָעֹמֶר וּלְהֶקְטֵר חֲלָבִים וְאֵבָרִים",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מעשה הקרבנות ד, ב",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.4.2?lang=he",
+     "quote": "כָּל שֶׁקָּרְבוּ מַתִּירָיו בַּיּוֹם מַעֲלִין אוֹתוֹ עַל הַמִּזְבֵּחַ כָּל הַלַּיְלָה",
+     "verified": true
+    },
+    {
+     "ref": "רמב״ם הלכות מעשה הקרבנות ד, ו",
+     "url": "https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.4.6?lang=he",
+     "quote": "וְכָל הַלַּיְלָה כָּשֵׁר לְהַקְטִיר אֵימוּרִין וְאֵיבָרִים",
      "verified": true
     }
    ],
@@ -7459,6 +8894,7 @@ function dayInfo(d){
   if(m==='Nisan'&&dd===15) chag('pesach','pesach');
   if(m==='Nisan'&&dd===16){chag('chol-hamoed-pesach','chm-pesach');types.add('omer')}
   if(m==='Nisan'&&dd>=17&&dd<=20) chag('chol-hamoed-pesach','chm-pesach');
+  if(m==='Nisan'&&dd===20) types.add('erev-shvii-pesach');
   if(m==='Nisan'&&dd===21) chag('shvii-pesach','shvii-pesach');
   if(m==='Sivan'&&dd===6) chag('shavuot','shavuot');
   return {h, wd, types, labels};
@@ -7608,11 +9044,22 @@ function seqChain(a){
 /* Source references in English (for the English interface), read from the Hebrew reference.
    Book names follow the Koren (Talmud, Tanakh) and Touger (Mishneh Torah) editions on Sefaria. */
 const REF_BOOKS={'שמות':'Exodus','ויקרא':'Leviticus','במדבר':'Numbers','תמיד':'Tamid','יומא':'Yoma','מגילה':'Megillah','פסחים':'Pesachim','מנחות':'Menachot','סוכה':'Sukkah','ביכורים':'Bikkurim','ראש השנה':'Rosh Hashanah','כריתות':'Keritot','נגעים':'Negaim','מידות':'Middot','נזיר':'Nazir','זבחים':'Zevachim','ביצה':'Beitzah','מעשר שני':'Ma\'aser Sheni','ברכות':'Berakhot','תמורה':'Temurah','שבת':'Shabbat',
-  'הלכות תמידין ומוספין':'Temidin uMusafin','הלכות עבודת יום הכיפורים':'Avodat Yom HaKippurim','הלכות חגיגה':'Chagigah','מגן אברהם':'Magen Avraham','שולחן ערוך אורח חיים':'Shulchan Arukh, Orach Chayim'};
+  'הלכות תמידין ומוספין':'Temidin uMusafin','הלכות עבודת יום הכיפורים':'Avodat Yom HaKippurim','הלכות חגיגה':'Chagigah','הלכות שופר וסוכה ולולב':'Shofar, Sukkah and Lulav','הלכות קרבן פסח':'Korban Pesach','הלכות ביכורים':'Bikkurim','הלכות מחוסרי כפרה':'Mechusrei Kaparah','הלכות מעשה הקרבנות':'Ma\'aseh HaKorbanot','הלכות מעשר שני ונטע רבעי':'Ma\'aser Sheni veNeta Revai','הלכות נזירות':'Nezirut','דברים':'Deuteronomy','מגן אברהם':'Magen Avraham','שולחן ערוך אורח חיים':'Shulchan Arukh, Orach Chayim'};
 const REF_EN={'בבלי פסחים צג, ב – צד, א (ברייתא דר׳ יהודה), כמובא ברבנו חננאל':'Pesachim 93b–94a (baraita of Rabbi Yehudah), as cited by Rabbeinu Chananel'};
 const ungem = s => { const v={א:1,ב:2,ג:3,ד:4,ה:5,ו:6,ז:7,ח:8,ט:9,י:10,כ:20,ל:30,מ:40,נ:50,ס:60,ע:70,פ:80,צ:90,ק:100,ר:200,ש:300,ת:400}; let n=0; for(const ch of s.replace(/[״׳"'.]/g,'')) n+=v[ch]||0; return n; };
+/* Commentaries and other works: [Hebrew prefix, English label, how to read the rest, part of the inner English to drop]. */
+const REF_PRE=[['פירוש המשנה לרמב״ם ','Rambam, Commentary on the Mishnah, ','משנה ','Mishnah '],['תוספות יום טוב ','Tosafot Yom Tov on ','משנה ',''],['ברטנורא ','Bartenura on ','משנה ',''],
+  ['תוספתא ','Tosefta ','משנה ','Mishnah '],['ירושלמי ','Jerusalem Talmud ','משנה ','Mishnah '],['כסף משנה ','Kesef Mishneh, ','רמב״ם ','Rambam, '],['לחם משנה ','Lechem Mishneh, ','רמב״ם ','Rambam, '],
+  ['משנה למלך ','Mishneh LaMelech, ','רמב״ם ','Rambam, '],['רש״י ','Rashi on ','',''],['תוספות ','Tosafot on ','בבלי ','']];
+const SIFRA={'ויקרא':'Vayikra','צו':'Tzav','שמיני':'Shemini','אחרי מות':'Acharei Mot','אמור':'Emor'};
 function refEn(he){
   if(REF_EN[he]) return REF_EN[he];
+  const sf=he.trim().match(/^ספרא (.+?), (פרק|פרשה) ([א-ת״׳]+), ([א-ת״׳]+)$/);
+  const sr=he.trim().match(/^ספרי (במדבר|דברים) ([א-ת״׳]+)$/);
+  if(sr) return `Sifrei ${sr[1]==='במדבר'?'Bamidbar':'Devarim'} ${ungem(sr[2])}`;
+  if(sf) return SIFRA[sf[1]] ? `Sifra, ${SIFRA[sf[1]]}, ${sf[2]==='פרק'?'chapter':'section'} ${ungem(sf[3])}:${ungem(sf[4])}` : null;
+  const cp=REF_PRE.find(([h])=>he.trim().startsWith(h));
+  if(cp){ const r=refEn(cp[2]+he.trim().slice(cp[0].length)); return r ? cp[1]+(cp[3]&&r.startsWith(cp[3])?r.slice(cp[3].length):r) : null; }
   let s=he.trim(), pre='', talmud=false;
   if(s.startsWith('רמב״ם ')){ pre='Rambam, '; s=s.slice(6); }
   else if(s.startsWith('משנה ')){ pre='Mishnah '; s=s.slice(5); }
@@ -7620,7 +9067,7 @@ function refEn(he){
   const book=Object.keys(REF_BOOKS).sort((a,b)=>b.length-a.length).find(b=>s.startsWith(b+' '));
   if(!book) return null;
   const loc=s.slice(book.length+1).trim(), en=REF_BOOKS[book];
-  const tanakh=['Exodus','Leviticus','Numbers'].includes(en);
+  const tanakh=['Exodus','Leviticus','Numbers','Deuteronomy'].includes(en);
   if(!pre && !tanakh && !/^(Magen|Shulchan)/.test(en) && /^[א-ת]+\.?$|^[א-ת]+, [אב]$/.test(loc)) talmud=true;
   if(talmud){ const m=loc.match(/^([א-ת״׳]+)(?:, ([אב])|(\.|:))$/); if(!m) return null; return `${en} ${ungem(m[1])}${(m[2]||m[3])==='ב'||m[3]===':'?'b':'a'}`; }
   const m=loc.match(/^([א-ת״׳]+), ([א-ת״׳]+)(?:\s*[-–]\s*([א-ת״׳]+))?$/); if(!m && /^[א-ת״׳]+$/.test(loc)) return `${pre}${en} ${ungem(loc)}`;
@@ -7629,8 +9076,10 @@ function refEn(he){
 }
 /* French and Spanish show the same Latin-letter references, with names in each language's usual spelling. */
 const REF_LOC={
-  fr:[['Mishnah ','Michna '],['Exodus','Exode'],['Leviticus','Lévitique'],['Numbers','Nombres'],['Pesachim','Pessahim'],['Menachot','Menahot'],['Sukkah','Souccah'],['Bikkurim','Bikkourim'],['Rosh Hashanah','Roch Hachana'],['Negaim','Negaïm'],['Zevachim','Zevahim'],['Beitzah','Beitsa'],['Ma\'aser Sheni','Maasser Chéni'],['Megillah','Méguila'],['Shabbat','Chabbat'],['Temidin uMusafin','Temidin ouMoussafin'],['Avodat Yom HaKippurim','Avodat Yom Hakippourim'],['Chagigah','Haguiga'],['Magen Avraham','Maguen Avraham'],['Shulchan Arukh, Orach Chayim','Choulhan Aroukh, Orah Haïm'],['Rabbeinu Chananel','Rabbénou Hananel'],['baraita of Rabbi Yehudah','baraïta de Rabbi Yehouda'],['as cited by','cité par']],
-  es:[['Mishnah ','Mishná '],['Exodus','Éxodo'],['Leviticus','Levítico'],['Numbers','Números'],['Pesachim','Pesajim'],['Menachot','Menajot'],['Sukkah','Sucá'],['Bikkurim','Bikurim'],['Rosh Hashanah','Rosh Hashaná'],['Zevachim','Zevajim'],['Beitzah','Beitzá'],['Ma\'aser Sheni','Maaser Sheni'],['Megillah','Meguilá'],['Berakhot','Berajot'],['Shabbat','Shabat'],['Temidin uMusafin','Temidín uMusafín'],['Avodat Yom HaKippurim','Avodat Yom Hakipurim'],['Chagigah','Jaguigá'],['Magen Avraham','Maguén Avraham'],['Shulchan Arukh, Orach Chayim','Shulján Aruj, Óraj Jaim'],['Rabbeinu Chananel','Rabenu Jananel'],['baraita of Rabbi Yehudah','baraita de Rabí Yehudá'],['as cited by','citada por']]};
+  fr:[['Mishnah ','Michna '],['Exodus','Exode'],['Deuteronomy','Deutéronome'],['Shofar, Sukkah and Lulav','Chofar, Souccah et Loulav'],['Leviticus','Lévitique'],['Numbers','Nombres'],['Pesachim','Pessahim'],['Menachot','Menahot'],['Sukkah','Souccah'],['Bikkurim','Bikkourim'],['Rosh Hashanah','Roch Hachana'],['Negaim','Negaïm'],['Zevachim','Zevahim'],['Beitzah','Beitsa'],['Ma\'aser Sheni','Maasser Chéni'],['Megillah','Méguila'],['Shabbat','Chabbat'],['Temidin uMusafin','Temidin ouMoussafin'],['Avodat Yom HaKippurim','Avodat Yom Hakippourim'],['Chagigah','Haguiga'],['Magen Avraham','Maguen Avraham'],['Shulchan Arukh, Orach Chayim','Choulhan Aroukh, Orah Haïm'],['Rabbeinu Chananel','Rabbénou Hananel'],['baraita of Rabbi Yehudah','baraïta de Rabbi Yehouda'],['as cited by','cité par'],
+    ['Jerusalem Talmud','Talmud de Jérusalem'],['Commentary on the Mishnah','Commentaire de la Michna'],['Tosafot Yom Tov on ','Tossefot Yom Tov sur '],['Tosafot on ','Tossefot sur '],['Rashi on ','Rachi sur '],['Bartenura on ','Bartenoura sur '],['Tosefta ','Tossefta '],['Kesef Mishneh','Kessef Michné'],['Lechem Mishneh','Lehem Michné'],['Mishneh LaMelech','Michné Lamélekh'],[', chapter ',', chapitre ']],
+  es:[['Mishnah ','Mishná '],['Exodus','Éxodo'],['Deuteronomy','Deuteronomio'],['Shofar, Sukkah and Lulav','Shofar, Sucá y Lulav'],['Leviticus','Levítico'],['Numbers','Números'],['Pesachim','Pesajim'],['Menachot','Menajot'],['Sukkah','Sucá'],['Bikkurim','Bikurim'],['Rosh Hashanah','Rosh Hashaná'],['Zevachim','Zevajim'],['Beitzah','Beitzá'],['Ma\'aser Sheni','Maaser Sheni'],['Megillah','Meguilá'],['Berakhot','Berajot'],['Shabbat','Shabat'],['Temidin uMusafin','Temidín uMusafín'],['Avodat Yom HaKippurim','Avodat Yom Hakipurim'],['Chagigah','Jaguigá'],['Magen Avraham','Maguén Avraham'],['Shulchan Arukh, Orach Chayim','Shulján Aruj, Óraj Jaim'],['Rabbeinu Chananel','Rabenu Jananel'],['baraita of Rabbi Yehudah','baraita de Rabí Yehudá'],['as cited by','citada por'],
+    ['Jerusalem Talmud','Talmud de Jerusalén'],['Commentary on the Mishnah','Comentario a la Mishná'],['Tosafot Yom Tov on ','Tosafot Yom Tov sobre '],['Tosafot on ','Tosafot sobre '],['Rashi on ','Rashi sobre '],['Bartenura on ','Bartenura sobre '],['Kesef Mishneh','Kesef Mishné'],['Lechem Mishneh','Lejem Mishné'],['Mishneh LaMelech','Mishné Lamélej'],[', chapter ',', capítulo '],[', section ',', sección ']]};
 const LAT_REF = () => LANG==='en'||LANG==='fr'||LANG==='es';
 function refText(r){
   if(!LAT_REF()) return r;
@@ -7642,6 +9091,23 @@ function srcBlock(s,check){
   const r=refText(s.ref), he=r===s.ref&&LANG!=='he';
   return `<div class="src"><div class="ref${he?' he" lang="he" dir="rtl':''}">${esc(r)} ${check}</div>${s.quote?`<blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>`:''}${s.url?`<a href="${esc(srcUrl(s.url))}" target="_blank" rel="noopener">${esc(t('fullSource'))}</a>`:''}</div>`;
 }
+/* Sources shown like a mikraot gedolot / Vilna Shas: each commentary sits under the text it explains. */
+const COMM=[['רש״י ',''],['תוספות יום טוב ','משנה '],['ברטנורא ','משנה '],['פירוש המשנה לרמב״ם ','משנה '],['תוספות ','בבלי '],
+  ['כסף משנה ','רמב״ם '],['לחם משנה ','רמב״ם '],['משנה למלך ','רמב״ם '],['השגות הראב״ד ','רמב״ם ']];
+const commBase = r => { for(const [p,b] of COMM) if(r.startsWith(p)) return b+r.slice(p.length); return null; };
+const LAYER = r => /^משנה /.test(r)?1:/^תוספתא /.test(r)?2:/^(ספרא|ספרי|מכילתא) /.test(r)?3:/^ירושלמי /.test(r)?4:/^בבלי /.test(r)?5:/^רמב״ם /.test(r)?8:/^שולחן ערוך /.test(r)?13:0;
+const refPos = r => { const m=r.match(/^(.*) ([א-ת״׳]+), ([א-ת״׳]+)/); return m?{book:m[1],c:ungem(m[2]),v:ungem(m[3])}:{book:r,c:0,v:0}; };
+function srcTree(srcs){
+  const prim=srcs.filter(s=>!commBase(s.ref)).map(s=>({s,kids:[]}));
+  for(const s of srcs){ const b=commBase(s.ref); if(!b) continue;
+    let g=prim.find(x=>x.s.ref===b);
+    if(!g){ g={s:{ref:b},kids:[],head:true}; const pb=refPos(b);
+      const i=prim.findIndex(x=>{ const L=LAYER(x.s.ref), px=refPos(x.s.ref); return L>LAYER(b) || L===LAYER(b) && px.book===pb.book && (px.c>pb.c || px.c===pb.c && px.v>pb.v); });
+      prim.splice(i<0?prim.length:i,0,g); }
+    g.kids.push(s); }
+  return prim.map(g=>(g.head?`<div class="src head"><div class="ref${refText(g.s.ref)===g.s.ref&&LANG!=='he'?' he" lang="he" dir="rtl':''}">${esc(refText(g.s.ref))}</div></div>`:srcBlock(g.s,''))
+    +(g.kids.length?`<div class="comm">${g.kids.map(k=>srcBlock(k,'')).join('')}</div>`:'')).join('');
+}
 function earliestText(a){
   const r=rule(a), x=earliest(a,zmanim(cur));
   if(x==null) return '';
@@ -7651,7 +9117,7 @@ function earliestText(a){
     : !clock ? `${disp}<div class="meta">${esc(t('seqNote'))}</div>`
     : r.after ? `${disp}, ${t('notBefore',T)}` : `${T} · ${disp}`;
   return `${main}${usual(a,zmanim(cur))!=null?`<br>${t('usualLine',tt(Z=>usual(a,Z)))}`:''}${clock?`<div class="meta">${esc(t('calcUsed',methodName(opt.method),tl('alots',opt.alot)))}</div>`:''}${r.note?`<div class="meta">${heSpan(r.note,r,'note')}</div>`:''}
-   ${(r.sources||[]).map(s=>srcBlock(s,s.verified?'<span class="chip ok">✓</span>':'')).join('')}`;
+   ${(r.sources||[]).map(s=>srcBlock(s,'')).join('')}`;
 }
 
 /* @core:end */
@@ -7681,7 +9147,7 @@ function applyStatic(){
   const al=document.getElementById('optAlot'); [...al.options].forEach(o=>o.text=tl('alots',o.value));
   const pp=document.getElementById('optPaper'); pp.options[0].text=`${t('paperAuto')} (${autoPaper()==='letter'?t('paperLetter'):'A4'})`; pp.options[2].text=t('paperLetter');
   const cm=document.getElementById('optCmp'); [...cm.options].forEach(o=>o.text = !o.value ? t('none') : METHODS[o.value] ? methodName(o.value) : t('alotShort',tl('alotsShort',o.value)));
-  document.getElementById('methodSrc').innerHTML=`<p><b>${esc(methodName('gra'))}:</b> ${esc(t('graDesc'))}</p><p><b>${esc(methodName('mga'))}:</b> ${esc(t('mgaDesc'))}</p>${srcBlock(METHODS.mga,'<span class="chip ok">✓</span>')}<p>${esc(t('alotDesc'))}</p>${ALOT_SOURCES.map(s=>srcBlock(s,'<span class="chip ok">✓</span>')).join('')}`;
+  document.getElementById('methodSrc').innerHTML=`<p><b>${esc(methodName('gra'))}:</b> ${esc(t('graDesc'))}</p><p><b>${esc(methodName('mga'))}:</b> ${esc(t('mgaDesc'))}</p>${srcBlock(METHODS.mga,'')}<p>${esc(t('alotDesc'))}</p>${ALOT_SOURCES.map(s=>srcBlock(s,'')).join('')}`;
 }
 function applyOpt(){
   if(!METHODS[opt.method]) opt.method='gra';
@@ -7731,13 +9197,16 @@ const R_WORDS = {shabbat:/שבת/, chag:/יום טוב/, 'yom-kippur':/כיפו�
 /* The verified restrictions that explain why the item is not done on this day (matched by the day types they name). */
 const restrToday = (a,info) => restr(a).filter(r=>Object.entries(R_WORDS).some(([ty,re])=>re.test(r.he.split(':')[0]) && (a.notOn||[]).includes(ty) && (ty==='chag'?isYomTov(info):info.types.has(ty))));
 const restrShort = a => restr(a).map(r=>rText(r).split(/[:;：]/)[0].replace(/\.$/,'')).join(' · ');
+/* The card chip and the printed sheet name the core sources (Tanakh, Mishnah, Talmud Bavli, Mishneh Torah); the detail panel lists them all. */
+const NOT_CORE=/^(ספרא|ספרי|מכילתא|ירושלמי|תוספתא|רש״י|תוספות|פירוש המשנה|ברטנורא|כסף משנה|לחם משנה|משנה למלך|השגות|מגן אברהם|שולחן ערוך)/;
+const coreRefs = a => { const r=[...new Set(a.sources.map(resolveSrc).map(s=>s.ref))]; const c=r.filter(x=>!NOT_CORE.test(x)); return c.length?c:r; };
 function srcChips(a){
   const out=[];
   if(isExtra(a) && a.kind!=='yachid') out.push(`<span class="chip extra">${esc(t('specialChip'))}</span>`);
   if(a.kind==='yachid') out.push(`<span class="chip yach">${esc(t('yachidChip'))}</span>`);
   if(restr(a).length) out.push(`<span class="chip no"${restr(a).every(r=>r.i18n&&r.i18n[LANG])||LANG==='he'?'':' lang="he" dir="rtl"'}>⛔ ${esc(restrShort(a))}</span>`);
   const v = a.sources.map(resolveSrc);
-  if(v.length) { const refs=[...new Set(v.map(s=>refText(s.ref)))]; out.push(`<span class="chip ${v.every(s=>s.verified)?'ok':''}"${LAT_REF()||LANG==='he'?'':' lang="he" dir="rtl"'}>${v.every(s=>s.verified)?'✓ ':''}${esc(refs.join(' · '))}</span>`); }
+  if(v.length) { const all=[...new Set(v.map(s=>s.ref))], core=coreRefs(a); let refs=core.slice(0,4).map(refText); if(all.length>refs.length) refs.push('+'+(all.length-refs.length)); out.push(`<span class="chip"${LAT_REF()||LANG==='he'?'':' lang="he" dir="rtl"'}>${esc(refs.join(' · '))}</span>`); }
   if((a.learnMore||[]).length) out.push(`<span class="chip wiki">${esc(t('wikiChip'))}</span>`);
   if(a.media.length) out.push(`<span class="chip">${esc(t('videosChip',a.media.length))}</span>`);
   return out.join('');
@@ -7815,7 +9284,7 @@ function renderDay(){
     ${phases.flatMap(stripFor).filter(a=>a.group).map(g=>`<div class="ypop" id="pop-${g.id}" role="menu" hidden><div class="ypop-h">${esc(t('yachidTitle'))}</div>${g.items.map(a=>`<button role="menuitem" data-open="${a.id}"><span class="yi">${icon(a.icon)}</span>${heSpan(a.title,a,'title')}</button>`).join('')}<button class="ypop-all" data-jump="${g.id}">${esc(t('yachidAll'))}</button></div>`).join('')}</div>
     ${extras.length?`<div class="added"><b>${esc(t('addedToday'))}</b> ${extras.map(a=>`<button class="addchip" data-jump="c-${a.id}">${heSpan(a.title,a,'title')}</button>`).join('')}</div>`:''}
     <div class="zmanim z-only"><span class="zt">${esc(t('zTitle'))}</span>${ZKEYS.map(k=>`<span>${esc(tl('z',k))} <b>${tt(Z=>Z[k])}</b></span>`).join('')}<span style="flex-basis:100%;font-size:12px">${esc(t('calcLine',methodName(opt.method),tl('alots',opt.alot)))}</span></div>
-    <div class="sky-legend"><span>${esc(t('legendCount',list.length))}</span><span><i style="background:var(--gold)"></i>${esc(t('legendSpecial'))}</span>${main.some(a=>a.kind==='yachid')?`<span><i class="lg-y"></i>${esc(t('legendYachid'))}</span>`:''}<span><i style="background:var(--ok-bg)"></i>${esc(t('legendVerified'))}</span></div>
+    <div class="sky-legend"><span>${esc(t('legendCount',list.length))}</span><span><i style="background:var(--gold)"></i>${esc(t('legendSpecial'))}</span>${main.some(a=>a.kind==='yachid')?`<span><i class="lg-y"></i>${esc(t('legendYachid'))}</span>`:''}</div>
     ${phases.map(p=>`
       <section class="phase" id="ph-${p.id}">
         <h2>${phaseTitle(p)[0]}</h2><p class="phase-sub">${phaseTitle(p)[1]}</p>
@@ -8001,7 +9470,7 @@ function daySheet(){
     <div class="s-strip">${phases.map(p=>`<div class="s-ph" style="--n:${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).length}"><div class="s-phl">${heSpan(p.title,p,'title')}</div><div class="s-dots">${p.items.filter((a,i)=>a.kind!=='yachid'||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>a.kind==='yachid'?`<span class="y">${icon('dove')}<i>${esc(t('yachidShort'))}</i></span>`:`<span class="${isExtra(a)?'x':''}">${icon(a.icon)}<i>${pub.indexOf(a)+1}</i></span>`).join('')}</div></div>`).join('')}</div>
     ${phases.map(p=>`<h3>${p.id==='musaf'&&p.items.every(a=>a.kind==='yachid')?esc(t('yachidTitle')):heSpan(p.title,p,'title')}</h3><ol class="s-list">${p.items.filter((a,i)=>!(p.id==='musaf'&&a.kind==='yachid')||p.items.findIndex(x=>x.kind==='yachid')===i).map(a=>{
       if(p.id==='musaf'&&a.kind==='yachid'){ const ys=p.items.filter(x=>x.kind==='yachid'); return `<li class="y"><span class="s-n">◇</span><span class="s-ic">${icon('dove')}</span><span class="s-tx"><b>${esc(t('yachidTitle'))}</b> <span class="s-t">${esc(t('betweenTamids'))}</span> — ${ys.map(y=>heSpan(y.title,y,'title')).join(' · ')}</span></li>`; }
-      n++;const refs=[...new Set(a.sources.map(resolveSrc).map(s=>refText(s.ref)))].join(' · ');const x=earliest(a,Z),u=usual(a,Z);
+      n++;const refs=coreRefs(a).map(refText).join(' · ');const x=earliest(a,Z),u=usual(a,Z);
       if(a.kind==='yachid') n--;
       return `<li class="${isExtra(a)&&a.kind!=='yachid'?'x':''} ${a.kind==='yachid'?'y':''}"><span class="s-n">${a.kind==='yachid'?'◇':n}</span><span class="s-ic">${icon(a.icon)}</span><span class="s-tx"><b>${heSpan(a.title,a,'title')}</b>${heName(a)?` <span class="s-he" lang="he" dir="rtl">${esc(heName(a))}</span>`:''}${opt.zmanim&&x!=null?` <span class="s-t">${esc(whenPlain(a,Z))}</span>`:''} — ${heSpan(a.summary,a,'summary')} <span class="r">${refs?(LAT_REF()||LANG==='he'?`(${esc(refs)})`:`(<span lang="he" dir="rtl">${esc(refs)}</span>)`):''}</span></span></li>`}).join('')}</ol>`).join('')}
     ${off.length?`<p class="s-off"><b>${esc(t('notToday'))}:</b> ${off.map(a=>heSpan(a.title,a,'title')).join(' · ')}</p>`:''}
@@ -8039,7 +9508,7 @@ function openDetail(id,fromHistory){
     ${(a.learnMore||[]).length?`<h4>${esc(t('learnMore'))}</h4><div class="wiki">${a.learnMore.map(w=>`<a class="wikilink" href="${esc(w.url)}" target="_blank" rel="noopener"><span lang="he" dir="rtl">${esc(w.title)}</span><small>${esc(w.by&&LANG!=='he'&&LANG!=='yi'?t('wikiBy'):w.by||'')} ↗</small></a>`).join('')}</div>`:''}
     <h4 class="z-only">${esc(showsClock(a,rule(a)||{})?t('earliestH',hebLabel(heb(cur))):t('orderH'))}</h4><div class="z-only">${a.seq?seqChain(a):''}${earliestText(a)}</div>
     <h4>${esc(t('sources'))}</h4>
-    ${srcs.length?srcs.map(s=>srcBlock(s, s.verified?`<span class="chip ok">${esc(t('verifiedText'))}</span>`:'')).join(''):''}
+    ${srcs.length?srcTree(srcs):''}
     ${(a.media||[]).length?`<h4>${esc(t('video'))}</h4>${a.media.map(m=>`<div class="src"><a href="${esc(m.url)}" target="_blank" rel="noopener">▶ ${esc(m.title)}</a><div class="meta">${esc(m.by||'')}</div></div>`).join('')}`:''}`;
   dr.hidden=false; document.getElementById('scrim').hidden=false;
   document.getElementById('dClose').focus();
@@ -8058,7 +9527,7 @@ he:{navHome:'בית',navCal:'הלוח',heroTitle:'בית המקדש, יום אח
  ctaToday:'לסדר העבודה של היום',ctaMonth:'ללוח החודש',
  whyTitle:'למה לוח המקדש',whyText:'המטרה היא להגביר את המודעות לעבודת הקודש, ולהפוך את בית המקדש לחוויה אישית לכמה שיותר אנשים. כשיודעים מה נעשה במקדש בכל שעה של היום, אפשר ללוות את העבודה וללמוד אותה יום יום.',
  howTitle:'איך משתמשים',how:['בוחרים יום. הלוח נפתח על היום, ואפשר לעבור ליום אחר או לתצוגת חודש.','עוברים על סדר העבודה. העבודות מוצגות לפי סדרן, והעבודות המיוחדות לשבת, לראש חודש ולמועדים מסומנות.','לוחצים על עבודה. נפתחים הסבר, קישור לוויקימקדש, המקורות בציטוט, והזמן המוקדם ביותר בירושלים.','מדפיסים. אפשר להדפיס דף ליום או לוח לחודש.'],
- sourcesTitle:'על המקורות',sourcesText:'הלוח מבוסס על מקורות מסורתיים: תורה, משנה, תלמוד ורמב״ם. ההסברים המורחבים מקשרים לוויקימקדש של מכון המקדש. כל ציטוט המסומן ✓ נבדק מול הטקסט המקורי, ופרטים שטרם נבדקו מסומנים בגלוי. כשיש מחלוקת, היא מצוינת בכרטיס.',
+ sourcesTitle:'על המקורות',sourcesText:'הלוח מבוסס על מקורות מסורתיים: תורה, משנה, תלמוד ורמב״ם. ההסברים המורחבים מקשרים לוויקימקדש של מכון המקדש. כל ציטוט נבדק מול הטקסט המקורי. כשיש מחלוקת, היא מצוינת בכרטיס.',
  timesTitle:'על הזמנים',timesText:'הזמנים מחושבים לירושלים לכל תאריך. בהגדרות אפשר לבחור את שיטת החישוב (הגר״א או מגן אברהם, ושיעור עלות השחר) ולהשוות בין השיטות. עבודה שזמנה נקבע לפי שעות היום מוצגת עם השעה המוקדמת ביותר. שאר עבודות הבוקר והמוספים נעשות זו אחר זו בסדר קבוע (רמב״ם הלכות תמידין ומוספין ו), ולכן מוצג לכל אחת מהן אחרי איזו עבודה היא באה.',
  langsTitle:'בחמש שפות',langsText:'הממשק זמין בעברית, באנגלית, בצרפתית, בספרדית וביידיש. גם שמות העבודות וההסברים מתורגמים לכל השפות. ציטוטים מן המקורות נשארים בלשון הקודש.',
  prayerSrc:'מתוך תפילת שמונה עשרה, ברכת העבודה',
@@ -8068,7 +9537,7 @@ en:{navHome:'Home',navCal:'Calendar',heroTitle:'The Beit HaMikdash, day by day',
  ctaToday:'Today’s service',ctaMonth:'This month',
  whyTitle:'Why a Temple Calendar',whyText:'Its purpose is to raise awareness of the holy service and to make the Beit HaMikdash a personal experience for as many people as possible. When you know what was done in the Mikdash at each hour of the day, you can follow the service and learn it day by day.',
  howTitle:'How to use it',how:['Choose a day. The calendar opens on today, and you can move to another day or to the month view.','Follow the order of the service. Services appear in order, and those special to Shabbat, Rosh Chodesh and the festivals are marked.','Tap a service. You’ll see an explanation, a link to WikiMikdash, the sources with quotes, and the earliest time in Jerusalem.','Print. You can print a page for one day or a calendar for the month.'],
- sourcesTitle:'About the sources',sourcesText:'The calendar is built on traditional sources: Torah, Mishnah, Talmud and Rambam. Detailed explanations link to WikiMikdash, published by the Temple Institute. Every quote marked ✓ was checked against the original text, and anything not yet checked is clearly marked. Where there is a dispute, the card says so. On English pages, verses are quoted from The Koren Jerusalem Bible (Koren Publishers Jerusalem), Temple terms are given in Hebrew with the English in brackets, and the translations draw on the Koren Talmud Bavli (William Davidson edition, Koren Publishers Jerusalem) and Rabbi Eliyahu Touger’s Mishneh Torah (Moznaim Publishing).',
+ sourcesTitle:'About the sources',sourcesText:'The calendar is built on traditional sources: Torah, Mishnah, Talmud and Rambam. Detailed explanations link to WikiMikdash, published by the Temple Institute. Every quotation was checked against the original text. Where there is a dispute, the card says so. On English pages, verses are quoted from The Koren Jerusalem Bible (Koren Publishers Jerusalem), Temple terms are given in Hebrew with the English in brackets, and the translations draw on the Koren Talmud Bavli (William Davidson edition, Koren Publishers Jerusalem) and Rabbi Eliyahu Touger’s Mishneh Torah (Moznaim Publishing).',
  timesTitle:'About the times',timesText:'Times are calculated for Jerusalem for each date. In Settings you can choose the method (the Gra or the Magen Avraham, and how dawn is reckoned) and compare methods side by side. A step whose time is set by the time of day shows its earliest time. The other steps of the morning and the Musaf offerings are done one after another in a set order (Rambam, Temidin uMusafin 6), so each shows the step it follows.',
  langsTitle:'In five languages',langsText:'The interface is available in Hebrew, English, French, Spanish and Yiddish. The services and their explanations are translated into every language. In English the translations follow Orthodox translations: the Koren Talmud Bavli, Rabbi Eliyahu Touger’s Mishneh Torah and the Koren Jerusalem Bible. Quotations from the sources stay in the original Hebrew.',
  prayerSrc:'From the Amidah, the blessing of the Avodah',
@@ -8078,7 +9547,7 @@ fr:{navHome:'Accueil',navCal:'Calendrier',heroTitle:'Le Beit HaMikdash, jour apr
  ctaToday:'Le service d’aujourd’hui',ctaMonth:'Le mois en cours',
  whyTitle:'Pourquoi un Calendrier du Temple',whyText:'Son but est de faire mieux connaître le service sacré et de faire du Beit HaMikdash une expérience personnelle pour le plus grand nombre. Savoir ce qui se faisait au Mikdash à chaque heure de la journée permet d’accompagner le service et de l’étudier jour après jour.',
  howTitle:'Mode d’emploi',how:['Choisissez un jour. Le calendrier s’ouvre sur aujourd’hui ; vous pouvez passer à un autre jour ou à la vue du mois.','Suivez l’ordre du service. Les services apparaissent dans l’ordre, et ceux propres au Chabbat, à Roch Hodech et aux fêtes sont signalés.','Touchez un service. Vous verrez une explication, un lien vers WikiMikdash, les sources citées et l’horaire le plus tôt à Jérusalem.','Imprimez. Vous pouvez imprimer une page pour un jour ou un calendrier pour le mois.'],
- sourcesTitle:'Les sources',sourcesText:'Le calendrier repose sur des sources traditionnelles : Torah, Michna, Talmud et Rambam. Les explications détaillées renvoient à WikiMikdash, publié par l’Institut du Temple. Chaque citation marquée ✓ a été vérifiée dans le texte original, et ce qui n’a pas encore été vérifié est clairement signalé. Lorsqu’il existe une controverse, la fiche l’indique. Sur les pages en français, les versets sont cités d’après la Bible du Rabbinat (1899), et les termes du Temple sont donnés en hébreu, avec le français entre parenthèses.',
+ sourcesTitle:'Les sources',sourcesText:'Le calendrier repose sur des sources traditionnelles : Torah, Michna, Talmud et Rambam. Les explications détaillées renvoient à WikiMikdash, publié par l’Institut du Temple. Chaque citation a été vérifiée dans le texte original. Lorsqu’il existe une controverse, la fiche l’indique. Sur les pages en français, les versets sont cités d’après la Bible du Rabbinat (1899), et les termes du Temple sont donnés en hébreu, avec le français entre parenthèses.',
  timesTitle:'Les horaires',timesText:'Les horaires sont calculés pour Jérusalem à chaque date. Dans les réglages, vous pouvez choisir la méthode (le Gaon de Vilna ou le Maguen Avraham, et le calcul de l’aube) et comparer les méthodes. Une étape dont le moment dépend de l’heure du jour indique son horaire le plus tôt. Les autres étapes du matin et les Moussaf se font l’une après l’autre dans un ordre fixe (Rambam, Temidin ouMoussafin 6) ; chacune indique donc l’étape qu’elle suit.',
  langsTitle:'En cinq langues',langsText:'L’interface est disponible en hébreu, anglais, français, espagnol et yiddish. Les noms des services et leurs explications sont traduits dans chaque langue. Les citations des sources restent dans l’hébreu original.',
  prayerSrc:'Extrait de la Amida, bénédiction de la Avoda',
@@ -8088,7 +9557,7 @@ es:{navHome:'Inicio',navCal:'Calendario',heroTitle:'El Beit HaMikdash, día a d�
  ctaToday:'El servicio de hoy',ctaMonth:'Este mes',
  whyTitle:'Por qué un Calendario del Templo',whyText:'Su propósito es dar a conocer el servicio sagrado y hacer del Beit HaMikdash una experiencia personal para el mayor número posible de personas. Saber lo que se hacía en el Mikdash a cada hora del día permite acompañar el servicio y estudiarlo día a día.',
  howTitle:'Cómo usarlo',how:['Elija un día. El calendario se abre en el día de hoy, y puede pasar a otro día o a la vista del mes.','Siga el orden del servicio. Los servicios aparecen en orden, y los propios de Shabat, Rosh Jodesh y las festividades están marcados.','Toque un servicio. Verá una explicación, un enlace a WikiMikdash, las fuentes con su cita y la hora más temprana en Jerusalén.','Imprima. Puede imprimir una página de un día o un calendario del mes.'],
- sourcesTitle:'Sobre las fuentes',sourcesText:'El calendario se basa en fuentes tradicionales: Torá, Mishná, Talmud y Rambam. Las explicaciones detalladas enlazan a WikiMikdash, publicado por el Instituto del Templo. Cada cita marcada con ✓ se verificó con el texto original, y lo que aún no se ha verificado está claramente señalado. Cuando hay una controversia, la ficha lo indica. En las páginas en español, los versículos se citan en el hebreo original, y los términos del Templo se dan en hebreo, con el español entre paréntesis.',
+ sourcesTitle:'Sobre las fuentes',sourcesText:'El calendario se basa en fuentes tradicionales: Torá, Mishná, Talmud y Rambam. Las explicaciones detalladas enlazan a WikiMikdash, publicado por el Instituto del Templo. Cada cita se verificó con el texto original. Cuando hay una controversia, la ficha lo indica. En las páginas en español, los versículos se citan en el hebreo original, y los términos del Templo se dan en hebreo, con el español entre paréntesis.',
  timesTitle:'Sobre los horarios',timesText:'Los horarios se calculan para Jerusalén en cada fecha. En Ajustes puede elegir el método (el Gaón de Vilna o el Maguén Avraham, y el cálculo del alba) y comparar los métodos. Un paso cuyo momento depende de la hora del día muestra su hora más temprana. Los demás pasos de la mañana y los Musaf se hacen uno tras otro en un orden fijo (Rambam, Temidín uMusafín 6); por eso cada uno muestra el paso al que sigue.',
  langsTitle:'En cinco idiomas',langsText:'La interfaz está disponible en hebreo, inglés, francés, español e ídish. Los nombres de los servicios y sus explicaciones están traducidos a cada idioma. Las citas de las fuentes se mantienen en el hebreo original.',
  prayerSrc:'De la Amidá, bendición de la Avodá',
@@ -8098,7 +9567,7 @@ yi:{navHome:'היים',navCal:'דער לוח',heroTitle:'דער בית המקד�
  ctaToday:'דער סדר העבודה פֿון הײַנט',ctaMonth:'דער לוח פֿונעם חודש',
  whyTitle:'פֿאַר וואָס אַ לוח המקדש',whyText:'דער ציל איז צו פֿאַרשטאַרקן דאָס באַוווּסטזײַן פֿון דער עבודת הקודש, און צו מאַכן דעם בית המקדש אַ פּערזענלעכע איבערלעבונג פֿאַר ווי מער מענטשן. ווען מע ווייסט וואָס מע האָט געטאָן אינעם מקדש יעדע שעה פֿונעם טאָג, קען מען באַגלייטן די עבודה און זי לערנען טאָג־טעגלעך.',
  howTitle:'ווי אַזוי צו ניצן',how:['קלײַבט אַ טאָג. דער לוח עפֿנט זיך אויף הײַנט, און מע קען גיין צו אַן אַנדער טאָג אָדער צום חודש.','גייט דורך דעם סדר העבודה. די עבודות ווערן געוויזן לויטן סדר, און די עבודות וואָס זענען מיוחד פֿאַר שבת, ראש חודש און ימים טובֿים זענען אָנגעצייכנט.','דריקט אויף אַן עבודה. עס עפֿנט זיך אַ דערקלערונג, אַ לינק צו וויקימקדש, די מקורות מיט אַ ציטאַט, און די פֿריִסטע צײַט אין ירושלים.','דרוקט. מע קען דרוקן אַ בלאַט פֿאַר איין טאָג אָדער אַ לוח פֿאַרן חודש.'],
- sourcesTitle:'וועגן די מקורות',sourcesText:'דער לוח איז געבויט אויף טראַדיציאָנעלע מקורות: תורה, משנה, תלמוד און רמב״ם. די ברייטערע דערקלערונגען פֿירן צו וויקימקדש פֿון מכון המקדש. יעדער ציטאַט מיט ✓ איז איבערגעקוקט מיטן אָריגינעלן טעקסט, און וואָס איז נאָך נישט איבערגעקוקט איז קלאָר אָנגעצייכנט. ווען עס איז דאָ אַ מחלוקת, שטייט עס אין דער קאַרטל. אויף ייִדיש ווערן די פּסוקים געבראַכט אין לשון־קודש.',
+ sourcesTitle:'וועגן די מקורות',sourcesText:'דער לוח איז געבויט אויף טראַדיציאָנעלע מקורות: תורה, משנה, תלמוד און רמב״ם. די ברייטערע דערקלערונגען פֿירן צו וויקימקדש פֿון מכון המקדש. יעדער ציטאַט איז איבערגעקוקט מיטן אָריגינעלן טעקסט. ווען עס איז דאָ אַ מחלוקת, שטייט עס אין דער קאַרטל. אויף ייִדיש ווערן די פּסוקים געבראַכט אין לשון־קודש.',
  timesTitle:'וועגן די זמנים',timesText:'די זמנים ווערן אויסגערעכנט פֿאַר ירושלים פֿאַר יעדער דאַטע. אין די איינשטעלונגען קען מען קלײַבן די שיטה (דער גר״א אָדער דער מגן אברהם, און דער שיעור פֿון עלות השחר) און פֿאַרגלײַכן די שיטות. אַן עבודה וואָס איר צײַט הענגט אָפּ פֿון דער שעה אין טאָג ווײַזט די פֿריִסטע צײַט. די אַנדערע עבודות פֿון דער פֿרי און די מוספֿים טוט מען איינע נאָך דער אַנדערער אין אַ באַשטימטן סדר (רמב״ם הלכות תמידין ומוספין ו); דערפֿאַר ווײַזט יעדע נאָך וועלכער עבודה זי קומט.',
  langsTitle:'אין פֿינף שפּראַכן',langsText:'דער אינטערפֿייס איז פֿאַראַן אויף לשון־קודש, ענגליש, פֿראַנצייזיש, שפּאַניש און ייִדיש. די נעמען פֿון די עבודות און זייערע דערקלערונגען זענען איבערגעזעצט אויף יעדער שפּראַך. די ציטאַטן פֿון די מקורות בלײַבן אויף לשון־קודש.',
  prayerSrc:'פֿון דער שמונה־עשרה, ברכת העבודה',
